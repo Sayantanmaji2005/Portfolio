@@ -100,7 +100,12 @@ const Terminal = () => {
             <p className="text-[#64748B] text-[9px] mt-1">Tech: Groq API, Llama-3, React, Node</p>
           </div>
           <div className="border-l-2 border-slate-700 pl-3">
-            <span className="text-[#38BDF8] font-bold text-xs">3. Online Book Store</span>
+            <span className="text-[#38BDF8] font-bold text-xs">3. ApnaBite</span>
+            <p className="text-[#94A3B8] text-[10px] sm:text-[11px] mt-1">Hyperlocal food ordering & delivery platform.</p>
+            <p className="text-[#64748B] text-[9px] mt-1">Tech: React, Node.js, Express.js, MongoDB</p>
+          </div>
+          <div className="border-l-2 border-slate-700 pl-3">
+            <span className="text-[#38BDF8] font-bold text-xs">4. Online Book Store</span>
             <p className="text-[#94A3B8] text-[10px] sm:text-[11px] mt-1">Full-featured bookstore platform.</p>
             <p className="text-[#64748B] text-[9px] mt-1">Tech: React, Node.js, Express.js, MongoDB</p>
           </div>

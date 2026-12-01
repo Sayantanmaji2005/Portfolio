@@ -12,6 +12,7 @@ import Experience from './components/Experience';
 import Terminal from './components/Terminal';
 import Projects from './components/Projects';
 import SeedMartVision from './components/SeedMartVision';
+import ApnaBiteVision from './components/ApnaBiteVision';
 import Github from './components/Github';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -66,6 +67,7 @@ function App() {
             <Projects />
             <Terminal />
             <SeedMartVision />
+            <ApnaBiteVision />
             <Github />
             <Contact />
           </main>

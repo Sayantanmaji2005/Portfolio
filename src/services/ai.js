@@ -47,7 +47,12 @@ SAYANTAN MAJI - COMPLETE PORTFOLIO KNOWLEDGE BASE
    - Tech & Features: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs, JWT Auth. Features seasonal crop catalogs (Kharif, Rabi, Zaid) and a dynamic tiered bulk-weight discounting engine. (Active in Live Demo Mode).
    - Live URL: https://seed-mart-one.vercel.app/
 
-④ Online Book Store (MERN E-Commerce Architecture):
+④ ApnaBite (Hyperlocal Food Ordering & Delivery Platform):
+   - Scope: Full-stack food ordering and delivery platform bringing local kitchens and regional specialties (Biryani, Kathi Rolls, Bengali Specials, Thalis) to Tier-2/3 towns.
+   - Tech & Features: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs, JWT Auth. Features location-aware delivery selection, curated category filtering, promo offers, and real-time order confirmation.
+   - Live URL: https://apna-bite.vercel.app/
+
+⑤ Online Book Store (MERN E-Commerce Architecture):
    - Scope: Full-stack online book marketplace with JWT auth, interactive shopping cart, stock validation, and admin telemetry dashboard.
    - Tech: React.js, Node.js, Express.js, MongoDB, RESTful APIs, CSS3.
    - Live URL: https://bookstore-iota-three.vercel.app

@@ -2,148 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Tilt from 'react-parallax-tilt';
 import { 
-  FiExternalLink, FiGithub, FiCheckCircle, FiCpu, FiActivity, 
+  FiExternalLink, FiGithub, FiCheckCircle, 
   FiZap, FiDownload
 } from 'react-icons/fi';
 import ProjectPresentationModal from './ProjectPresentationModal';
-
-/* ─────────────────────────────────────────────
-   Mini preview panels – High-tech dark terminal preview
-   ───────────────────────────────────────────── */
-const PreviewLabintel = () => (
-  <div className="w-full h-full flex flex-col justify-between font-mono text-[9px] text-slate-300 p-1">
-    <div className="flex items-center justify-between border-b border-slate-800 pb-1.5 text-sky-400 font-bold">
-      <span className="flex items-center gap-1.5">
-        <FiActivity className="text-sky-400 animate-pulse" /> LABINTEL LIMS v2.0
-      </span>
-      <span className="text-[8px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/30 font-bold">
-        DB ONLINE
-      </span>
-    </div>
-    <div className="space-y-1.5 my-1">
-      <div className="flex justify-between border-b border-slate-800/80 pb-1 text-[8.5px]">
-        <span className="text-slate-300">Patient: Sayantan Maji</span>
-        <span className="text-sky-300 font-bold">ID: PT-8924</span>
-      </div>
-      <div className="space-y-1 text-[8px]">
-        <div className="flex items-center justify-between">
-          <span className="text-slate-300">● Glucose Fasting</span>
-          <span className="text-emerald-400 font-bold">98 mg/dL (Normal)</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-slate-300">● Serum Creatinine</span>
-          <span className="text-rose-400 font-bold">3.8 mg/dL (High)</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-slate-300">● AI Voice Narration</span>
-          <span className="text-purple-300 font-bold">Hindi & Bengali Ready</span>
-        </div>
-      </div>
-    </div>
-    <div className="text-[7.5px] text-slate-400 flex justify-between border-t border-slate-800 pt-1.5">
-      <span>Supabase PostgreSQL (RLS)</span>
-      <span className="text-sky-400 font-bold">PDF GENERATED</span>
-    </div>
-  </div>
-);
-
-const PreviewLabintelAI = () => (
-  <div className="w-full h-full flex flex-col justify-between font-mono text-[9px] text-slate-300 p-1">
-    <div className="flex items-center justify-between border-b border-slate-800 pb-1.5 text-emerald-400 font-bold">
-      <span className="flex items-center gap-1.5">
-        <FiCpu className="text-emerald-400 animate-spin-slow" /> CLINICAL AI CO-PILOT
-      </span>
-      <span className="text-emerald-300 bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30 text-[8px] font-bold">
-        GROQ-LLAMA3
-      </span>
-    </div>
-    <div className="flex-grow flex flex-col justify-center my-1.5 p-2 rounded-xl bg-[#080B10] border border-slate-800">
-      <div className="text-[8px] text-slate-400 mb-1 flex items-center gap-1">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-        <span>Clinical Reasoning Stream:</span>
-      </div>
-      <p className="text-[8.5px] text-slate-100 leading-normal italic">
-        "Elevated creatinine (3.8 mg/dL) points to acute kidney stress. Mild anemia (Hb 9.4). Recommending prompt nephrology review."
-      </p>
-    </div>
-    <div className="text-[7.5px] text-slate-400 flex justify-between border-t border-slate-800 pt-1">
-      <span>Inference: 184ms</span>
-      <span className="text-emerald-400 font-bold">Gemini Vision OCR Active</span>
-    </div>
-  </div>
-);
-
-const PreviewBookstore = () => (
-  <div className="w-full h-full flex flex-col justify-between text-xs text-slate-300 font-sans p-1">
-    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-      <span className="font-semibold text-purple-300 font-mono text-[10px]">VercelBook Store</span>
-      <span className="text-[9px] bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 font-mono">Order Engine</span>
-    </div>
-    <div className="grid grid-cols-3 gap-2 flex-grow items-center py-2">
-      {[['React 19', '$19.99'], ['Node.js API', '$24.99'], ['MongoDB', '$29.99']].map(([name, price]) => (
-        <div key={name} className="p-2 rounded bg-slate-900 border border-slate-800 flex flex-col gap-1 items-center">
-          <span className="text-[8px] font-bold text-slate-100 truncate max-w-full">{name}</span>
-          <span className="text-[9px] text-purple-300 font-bold font-mono">{price}</span>
-        </div>
-      ))}
-    </div>
-    <div className="text-[8px] text-slate-400 flex justify-between border-t border-slate-800 pt-1 font-mono">
-      <span>MERN Architecture</span>
-      <span className="text-purple-300 font-bold">Cart Validations Active</span>
-    </div>
-  </div>
-);
-
-const PreviewSeedmart = () => (
-  <div className="w-full h-full flex flex-col justify-between font-mono text-[9px] text-slate-300 p-1">
-    <div className="flex items-center justify-between border-b border-slate-800 pb-1.5 text-emerald-400 font-bold">
-      <span className="flex items-center gap-1.5">
-        <FiZap className="text-emerald-400 animate-pulse" /> SEEDMART // E-COMMERCE
-      </span>
-      <span className="text-[8px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30 font-bold flex items-center gap-1">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-        BETA v0.9 (WIP)
-      </span>
-    </div>
-    <div className="space-y-1.5 my-1">
-      <div className="grid grid-cols-3 gap-1.5">
-        <div className="p-1.5 rounded bg-slate-900 border border-slate-800 flex flex-col items-center text-center">
-          <span className="text-[11px]">🌱</span>
-          <span className="text-[7.5px] font-bold text-slate-200 truncate max-w-full">Hybrid Wheat</span>
-          <span className="text-[8px] text-emerald-400 font-bold font-mono">₹450/kg</span>
-        </div>
-        <div className="p-1.5 rounded bg-slate-900 border border-slate-800 flex flex-col items-center text-center">
-          <span className="text-[11px]">🌾</span>
-          <span className="text-[7.5px] font-bold text-slate-200 truncate max-w-full">Basmati Paddy</span>
-          <span className="text-[8px] text-emerald-400 font-bold font-mono">₹620/kg</span>
-        </div>
-        <div className="p-1.5 rounded bg-slate-900 border border-slate-800 flex flex-col items-center text-center">
-          <span className="text-[11px]">🌽</span>
-          <span className="text-[7.5px] font-bold text-slate-200 truncate max-w-full">Sweet Corn F1</span>
-          <span className="text-[8px] text-emerald-400 font-bold font-mono">₹380/kg</span>
-        </div>
-      </div>
-      <div className="p-1 rounded bg-[#080B10] border border-slate-800/80 flex items-center justify-between text-[7.5px]">
-        <span className="text-slate-400 flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          Bulk Weight Tier Cart
-        </span>
-        <span className="text-amber-300 font-bold">Active Sprint Build</span>
-      </div>
-    </div>
-    <div className="text-[7.5px] text-slate-400 flex justify-between border-t border-slate-800 pt-1">
-      <span>Full-Stack Architecture</span>
-      <span className="text-emerald-400 font-bold">Catalog Engine Online</span>
-    </div>
-  </div>
-);
-
-const previewMap = {
-  'labintel': <PreviewLabintel />,
-  'labintel-ai': <PreviewLabintelAI />,
-  'bookstore': <PreviewBookstore />,
-  'seedmart': <PreviewSeedmart />,
-};
 
 /* ───────────────────────────────────
    Projects Section
@@ -173,7 +35,7 @@ const projectsList = [
       'High-speed automated Puppeteer PDF report builder with doctor e-signatures',
       'Universal Health Spine cross-lab patient records following phone identity',
     ],
-    previewType: 'labintel',
+    previewImage: '/projects/labintel/labintel_lims_portal.jpg',
   },
   {
     id: 'labintel-ai',
@@ -199,7 +61,8 @@ const projectsList = [
       'Dynamic Biomarker Risk Score plotting historical organ parameters',
       'HIPAA-inspired anonymized data pipelines preventing patient PII leakage',
     ],
-    previewType: 'labintel-ai',
+    previewImage: '/projects/labintel/labintel_ai_portal.jpg',
+    previewBg: 'bg-white',
   },
   {
     id: 'seedmart',
@@ -227,7 +90,35 @@ const projectsList = [
       'Real-time inventory thresholds, germination batch validation, and order tracking',
       'Farmer-friendly responsive portal with optimized high-speed mobile checkout',
     ],
-    previewType: 'seedmart',
+    previewImage: '/projects/seedmart/seedmart_portal.jpg',
+    previewBg: 'bg-[#0c0e0c]',
+  },
+  {
+    id: 'apnabite',
+    category: 'fullstack',
+    title: 'ApnaBite',
+    tagline: 'Hyperlocal Food Ordering & Delivery Platform',
+    color: '#EA580C',
+    glow: 'rgba(234,88,12,0.18)',
+    hasDeck: false,
+    badge: '🍔 Food-Tech // Live Platform',
+    description: 'A full-stack hyperlocal food ordering and delivery platform bringing fresh local meals—from Biryani and Kathi Rolls to Bengali Specials—straight to doorsteps in Tier-2/3 towns with 1-tap ordering.',
+    link: 'https://apna-bite.vercel.app/',
+    github: 'https://github.com/Sayantanmaji2005',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'REST APIs', 'JWT Auth'],
+    stats: [
+      { label: 'Status', val: 'Live App' },
+      { label: 'Sector', val: 'Food-Tech' },
+      { label: 'Delivery', val: 'Hyperlocal' }
+    ],
+    features: [
+      'Location-aware hyperlocal delivery flow bringing fresh food to non-metro towns',
+      'Curated category discovery across Biryani, Chicken/Mutton Specials, Rolls & Thalis',
+      'Seamless cart, promo offers, and real-time order confirmation email notifications',
+      'Responsive web & mobile-first interface engineered for fast 1-tap checkout',
+    ],
+    previewImage: '/projects/apnabite/apnabite_portal.jpg',
+    previewBg: 'bg-[#ffecd4]',
   },
   {
     id: 'bookstore',
@@ -253,7 +144,8 @@ const projectsList = [
       'Comprehensive admin inventories to update catalogs, pricing, and entries',
       'Filtered search queries categorizing database records by genre',
     ],
-    previewType: 'bookstore',
+    previewImage: '/projects/bookstore/bookstore_portal.jpg',
+    previewBg: 'bg-[#f8f9fd]',
   },
 ];
 
@@ -509,13 +401,20 @@ const Projects = () => {
                   )}
                 </div>
 
-                {/* Mock Preview Box (High-contrast dark terminal screen) */}
+                {/* Project Preview (Image with black outline) */}
                 <motion.div
-                  className="w-full h-44 rounded-2xl overflow-hidden flex items-center justify-center p-3 bg-[#080B12] border border-slate-800 group-hover:border-slate-700 transition-colors shadow-inner"
+                  className={`w-full h-44 rounded-2xl overflow-hidden flex items-center justify-center ${
+                    project.previewBg || 'bg-gradient-to-r from-[#f4f7fc] via-[#f8fafc] to-[#e6f8f8]'
+                  } border-2 border-black shadow-sm`}
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.25 }}
                 >
-                  {previewMap[project.previewType] ?? null}
+                  <img
+                    src={project.previewImage}
+                    alt={`${project.title} preview`}
+                    className="w-full h-full object-contain"
+                    loading="lazy"
+                  />
                 </motion.div>
 
                 {/* Title & Tagline */}
