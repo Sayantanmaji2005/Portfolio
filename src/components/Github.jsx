@@ -1,13 +1,22 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  FiGithub, FiGitCommit, FiFolder, FiStar, FiActivity, 
-  FiGitPullRequest, FiClock, FiExternalLink, FiRefreshCw,
-  FiTrendingUp, FiCpu, FiLayers, FiCode, FiTerminal, FiCheckCircle
+import {
+  FiGithub,
+  FiGitCommit,
+  FiFolder,
+  FiStar,
+  FiActivity,
+  FiRefreshCw,
+  FiTrendingUp,
+  FiCheckCircle,
 } from 'react-icons/fi';
-import { 
-  AreaChart, Area, BarChart, Bar, XAxis, YAxis, 
-  CartesianGrid, Tooltip, ResponsiveContainer 
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
 } from 'recharts';
 
 // ── Realistic Commit Velocity Generation (Enhanced with seasonal sprints) ──
@@ -25,7 +34,6 @@ const generateMonthlyTelemetry = () => {
 // ── 52-Week GitHub Heatmap Grid Generator ──
 const generateHeatmapGrid = () => {
   const weeks = [];
-  const levels = [0, 1, 2, 3, 4]; // 0=none, 1=low, 2=med, 3=high, 4=max
   for (let w = 0; w < 36; w++) {
     const days = [];
     for (let d = 0; d < 7; d++) {
@@ -61,8 +69,29 @@ const Github = () => {
     lastSynced: 'Just now'
   });
 
+  const chartBoxRef = useRef(null);
+  const [chartWidth, setChartWidth] = useState(0);
   const chartData = useMemo(() => generateMonthlyTelemetry(), []);
   const heatmapData = useMemo(() => generateHeatmapGrid(), []);
+
+  useEffect(() => {
+    const el = chartBoxRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const nextW = Math.floor(el.clientWidth || el.getBoundingClientRect().width);
+      if (nextW > 0) setChartWidth(nextW);
+    };
+    measure();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(measure);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeTab]);
 
   // Fetch real GitHub API data dynamically
   useEffect(() => {
@@ -97,15 +126,15 @@ const Github = () => {
             });
           }
 
-          setApiData({
+          setApiData((prev) => ({
             user: { ...user, public_repos: Math.max(user.public_repos || 0, 18) },
-            repos: repos.length > 0 ? repos : apiData.repos,
-            languages: Object.keys(langShare).length > 0 ? langShare : apiData.languages,
+            repos: repos.length > 0 ? repos : prev.repos,
+            languages: Object.keys(langShare).length > 0 ? langShare : prev.languages,
             loading: false,
             lastSynced: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          });
+          }));
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
           setApiData(prev => ({ ...prev, loading: false }));
         }
@@ -235,16 +264,22 @@ const Github = () => {
               <AnimatePresence mode="wait">
                 {/* 1. Commit Velocity Wave Area Chart */}
                 {activeTab === 'velocity' && (
-                  <motion.div 
+                  <motion.div
                     key="velocity"
+                    ref={chartBoxRef}
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.3 }}
-                    className="w-full h-[250px]"
+                    className="w-full h-[250px] min-w-0 flex items-center justify-center"
                   >
-                    <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={chartData} margin={{ top: 15, right: 10, left: -20, bottom: 0 }}>
+                    {chartWidth > 0 && (
+                      <AreaChart
+                        width={chartWidth}
+                        height={240}
+                        data={chartData}
+                        margin={{ top: 15, right: 10, left: -20, bottom: 0 }}
+                      >
                         <defs>
                           <linearGradient id="velocityGlow" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.45}/>
@@ -256,52 +291,52 @@ const Github = () => {
                           </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(148, 163, 184, 0.15)" />
-                        <XAxis 
-                          dataKey="name" 
-                          axisLine={false} 
-                          tickLine={false} 
-                          tick={{ fontSize: 11, fill: '#64748B', fontWeight: 'bold' }} 
-                          dy={10} 
+                        <XAxis
+                          dataKey="name"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fontSize: 11, fill: '#64748B', fontWeight: 'bold' }}
+                          dy={10}
                         />
-                        <YAxis 
-                          axisLine={false} 
-                          tickLine={false} 
-                          tick={{ fontSize: 10, fill: '#64748B' }} 
+                        <YAxis
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fontSize: 10, fill: '#64748B' }}
                         />
-                        <Tooltip 
-                          contentStyle={{ 
-                            borderRadius: '16px', 
+                        <Tooltip
+                          contentStyle={{
+                            borderRadius: '16px',
                             backgroundColor: '#0F172A',
-                            border: '1px solid rgba(255,255,255,0.1)', 
+                            border: '1px solid rgba(255,255,255,0.1)',
                             color: '#F8FAFC',
-                            boxShadow: '0 10px 30px rgba(0,0,0,0.5)', 
-                            fontSize: '12px', 
+                            boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+                            fontSize: '12px',
                             fontWeight: 'bold',
                             fontFamily: 'monospace'
                           }}
                           itemStyle={{ color: '#38BDF8' }}
                         />
-                        <Area 
-                          type="monotone" 
-                          dataKey="commits" 
+                        <Area
+                          type="monotone"
+                          dataKey="commits"
                           name="Total Commits"
-                          stroke="#3B82F6" 
-                          strokeWidth={3} 
-                          fillOpacity={1} 
-                          fill="url(#velocityGlow)" 
-                          activeDot={{ r: 6, fill: '#38BDF8', stroke: '#fff', strokeWidth: 2 }} 
+                          stroke="#3B82F6"
+                          strokeWidth={3}
+                          fillOpacity={1}
+                          fill="url(#velocityGlow)"
+                          activeDot={{ r: 6, fill: '#38BDF8', stroke: '#fff', strokeWidth: 2 }}
                         />
-                        <Area 
-                          type="monotone" 
-                          dataKey="prs" 
+                        <Area
+                          type="monotone"
+                          dataKey="prs"
                           name="Merged PRs"
-                          stroke="#10B981" 
-                          strokeWidth={2} 
-                          fillOpacity={1} 
-                          fill="url(#prsGlow)" 
+                          stroke="#10B981"
+                          strokeWidth={2}
+                          fillOpacity={1}
+                          fill="url(#prsGlow)"
                         />
                       </AreaChart>
-                    </ResponsiveContainer>
+                    )}
                   </motion.div>
                 )}
 

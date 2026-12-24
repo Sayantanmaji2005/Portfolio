@@ -31,7 +31,7 @@ const specialties = [
  */
 const HangingIdCard = () => {
   const stageRef = useRef(null);
-  const isInView = useInView(stageRef, { once: true, amount: 0.25 });
+  const isInView = useInView(stageRef, { once: true, amount: 0.08 });
   const [isFlipped, setIsFlipped] = useState(false);
   const [glare, setGlare] = useState({ x: 35, y: 25, active: false });
 
@@ -488,41 +488,42 @@ const About = () => {
               transformStyle: 'preserve-3d',
               willChange: 'transform',
             }}
-            className="mx-auto w-[96%] sm:w-[94%] rounded-t-[24px] sm:rounded-t-[34px] p-[3px] bg-gradient-to-b from-[#E5E7EB] via-[#CBD5E1] to-[#94A3B8] shadow-[0_32px_80px_-20px_rgba(15,23,42,0.28)]"
+            className="mx-auto w-[98%] sm:w-[94%] rounded-t-[16px] sm:rounded-t-[34px] p-[2px] sm:p-[3px] bg-gradient-to-b from-[#E5E7EB] via-[#CBD5E1] to-[#94A3B8] shadow-[0_24px_64px_-18px_rgba(15,23,42,0.28)]"
           >
             {/* Precision Black Glass Display Bezel */}
-            <div className="rounded-t-[21px] sm:rounded-t-[31px] bg-[#0B0C10] px-3 sm:px-6 pt-5 sm:pt-7 pb-3 sm:pb-4 relative">
+            <div className="rounded-t-[14px] sm:rounded-t-[31px] bg-[#0B0C10] px-2 sm:px-6 pt-3.5 sm:pt-7 pb-2 sm:pb-4 relative">
               {/* Camera Dot */}
-              <div className="absolute top-2 sm:top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#181A20] border border-slate-700 flex items-center justify-center">
-                  <span className="w-1 h-1 rounded-full bg-emerald-400/90" />
+              <div className="absolute top-1.5 sm:top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full bg-[#181A20] border border-slate-700 flex items-center justify-center">
+                  <span className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full bg-emerald-400/90" />
                 </span>
               </div>
 
               {/* ── CRISP HIGH-CONTRAST LIGHT MACBOOK DISPLAY ── */}
               <motion.div
                 style={{ opacity: screenOpacity }}
-                className="relative rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner"
+                className="relative rounded-md sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner"
               >
                 {/* Clean macOS Browser Toolbar */}
-                <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-[#F8FAFC] border-b border-slate-200">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                <div className="sticky top-0 z-30 flex items-center justify-between gap-2 px-2.5 sm:px-6 py-2 sm:py-3 bg-[#F8FAFC] border-b border-slate-200">
+                  <div className="hidden xs:flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1 sm:gap-1.5">
+                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]" />
+                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]" />
+                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]" />
                     </div>
-                    <span className="ml-2 px-3 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono font-semibold text-slate-700 hidden xs:inline shadow-xs">
+                    <span className="ml-1.5 px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-700 hidden md:inline shadow-xs">
                       sayantanmaji.dev/profile
                     </span>
                   </div>
 
-                  {/* Clean Segmented Tabs */}
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200/70 text-[11px] font-bold">
+                  {/* Clean Segmented Tabs (widescreen scrollable on ultra-narrow screens) */}
+                  <div className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-xl bg-slate-200/70 text-[10px] sm:text-[11px] font-bold overflow-x-auto no-scrollbar mx-auto xs:mx-0">
                     {[
                       { id: 'mac-story', label: 'Overview' },
-                      { id: 'mac-academics', label: 'Academics & Stack' },
-                      { id: 'mac-registry', label: 'Personal Info' },
+                      { id: 'mac-id-card', label: 'ID Pass', mobileOnly: true },
+                      { id: 'mac-academics', label: 'Academics' },
+                      { id: 'mac-registry', label: 'Personal' },
                     ].map((tab) => {
                       const active = activeTab === tab.id;
                       return (
@@ -530,7 +531,7 @@ const About = () => {
                           key={tab.id}
                           type="button"
                           onClick={() => scrollInsideMac(tab.id)}
-                          className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                          className={`${tab.mobileOnly ? 'lg:hidden' : ''} px-2.5 sm:px-3 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                             active
                               ? 'bg-white text-slate-950 shadow-xs'
                               : 'text-slate-600 hover:text-slate-950'
@@ -543,7 +544,7 @@ const About = () => {
                   </div>
                 </div>
 
-                {/* Crisp Scrollable Display Content (Scrollbar Hidden!) */}
+                {/* Crisp Scrollable Display Content (Widescreen Laptop Height on Mobile, Scrollbar Hidden) */}
                 <div
                   ref={screenScrollRef}
                   onScroll={(e) => {
@@ -553,27 +554,27 @@ const About = () => {
                     else if (top < 470) setActiveTab('mac-academics');
                     else setActiveTab('mac-registry');
                   }}
-                  className="h-[520px] sm:h-[580px] lg:h-[620px] overflow-y-auto overscroll-contain macbook-scroll bg-[#F8FAFC] px-4 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-8 text-slate-900 relative"
+                  className="h-[290px] sm:h-[520px] lg:h-[620px] overflow-y-auto overscroll-contain macbook-scroll bg-[#F8FAFC] px-3.5 sm:px-8 lg:px-10 py-4 sm:py-8 space-y-6 sm:space-y-8 text-slate-900 relative"
                 >
                   {/* ── SECTION 1: Executive Overview + Story/Mission/Values + Hanging ID Card ── */}
                   <div
                     id="mac-story"
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-8 border-b border-slate-200"
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start pb-6 sm:pb-8 border-b border-slate-200"
                   >
                     {/* Left Column (7 Cols) */}
-                    <div className="lg:col-span-7 space-y-5">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-5">
                       <div>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 mb-3">
-                          <FiCode className="w-3.5 h-3.5" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 mb-2 sm:mb-3">
+                          <FiCode className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                           FULL-STACK &amp; APPLIED AI ENGINEER
                         </span>
                         <h4
-                          className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-[1.18]"
+                          className="text-lg sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-[1.18]"
                           style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
                         >
                           Building scalable web platforms, diagnostic AI systems, and reliable cloud products from Haldia.
                         </h4>
-                        <p className="mt-3 text-[13.5px] sm:text-sm leading-relaxed text-slate-700 font-normal">
+                        <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-slate-700 font-normal">
                           Computer Science Engineering undergraduate at{' '}
                           <strong className="font-bold text-slate-950">Haldia Institute of Technology (2023–2027)</strong>{' '}
                           focused on clean full-stack architecture, Groq &amp; Gemini LLM pipelines, and production-ready MERN applications.
@@ -581,7 +582,7 @@ const About = () => {
                       </div>
 
                       {/* Clean 3-Card Story / Mission / Craft Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
                         <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-blue-600">
                           <h5 className="text-xs font-extrabold uppercase tracking-wider text-blue-700 font-mono">
                             Background
@@ -623,7 +624,10 @@ const About = () => {
                     </div>
 
                     {/* Right Column: Interactive Drop-In Hanging ID Badge (5 Cols) */}
-                    <div className="lg:col-span-5 rounded-2xl bg-gradient-to-b from-slate-100/80 to-blue-50/50 border border-slate-200 px-4 pb-4 pt-0 flex flex-col items-center justify-center shadow-xs overflow-hidden">
+                    <div
+                      id="mac-id-card"
+                      className="lg:col-span-5 rounded-2xl bg-gradient-to-b from-slate-100/80 to-blue-50/50 border border-slate-200 px-3 sm:px-4 pb-4 pt-0 flex flex-col items-center justify-center shadow-xs overflow-hidden"
+                    >
                       <HangingIdCard />
                     </div>
                   </div>
@@ -811,9 +815,9 @@ const About = () => {
               </motion.div>
 
               {/* Bottom Black Chin with Crisp Silver Wordmark */}
-              <div className="pt-2.5 sm:pt-3 pb-0.5 text-center">
+              <div className="pt-1.5 sm:pt-3 pb-0.5 text-center">
                 <span
-                  className="text-[11px] sm:text-xs font-semibold tracking-wide select-none"
+                  className="text-[9.5px] sm:text-xs font-semibold tracking-wide select-none"
                   style={{ color: '#CBD5E1' }}
                 >
                   MacBook Pro
@@ -825,9 +829,9 @@ const About = () => {
           {/* Unibody Silver Aluminum Base Lip + Thumb-Notch */}
           <motion.div
             style={{ opacity: baseOpacity }}
-            className="relative mx-auto w-full h-3.5 sm:h-4 rounded-b-xl sm:rounded-b-2xl bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8] shadow-[0_18px_35px_-12px_rgba(15,23,42,0.3)] border-t border-white/70"
+            className="relative mx-auto w-full h-2.5 sm:h-4 rounded-b-lg sm:rounded-b-2xl bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.3)] border-t border-white/70"
           >
-            <div className="mx-auto w-20 sm:w-28 h-1.5 sm:h-2 rounded-b-lg bg-gradient-to-b from-[#94A3B8] to-[#CBD5E1] shadow-inner" />
+            <div className="mx-auto w-14 sm:w-28 h-1 sm:h-2 rounded-b-md sm:rounded-b-lg bg-gradient-to-b from-[#94A3B8] to-[#CBD5E1] shadow-inner" />
           </motion.div>
         </motion.div>
       </div>
