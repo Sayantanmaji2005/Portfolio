@@ -49,7 +49,7 @@ const Contact = () => {
       'template_h777mu9',
       formRef.current,
       '38FgU95l0kT1y-_G2'
-    ).then((result) => {
+    ).then(() => {
         setStatus('success');
         setFormData({ name: '', email: '', subject: '', message: '' });
         setTimeout(() => setStatus('idle'), 5000); // Reset after 5s
@@ -79,7 +79,7 @@ const Contact = () => {
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
         className="mb-16 relative"
       >
-        <span className="section-label mb-2">10 // Get In Touch</span>
+        <span className="section-label mb-2">11 // Get In Touch</span>
         <span className="text-xs font-mono font-medium text-slate-400 block mb-2">That's all for now.</span>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
@@ -104,7 +104,13 @@ const Contact = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
         
         {/* Left Column: Info card */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
+        <motion.div
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex flex-col justify-between space-y-6"
+        >
           <div className="space-y-4">
             <h4 className="text-xl font-bold" style={{ fontFamily:'Outfit,sans-serif', color:'var(--text-primary)' }}>
               Let's create something modern.
@@ -173,10 +179,16 @@ const Contact = () => {
           <div className="text-[10px] text-slate-500 font-mono">
             * Transmitting encrypted connection logs.
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Contact form */}
-        <div className="lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7"
+        >
           <div className="aurora-card rounded-2xl p-6 sm:p-8 hover:border-secondary/20 transition-all duration-500 relative overflow-hidden h-full">
             <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
 
@@ -293,7 +305,7 @@ const Contact = () => {
               )}
             </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </section>

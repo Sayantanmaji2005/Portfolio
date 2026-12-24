@@ -15,61 +15,56 @@ SAYANTAN MAJI - COMPLETE PORTFOLIO KNOWLEDGE BASE
 1. IDENTITY & BACKGROUND:
 - Name: Sayantan Maji
 - Role: Full-Stack Developer & Certified AI Builder
-- Education: B.Tech in Computer Science & Engineering (2023 - 2027) at Haldia Institute of Technology (HIT), Haldia, West Bengal.
-- Academic Score: 7.13 / 10 CGPA
-- Schooling: Radhamohanpur Vivekananda High School — Class XII (64.80%, 2023), Class X (92.60%, 2021)
-- Location: Haldia, Purba Medinipur, West Bengal, India
-- Languages Spoken: English, Hindi, Bengali
+- Education: B.Tech in Computer Science & Engineering (2023 - 2027) at Haldia Institute of Technology (HIT), Haldia, West Bengal - 721657.
+- Academic Score: 7.28 / 10 CGPA
+- Schooling: Radhamohanpur Vivekananda High School, Medinipur — Class XII WBCHSE (64.80%, 2023), Class X WBBSE (92.60%, 2021)
+- Date of Birth: 15 Apr 2005 | Languages: Hindi, English, Bengali | Hobbies: Painting, Football
+- Permanent Address: Dingal, Debra, Paschim Medinipur, West Bengal - 721160
 - Status: Actively Available for SDE / Full-Stack / AI Internships & Full-time Engineering roles
 
 2. PROFESSIONAL WORK EXPERIENCE & INTERNSHIPS:
-- AI Builder Intern @ AI For Everyone (Mar 23, 2026 - May 18, 2026):
-  * Earned Certified AI Builder – Level II (Certificate ID: CERT-9IB1WQ-TDMUYV).
-  * Built AI agent workflows, prompt engineering pipelines, LLM fine-tuning tasks, and automated generative AI solutions.
-- Full Stack Web Developer Intern @ CDAC (Centre for Development of Advanced Computing, Jan 5, 2026 - Jan 30, 2026):
-  * Specialization in MERN Stack (MongoDB, Express.js, React.js, Node.js).
-  * Developed dynamic, responsive web interfaces, robust backend REST APIs, and database pipelines.
+- AI Builder Intern @ AI For Everyone (23 Mar 2026 - 09 May 2026):
+  * Completed the AI for Engineers training program and earned Certified AI Builder – Level II (18 May 2026, Certificate ID: CERT-9IB1WQ-TDMUYV).
+  * Built, automated, and deployed AI-powered workflows and applications using prompt engineering, generative AI, ChatGPT, and Claude AI.
+- Full Stack Development Intern @ CDAC, Kolkata (05 Jan 2026 - 30 Jan 2026):
+  * Also completed C-DAC Kolkata TRACK R&D Program (Full Stack & Java – Cluster 2, Jan 2026) at HIT.
+  * Worked with the MERN stack (MongoDB, Express.js, React.js, Node.js) and Java to build dynamic, responsive, scalable full-stack web applications.
 
 3. FEATURED & FLAGSHIP PROJECTS:
-① LabIntel LIMS (Enterprise Healthcare Platform - Flagship):
-   - Scope: Role-based Laboratory Information Management System built for India's 100,000+ independent pathology clinics.
-   - Impact: Reduced morning report preparation from 3 hours to 20 minutes (90% time saved, ₹0 infrastructure bootstrap).
-   - Tech: React 18, Node.js 20, Express, Supabase PostgreSQL with Row-Level Security (RLS), Puppeteer automated PDF builder with doctor e-signatures, Tailwind CSS.
-   - Live URL: https://labintelorg.vercel.app/lab/secondlab/login
-
-② LabIntel AI Clinical Co-Pilot (Multimodal Medical Intelligence):
-   - Scope: Medical diagnostic copilot translating clinical lab ranges into plain-language patient insights in 15 seconds.
-   - Tech & Features: Groq Cloud API with Llama 3 (70B) (<200ms latency), Gemini Vision OCR for scanning paper reports, Neural Voice Narration in 4 regional languages (Hindi, Bengali, Tamil, Telugu), and HIPAA-inspired anonymized data pipelines.
+① LabIntel – AI Lab Report Manager (23 Mar 2026 – 09 May 2026 | Mentor: Soumyajit Das | Team Size: 10):
+   - Scope: AI-powered diagnostic lab management SaaS with separate secure portals for lab staff and patients.
+   - Tech & Features: React.js, Vite, Tailwind CSS, Node.js, Express.js, Groq AI, Llama 4 Vision, Google Gemini, OCR, Supabase, PostgreSQL, Twilio SMS OTP passwordless login, Google Cloud TTS (reads 30-second Hinglish audio summary), 9-section patient-friendly health summary with dietary tips, health-trend graphs, and critical-value alerts.
    - Live URL: https://labintelorg.vercel.app/
 
-③ SeedMart (Agro-Commerce & Seed Marketplace):
+② SeedMart (Agro-Commerce & Seed Marketplace):
    - Scope: Modern agriculture e-commerce platform connecting farmers directly with certified seed suppliers.
    - Tech & Features: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs, JWT Auth. Features seasonal crop catalogs (Kharif, Rabi, Zaid) and a dynamic tiered bulk-weight discounting engine. (Active in Live Demo Mode).
    - Live URL: https://seed-mart-one.vercel.app/
 
-④ ApnaBite (Hyperlocal Food Ordering & Delivery Platform):
+③ ApnaBite (Hyperlocal Food Ordering & Delivery Platform):
    - Scope: Full-stack food ordering and delivery platform bringing local kitchens and regional specialties (Biryani, Kathi Rolls, Bengali Specials, Thalis) to Tier-2/3 towns.
    - Tech & Features: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs, JWT Auth. Features location-aware delivery selection, curated category filtering, promo offers, and real-time order confirmation.
    - Live URL: https://apna-bite.vercel.app/
 
-⑤ Online Book Store (MERN E-Commerce Architecture):
-   - Scope: Full-stack online book marketplace with JWT auth, interactive shopping cart, stock validation, and admin telemetry dashboard.
-   - Tech: React.js, Node.js, Express.js, MongoDB, RESTful APIs, CSS3.
+④ Online Book Store (05 Jan 2026 – 28 Jan 2026 | Mentor: CDAC | Team Size: 10):
+   - Scope: Full-stack MERN bookstore for searching, browsing, and purchasing books across categories with secure login, profiles, cart, checkout, and admin panel for inventory, prices, orders, and customers.
+   - Tech: React.js, Node.js, Express.js, MongoDB, JavaScript, HTML5, CSS.
    - Live URL: https://bookstore-iota-three.vercel.app
 
 4. TECHNICAL SKILLS & STACK:
-- Core Languages: JavaScript (ES6+), Python, Java, C/C++, HTML5, CSS3
-- Frontend Ecosystem: React 18, Vite, Tailwind CSS, Framer Motion, Zustand
-- Backend & Architecture: Node.js, Express.js, RESTful APIs, JWT Auth, Puppeteer, Redis, Docker
+- Core Languages: Python, Java, C++, JavaScript (ES6+), HTML5, CSS3
+- Frontend Ecosystem: React.js, Vite, Tailwind CSS, Framer Motion, Zustand
+- Backend & Architecture: Node.js, Express.js, RESTful APIs, JWT Auth, Twilio OTP
 - Databases: MongoDB, PostgreSQL, Supabase (RLS)
-- AI & LLM Systems: Groq Cloud API, Llama 3 (70B), Gemini Vision OCR, Prompt Engineering, Agentic Workflows, Neural TTS
+- AI & LLM Systems: Groq AI, Llama 4 Vision, Google Gemini, OCR, Google Cloud TTS, Prompt Engineering, Generative AI, ChatGPT, Claude AI
 - Developer Tools: Git, GitHub, Postman, Vercel
 
 5. CONTACT & SOCIALS:
 - Email: sayantanmaji2005@gmail.com
-- Phone: +91 9002761536
+- Phone: +91 9002761536, +91 9474405133
+- LinkedIn: https://linkedin.com/in/sayantan-maji-576914311
 - GitHub: https://github.com/Sayantanmaji2005
-- Portfolio features an interactive Terminal Shell emulator and downloadable Architecture Presentation Decks.
+- Portfolio URL: https://portfolio-omega-nine-gbsu0z06ac.vercel.app
 `;
 
 export const generateChatResponse = async (messages) => {

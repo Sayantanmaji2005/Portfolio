@@ -1,25 +1,34 @@
 import React from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 /**
- * Ultra-High Performance Aesthetic Background (120 FPS, 0 Lag).
- * Uses pure pre-computed CSS radial-gradients without expensive runtime `filter: blur()`.
+ * Ultra-High Performance Aesthetic Background (120 FPS, 0 Lag)
+ * with subtle live scroll-linked parallax depth.
  */
 const ProfessionalBackground = () => {
+  const { scrollYProgress } = useScroll();
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 90, damping: 28 });
+
+  const midGlowY = useTransform(smoothScroll, [0, 1], [0, -140]);
+  const bottomGlowY = useTransform(smoothScroll, [0, 1], [0, 120]);
+  const gridY = useTransform(smoothScroll, [0, 1], [0, -60]);
+
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1] bg-[var(--bg-base)] transition-colors duration-300">
       {/* ── Dark Mode Linear / Vercel Deep Atmosphere ── */}
       <div className="absolute inset-0 opacity-0 dark:opacity-100 bg-[#0B0F19] transition-opacity duration-300">
-        {/* Developer Blueprint Micro-Dot Grid */}
-        <div 
-          className="absolute inset-0 opacity-30"
+        {/* Developer Blueprint Micro-Dot Grid with live scroll drift */}
+        <motion.div
+          className="absolute -inset-20 opacity-30"
           style={{
-            backgroundImage: 'radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px)',
+            y: gridY,
+            backgroundImage: 'radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px)',
             backgroundSize: '28px 28px'
           }}
         />
 
         {/* Ambient Top Light Beam — Pure Gradient (0 CPU/GPU Lag) */}
-        <div 
+        <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[450px]"
           style={{
             background: 'radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 70%)'
@@ -27,18 +36,20 @@ const ProfessionalBackground = () => {
         />
 
         {/* Ambient Mid-Right Glow */}
-        <div 
+        <motion.div
           className="absolute top-[35%] right-[5%] w-[600px] h-[600px]"
           style={{
-            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.09) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 70%)'
+            y: midGlowY,
+            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 70%)'
           }}
         />
 
         {/* Ambient Bottom-Left Glow */}
-        <div 
+        <motion.div
           className="absolute bottom-[10%] left-[5%] w-[600px] h-[600px]"
           style={{
-            background: 'radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, rgba(37, 99, 235, 0.03) 40%, transparent 70%)'
+            y: bottomGlowY,
+            background: 'radial-gradient(circle, rgba(6, 182, 212, 0.09) 0%, rgba(37, 99, 235, 0.03) 40%, transparent 70%)'
           }}
         />
       </div>
@@ -46,19 +57,21 @@ const ProfessionalBackground = () => {
       {/* ── Light Mode Clean Atmosphere ── */}
       <div className="absolute inset-0 opacity-100 dark:opacity-0 bg-[#F8FAFC] transition-opacity duration-300">
         {/* Soft Grid */}
-        <div 
-          className="absolute inset-0 opacity-20"
+        <motion.div
+          className="absolute -inset-20 opacity-20"
           style={{
+            y: gridY,
             backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px)',
             backgroundSize: '28px 28px'
           }}
         />
 
         {/* Soft Light Mode Radial Lighting */}
-        <div
+        <motion.div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px]"
           style={{
-            background: 'radial-gradient(circle at 50% 15%, rgba(37, 99, 235, 0.05) 0%, transparent 70%)',
+            y: midGlowY,
+            background: 'radial-gradient(circle at 50% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 70%)',
           }}
         />
       </div>

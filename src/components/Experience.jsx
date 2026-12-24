@@ -5,13 +5,12 @@ import CertificateModal from './CertificateModal';
 
 const Experience = () => {
   const containerRef = useRef(null);
-  const [activeStatusIndex, setActiveStatusIndex] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start center", "end center"]
+    offset: ['start center', 'end center'],
   });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   const experiences = [
     {
@@ -19,38 +18,37 @@ const Experience = () => {
       color: '#2563EB',
       glow: 'rgba(37,99,235,0.08)',
       role: 'AI Builder Intern',
-      period: '23 Mar, 2026 - 18 May, 2026',
+      period: '23 Mar 2026 – 09 May 2026',
       domain: 'IT / Computers - Software',
       tasks: [
         'Successfully completed the AI for Engineers training program and earned the Certified AI Builder – Level II certification.',
         'Gained practical experience in designing, building, automating, and deploying AI-powered workflows and applications.',
-        'Developed skills in AI solution design, prompt engineering, workflow automation, innovation, and solving real-world engineering problems using artificial intelligence technologies.'
+        'Developed skills in AI solution design, prompt engineering, workflow automation, innovation, and solving real-world engineering problems using artificial intelligence technologies.',
       ],
       skills: ['Artificial Intelligence', 'Machine Learning', 'Prompt Engineering', 'Generative AI', 'ChatGPT', 'Claude AI'],
-      certificateUrl: '/Ai-cirtificate.jpeg'
+      certificateUrl: '/Ai-cirtificate.jpeg',
     },
     {
-      company: 'CDAC',
+      company: 'CDAC, Kolkata',
       color: '#10B981',
       glow: 'rgba(16,185,129,0.08)',
-      role: 'Full Stack Web Developer Intern',
-      period: '05 Jan, 2026 - 30 Jan, 2026',
+      role: 'Full Stack Development Intern',
+      period: '05 Jan 2026 – 30 Jan 2026',
       domain: 'IT / Computers - Software',
       tasks: [
         'Learned and worked with the MERN stack, including MongoDB, Express.js, React.js, and Node.js for full-stack web development.',
         'Developed skills in building dynamic, responsive, and scalable web applications using JavaScript for both frontend and backend.',
-        'Focused on improving development skills and building innovative projects that solve real-world problems.'
+        'Focused on improving development skills and building innovative projects that solve real-world problems.',
       ],
       skills: ['HTML5', 'React.js', 'JavaScript', 'MongoDB', 'CSS', 'Express.js', 'Node.js'],
-      certificateUrl: '/CDAC_Certificate.jpeg'
-    }
+      certificateUrl: '/CDAC_Certificate.jpeg',
+    },
   ];
 
   return (
     <section id="experience" className="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
       {/* Header */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
@@ -73,9 +71,9 @@ const Experience = () => {
       <div ref={containerRef} className="relative max-w-3xl mx-auto pb-4">
         {/* Background faded track */}
         <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2px] bg-slate-200 dark:bg-white/10 z-0" />
-        
+
         {/* Glowing vertical timeline track */}
-        <motion.div 
+        <motion.div
           className="absolute left-4 sm:left-6 top-2 w-[2px] bg-gradient-to-b from-sky-500 via-emerald-500 to-purple-600 z-10"
           style={{ height: lineHeight, boxShadow: '0 0 10px rgba(56,189,248,0.6)' }}
         />
@@ -83,7 +81,6 @@ const Experience = () => {
         {/* Timeline Items */}
         {experiences.map((exp, index) => (
           <div key={index} className="relative pl-12 sm:pl-16 mb-8 group">
-            
             {/* Timeline node */}
             <div className="absolute left-4 sm:left-6 top-1.5 -translate-x-1/2 z-20 flex items-center justify-center">
               <motion.div
@@ -100,15 +97,16 @@ const Experience = () => {
             {/* Content card */}
             <motion.div
               className="bento-card p-6 sm:p-8 transition-all duration-300 relative overflow-hidden hover:border-sky-500/40"
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5 }}
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              style={{ willChange: 'transform, opacity' }}
             >
               {/* Header details */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4 mb-5">
                 <div>
-                  <h4 
+                  <h4
                     className="text-base sm:text-xl font-bold flex items-center gap-2 text-slate-900 dark:text-white"
                     style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
                   >
@@ -160,28 +158,18 @@ const Experience = () => {
                 <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col items-start">
                   <button
                     type="button"
-                    onClick={() => setSelectedCert({
-                      title: `${exp.company} Certification`,
-                      issuer: exp.company,
-                      url: exp.certificateUrl
-                    })}
+                    onClick={() =>
+                      setSelectedCert({
+                        title: `${exp.company} Certification`,
+                        issuer: exp.company,
+                        url: exp.certificateUrl,
+                      })
+                    }
                     className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-mono text-xs font-bold shadow-md transition-all cursor-pointer hover:scale-105"
                   >
                     <FiEye className="w-3.5 h-3.5" />
                     <span>View Certificate</span>
                   </button>
-
-                  {activeStatusIndex === index && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="mt-2 text-[11px] font-mono text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-left"
-                    >
-                      <FiCheck className="w-3.5 h-3.5 flex-shrink-0 text-amber-500" />
-                      <span>Certificate document is active.</span>
-                    </motion.div>
-                  )}
                 </div>
               )}
             </motion.div>

@@ -4,9 +4,14 @@ import './index.css'
 import './print.css'
 import App from './App.jsx'
 
-// Apply dark mode by default (user can toggle via the sun/moon button)
-document.documentElement.classList.add('dark');
-document.documentElement.style.colorScheme = 'dark';
+// Enforce light mode exclusively across the portfolio
+document.documentElement.classList.remove('dark');
+document.documentElement.style.colorScheme = 'light';
+try {
+  localStorage.setItem('theme', 'light');
+} catch {
+  // ignore storage errors
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,12 +1,15 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMessageSquare, FiX, FiSend, FiCpu } from 'react-icons/fi';
+import { FiX, FiSend, FiCpu } from 'react-icons/fi';
 import { generateChatResponse } from '../services/ai';
 import useSoundEffects from '../hooks/useSoundEffects';
+import NexaRobot3D from './NexaRobot3D';
 
 const Chatbot = () => {
   const { playClick, playHover } = useSoundEffects();
   const [isOpen, setIsOpen] = useState(false);
+  const [isBtnHovered, setIsBtnHovered] = useState(false);
+  const [spinKey, setSpinKey] = useState(0);
   const [messages, setMessages] = useState([
     { text: "Hi! I'm **NEXA AI**, Sayantan's dedicated Portfolio Intelligence Assistant. Ask me anything about his projects, architecture, tech stack, certifications, or experience!", isAi: true }
   ]);
@@ -32,6 +35,12 @@ const Chatbot = () => {
   useEffect(() => {
     scrollToBottom();
   }, [messages, isTyping]);
+
+  useEffect(() => {
+    const openHandler = () => setIsOpen(true);
+    window.addEventListener('open-nexa-chat', openHandler);
+    return () => window.removeEventListener('open-nexa-chat', openHandler);
+  }, []);
 
   const sendMessage = async (textToSend) => {
     if (!textToSend.trim() || isTyping) return;
@@ -66,27 +75,36 @@ const Chatbot = () => {
           scale: { delay: 2, type: 'spring' },
           y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
         }}
-        onMouseEnter={playHover}
-        onClick={() => { playClick(); setIsOpen(prev => !prev); }}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white shadow-2xl z-[100] overflow-visible group cursor-pointer hover:scale-105 active:scale-95"
-        style={{ padding: 0 }}
+        onMouseEnter={() => {
+          setIsBtnHovered(true);
+          playHover();
+        }}
+        onMouseLeave={() => setIsBtnHovered(false)}
+        onClick={() => {
+          playClick();
+          setSpinKey((k) => k + 1);
+          setIsOpen(prev => !prev);
+        }}
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 w-14 h-14 sm:w-[64px] sm:h-[64px] flex items-center justify-center z-[100] overflow-visible group cursor-pointer hover:scale-105 active:scale-95 transition-transform bg-transparent border-0"
+        style={{ padding: 0, filter: 'drop-shadow(0 8px 18px rgba(15, 23, 42, 0.22))' }}
         aria-label="Toggle NEXA AI Assistant"
       >
-        {/* Pulsing rings behind the button */}
-        <span className="absolute inset-0 rounded-full bg-blue-400 opacity-30 animate-ping" style={{ animationDuration: '3s' }}></span>
-        <span className="absolute inset-[-3px] rounded-full bg-cyan-400 opacity-20 animate-pulse"></span>
-        
-        {/* Button Content */}
-        <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
-          <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
-          <img src="/chatbot-icon.png" alt="NEXA AI" className="w-full h-full object-cover relative z-0" />
+        {/* 3D NEXA Robot floating directly without outer circle box */}
+        <div className="relative w-full h-full flex items-center justify-center">
+          <NexaRobot3D isHovered={isBtnHovered} triggerSpinKey={spinKey} />
         </div>
-        
+
+        {/* Hover label pill */}
+        <span className="hidden sm:inline-flex items-center gap-1.5 absolute right-full mr-2.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 border border-teal-500/30 shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
+          NEXA AI
+        </span>
+
         {/* Unread badge */}
         {!isOpen && messages.length === 1 && (
-          <span className="absolute top-0 right-0 flex h-3.5 w-3.5">
+          <span className="absolute top-1 right-1 flex h-3 w-3 z-20">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500 border-2 border-slate-900"></span>
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500 border-2 border-white dark:border-slate-900"></span>
           </span>
         )}
       </motion.button>

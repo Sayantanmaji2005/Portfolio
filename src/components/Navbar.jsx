@@ -1,194 +1,369 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  FiHome, 
-  FiUser, 
-  FiCpu, 
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  FiHome,
+  FiUser,
+  FiCpu,
   FiBriefcase,
   FiAward,
-  FiFolder, 
-  FiTerminal, 
+  FiFolder,
+  FiImage,
+  FiTerminal,
   FiGithub,
-  FiMail, 
-  FiSun, 
-  FiMoon,
-  FiEye
+  FiMail,
+  FiEye,
+  FiMenu,
+  FiX,
+  FiChevronDown,
+  FiArrowRight,
 } from 'react-icons/fi';
-import { FaSeedling, FaUtensils } from 'react-icons/fa6';
 import useSoundEffects from '../hooks/useSoundEffects';
 import useVisitorCount from '../hooks/useVisitorCount';
 
-const dockLinks = [
-  { id: 'home', label: 'Home', icon: <FiHome /> },
-  { id: 'about', label: 'About', icon: <FiUser /> },
-  { id: 'skills', label: 'Skills', icon: <FiCpu /> },
-  { id: 'experience', label: 'Experience', icon: <FiBriefcase /> },
-  { id: 'education', label: 'Education', icon: <FiAward /> },
-  { id: 'projects', label: 'Projects', icon: <FiFolder /> },
-  { id: 'terminal', label: 'Terminal', icon: <FiTerminal /> },
-  { id: 'vision', label: 'SeedMart Vision', icon: <FaSeedling /> },
-  { id: 'apnabite-vision', label: 'ApnaBite Vision', icon: <FaUtensils /> },
-  { id: 'github', label: 'GitHub', icon: <FiGithub /> },
-  { id: 'contact', label: 'Contact', icon: <FiMail /> },
+const primaryLinks = [
+  { id: 'about', label: 'About', icon: FiUser },
+  { id: 'skills', label: 'Skills', icon: FiCpu },
+  { id: 'experience', label: 'Experience', icon: FiBriefcase },
+  { id: 'education', label: 'Education', icon: FiAward },
+  { id: 'projects', label: 'Projects', icon: FiFolder },
+  { id: 'contact', label: 'Contact', icon: FiMail },
+];
+
+const secondaryLinks = [
+  {
+    id: 'gallery',
+    label: 'Visual Gallery',
+    desc: 'Interactive editorial photo archive',
+    icon: FiImage,
+    accent: 'text-sky-600 bg-sky-50 border-sky-200/80',
+  },
+  {
+    id: 'terminal',
+    label: 'Interactive Shell',
+    desc: 'Query developer specs & telemetry',
+    icon: FiTerminal,
+    accent: 'text-indigo-600 bg-indigo-50 border-indigo-200/80',
+  },
+  {
+    id: 'github',
+    label: 'GitHub Activity',
+    desc: 'Open-source repositories & stats',
+    icon: FiGithub,
+    accent: 'text-emerald-600 bg-emerald-50 border-emerald-200/80',
+  },
+];
+
+const allSections = [
+  { id: 'home', label: 'Home', icon: FiHome },
+  ...primaryLinks,
+  ...secondaryLinks.map(({ id, label, icon }) => ({ id, label, icon })),
 ];
 
 const Navbar = () => {
   const { playHover, playClick } = useSoundEffects();
   const { formattedCount } = useVisitorCount();
   const [activeSection, setActiveSection] = useState('home');
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved) return saved === 'dark';
-      return true;
-    }
-    return true;
-  });
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef(null);
 
-  /* ── Dynamic Theme Synchronization ── */
+  // Enforce clean light mode exclusively
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      root.style.colorScheme = 'dark';
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      root.style.colorScheme = 'light';
+    root.classList.remove('dark');
+    root.style.colorScheme = 'light';
+    try {
       localStorage.setItem('theme', 'light');
+    } catch {
+      // ignore storage errors
     }
-  }, [isDark]);
+  }, []);
 
-  /* ── Active-section observer ── */
+  // Passive scroll elevation tracking
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 18;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Track active viewport section across all anchors
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActiveSection(e.target.id)),
-      { rootMargin: '-50% 0px -45% 0px', threshold: 0 }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-48% 0px -46% 0px', threshold: 0 }
     );
 
-    dockLinks.forEach(({ id }) => {
+    const observed = [];
+    allSections.forEach(({ id }) => {
       const el = document.getElementById(id);
-      if (el) observer.observe(el);
+      if (el) {
+        observer.observe(el);
+        observed.push(el);
+      }
     });
 
     return () => {
-      dockLinks.forEach(({ id }) => {
-        const el = document.getElementById(id);
-        if (el) observer.unobserve(el);
-      });
+      observed.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+    };
+  }, []);
+
+  // Close menus on outside click or Escape
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    const onPointerDown = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
     };
   }, []);
 
   const scrollToSection = (id) => {
+    playClick();
+    setMoreOpen(false);
+    setMobileOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const isSecondaryActive = secondaryLinks.some((item) => item.id === activeSection);
+
   return (
     <motion.header
-      initial={{ y: -100, opacity: 0 }}
+      initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 py-3 px-4 sm:px-8 flex items-center justify-between border-b backdrop-blur-xl transition-colors duration-300 bg-white/80 dark:bg-[#0B0F19]/85 border-slate-200/80 dark:border-white/10"
+      transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none"
     >
-      {/* ── Left Branding Logo ── */}
-      <div 
-        className="flex items-center gap-2.5 cursor-pointer select-none"
-        onClick={() => scrollToSection('home')}
-      >
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white font-black text-xs shadow-md">
-          SM
-        </div>
-        <span className="hidden sm:inline-block font-bold text-sm tracking-tight text-slate-900 dark:text-white" style={{ fontFamily: 'Syne, Outfit, sans-serif' }}>
-          Sayantan Maji
-        </span>
-      </div>
+      <div className="max-w-6xl mx-auto pointer-events-auto">
+        {/* ── Floating Full-Rounded Capsule Pill Navbar ── */}
+        <nav
+          aria-label="Primary navigation"
+          className={`flex items-center justify-between gap-3 rounded-full px-5 sm:px-7 transition-all duration-300 backdrop-blur-2xl border ${
+            scrolled
+              ? 'py-2.5 border-slate-200/95 shadow-[0_18px_46px_rgba(15,23,42,0.14)]'
+              : 'py-2.5 sm:py-3 border-white/80 shadow-[0_12px_36px_rgba(15,23,42,0.11)]'
+          }`}
+          style={{
+            backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.96)' : 'rgba(248, 250, 252, 0.92)',
+          }}
+        >
+          {/* Left: Bold Calligraphic Signature Wordmark Only */}
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            onMouseEnter={playHover}
+            className="cursor-pointer focus:outline-none shrink-0 group text-left py-0.5"
+            aria-label="Scroll to top"
+          >
+            <span
+              className="text-[22px] sm:text-[25px] font-bold italic tracking-[-0.025em] text-[#090D16] group-hover:opacity-85 transition-opacity leading-none block pr-1.5"
+              style={{ fontFamily: 'Newsreader, Georgia, serif' }}
+            >
+              Sayantan{' '}
+              <span className="bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent pr-1">
+                Maji
+              </span>
+            </span>
+          </button>
 
-      {/* ── Center Navigation Dock ── */}
-      <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-0.5 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-950/90 border border-slate-200/80 dark:border-slate-800 shadow-lg backdrop-blur-xl transition-colors duration-300 max-w-[calc(100vw-110px)] sm:max-w-none overflow-x-auto no-scrollbar">
-        {dockLinks.map(({ id, label, icon }) => {
-          const isActive = activeSection === id;
-          return (
-            <div key={id} className="relative group shrink-0">
+          {/* Center: Bold Capsule Navigation Links (Desktop lg+) */}
+          <div className="hidden lg:flex items-center gap-1">
+            {primaryLinks.map(({ id, label }) => {
+              const isActive = activeSection === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => scrollToSection(id)}
+                  onMouseEnter={playHover}
+                  className={`relative px-3.5 py-1.5 rounded-full text-[13.5px] tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? 'text-blue-700 font-bold'
+                      : 'text-[#0F172A] hover:text-blue-700 hover:bg-slate-200/60 font-semibold'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="floatingNavActivePill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-white border border-slate-200/90 shadow-xs -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
+
+            {/* Explore Dropdown Pill */}
+            <div ref={moreRef} className="relative">
               <button
-                onClick={(e) => {
-                  e.preventDefault();
+                type="button"
+                onClick={() => {
                   playClick();
-                  scrollToSection(id);
+                  setMoreOpen((v) => !v);
                 }}
                 onMouseEnter={playHover}
-                className={`p-1.5 sm:p-2.5 rounded-xl transition-all duration-300 flex items-center justify-center cursor-pointer relative ${
-                  isActive
-                    ? 'text-blue-600 dark:text-white bg-white dark:bg-white/20 shadow-sm font-bold scale-105'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10'
+                aria-expanded={moreOpen}
+                className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[13.5px] tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${
+                  isSecondaryActive || moreOpen
+                    ? 'text-blue-700 font-bold bg-white border border-slate-200/90 shadow-xs'
+                    : 'text-[#0F172A] hover:text-blue-700 hover:bg-slate-200/60 font-semibold'
                 }`}
-                aria-label={label}
               >
-                <span className="text-sm sm:text-lg [&>svg]:w-3.5 sm:[&>svg]:w-4.5 [&>svg]:h-3.5 sm:[&>svg]:h-4.5">
-                  {icon}
-                </span>
-
-                {/* Active indicator dot */}
-                {isActive && (
-                  <motion.span
-                    layoutId="dockActiveDot"
-                    className="absolute -bottom-1 w-1 h-1 rounded-full bg-blue-600 dark:bg-sky-400 shadow-[0_0_8px_#38bdf8]"
-                    transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  />
-                )}
+                <span>Explore</span>
+                <FiChevronDown
+                  className={`w-3.5 h-3.5 text-slate-700 transition-transform duration-200 ${
+                    moreOpen ? 'rotate-180 text-blue-700' : ''
+                  }`}
+                />
               </button>
 
-              {/* Tooltip Label on Hover */}
-              <div className="absolute top-12 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-slate-900/90 text-white text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none border border-slate-700 shadow-xl">
-                {label}
-              </div>
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-1/2 -translate-x-1/2 mt-3.5 w-[290px] rounded-2xl bg-white backdrop-blur-2xl border border-slate-200 shadow-[0_24px_60px_rgba(15,23,42,0.16)] overflow-hidden z-50 p-2 space-y-0.5"
+                  >
+                    {secondaryLinks.map((item) => {
+                      const Icon = item.icon;
+                      const active = activeSection === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => scrollToSection(item.id)}
+                          onMouseEnter={playHover}
+                          className={`group w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                            active ? 'bg-blue-50/80' : 'hover:bg-slate-50'
+                          }`}
+                        >
+                          <div className={`p-2 rounded-xl border ${item.accent} shrink-0`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-[13px] font-bold text-slate-900 leading-tight">
+                              {item.label}
+                            </p>
+                            <p className="text-[11px] text-slate-500 mt-0.5 leading-snug truncate">
+                              {item.desc}
+                            </p>
+                          </div>
+                          <FiArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
+                        </button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          );
-        })}
-      </div>
+          </div>
 
-      {/* ── Right Action Controls ── */}
-      <div className="flex items-center gap-2 sm:gap-2.5">
-        {/* Visitor Counter Badge */}
-        <div 
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 font-mono text-[11px] sm:text-xs font-bold shadow-sm backdrop-blur-md"
-          title="Total Unique Portfolio Visitors"
-        >
-          <FiEye className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
-          <span>{formattedCount}</span>
-          <span className="hidden xl:inline text-[10px] text-slate-500 dark:text-slate-400 font-normal">visits</span>
-        </div>
+          {/* Right: Clean Floating Pill Status Cluster (No Resume button) */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Visitor Counter Capsule */}
+            <div
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 text-[#0F172A] font-mono text-[11.5px] font-bold shadow-xs"
+              title="Total Unique Portfolio Visitors"
+            >
+              <FiEye className="w-3.5 h-3.5 text-blue-700" />
+              <span>{formattedCount}</span>
+            </div>
 
-        {/* Availability Badge */}
-        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-          <span>Open to Work</span>
-        </div>
+            {/* Live Open to Work Capsule */}
+            <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[11.5px] font-bold tracking-tight shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+              </span>
+              <span>Open to Work</span>
+            </div>
 
-        {/* Theme Toggle Button */}
-        <button
-          onClick={() => {
-            playClick();
-            setIsDark(!isDark);
-          }}
-          onMouseEnter={playHover}
-          className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-amber-500 dark:text-sky-400 bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-300 cursor-pointer flex items-center justify-center shadow-sm overflow-hidden"
-          aria-label="Toggle theme"
-          title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-        >
-          <motion.div
-            key={isDark ? 'sun' : 'moon'}
-            initial={{ rotate: -70, scale: 0.6, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center justify-center"
-          >
-            {isDark ? (
-              <FiSun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-400" />
-            ) : (
-              <FiMoon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-indigo-600" />
-            )}
-          </motion.div>
-        </button>
+            {/* Mobile / Tablet Hamburger */}
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                setMobileOpen((v) => !v);
+              }}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="lg:hidden w-9 h-9 rounded-full bg-white border border-slate-200/90 text-slate-900 hover:bg-slate-100 flex items-center justify-center shadow-xs cursor-pointer active:scale-95 transition-all"
+            >
+              {mobileOpen ? <FiX className="w-4 h-4" /> : <FiMenu className="w-4 h-4" />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile / Tablet Rounded Floating Glass Sheet */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:hidden mt-2.5 rounded-3xl p-4 bg-white backdrop-blur-2xl border border-slate-200 shadow-[0_24px_60px_rgba(15,23,42,0.16)]"
+            >
+              <div className="flex items-center justify-between px-1 pb-3 mb-3 border-b border-slate-200/80">
+                <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold text-emerald-700">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Open to Work
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-slate-600">
+                  <FiEye className="w-3.5 h-3.5 text-blue-700" />
+                  {formattedCount} visits
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                {allSections.map(({ id, label, icon }) => {
+                  const Icon = icon;
+                  const active = activeSection === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => scrollToSection(id)}
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold transition-colors cursor-pointer text-left ${
+                        active
+                          ? 'bg-blue-600 text-white shadow-sm'
+                          : 'bg-slate-50 text-slate-800 hover:bg-slate-100 border border-slate-200/70'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.header>
   );

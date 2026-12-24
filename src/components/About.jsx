@@ -1,344 +1,835 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { FiBookOpen, FiActivity, FiCpu, FiShield, FiUser, FiPenTool, FiMapPin } from 'react-icons/fi';
+import { useRef, useState } from 'react';
+import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import {
+  FiBookOpen,
+  FiActivity,
+  FiCpu,
+  FiShield,
+  FiUser,
+  FiPenTool,
+  FiMapPin,
+  FiChevronDown,
+  FiAward,
+  FiCode,
+  FiRotateCw,
+} from 'react-icons/fi';
 
 const specialties = [
-  { name: 'React.js', color: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30' },
-  { name: 'Node.js', color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' },
-  { name: 'Express.js', color: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30' },
-  { name: 'MongoDB', color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30' },
-  { name: 'JavaScript', color: 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/30' },
-  { name: 'HTML5/CSS3', color: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/30' },
-  { name: 'Groq AI', color: 'bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/30' },
-  { name: 'Supabase', color: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30' },
+  { name: 'React.js', color: 'bg-sky-50 text-sky-800 border-sky-200' },
+  { name: 'Node.js', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  { name: 'Express.js', color: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
+  { name: 'MongoDB', color: 'bg-amber-50 text-amber-800 border-amber-200' },
+  { name: 'JavaScript', color: 'bg-yellow-50 text-yellow-800 border-yellow-300' },
+  { name: 'HTML5/CSS3', color: 'bg-orange-50 text-orange-800 border-orange-200' },
+  { name: 'Groq AI', color: 'bg-pink-50 text-pink-800 border-pink-200' },
+  { name: 'Supabase', color: 'bg-teal-50 text-teal-800 border-teal-200' },
 ];
 
-const cardVar = {
-  hidden: { opacity: 0, y: 30, scale: 0.96 },
-  visible: (i) => ({
-    opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: { 
-      duration: 0.5, 
-      delay: i * 0.08, 
-      ease: [0.16, 1, 0.3, 1]
-    },
-  }),
+/**
+ * Photorealistic Drop-In Hanging PVC Smart ID Card & Woven Lanyard inside MacBook Display.
+ * Drops down from the top pin with natural spring physics & pendulum swing when scrolled into view.
+ */
+const HangingIdCard = () => {
+  const stageRef = useRef(null);
+  const isInView = useInView(stageRef, { once: true, amount: 0.25 });
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [glare, setGlare] = useState({ x: 35, y: 25, active: false });
+
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+
+  const smoothTiltX = useSpring(tiltX, { stiffness: 190, damping: 18 });
+  const smoothTiltY = useSpring(tiltY, { stiffness: 190, damping: 18 });
+  const swingFromDrag = useTransform(dragX, [-80, 80], [11, -11]);
+  const smoothSwing = useSpring(swingFromDrag, { stiffness: 165, damping: 14 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    tiltX.set(-(py - 0.5) * 12);
+    tiltY.set((px - 0.5) * 14);
+    setGlare({ x: Math.round(px * 100), y: Math.round(py * 100), active: true });
+  };
+
+  const handleMouseLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+    setGlare((g) => ({ ...g, active: false }));
+  };
+
+  return (
+    <div
+      ref={stageRef}
+      className="relative flex flex-col items-center justify-start pt-0 pb-2 select-none w-full"
+      style={{ perspective: 1100 }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      {/* Top Fixed Metal Grommet Pin anchored cleanly to card ceiling */}
+      <div className="w-9 h-2.5 rounded-b-full bg-gradient-to-b from-slate-300 to-slate-500 border-x border-b border-slate-500/60 shadow-sm flex items-center justify-center z-30 pointer-events-none">
+        <span className="w-2.5 h-1 rounded-full bg-slate-700/80" />
+      </div>
+
+      {/* Drop-From-Top Assembly: Whole Lanyard + Clasp + Card drops & swings when scrolled into view */}
+      <motion.div
+        initial={{ y: -230, opacity: 0, rotateZ: -10 }}
+        animate={
+          isInView
+            ? {
+                y: 0,
+                opacity: 1,
+                rotateZ: [-10, 7, -4.5, 2.5, -1, 0],
+              }
+            : { y: -230, opacity: 0, rotateZ: -10 }
+        }
+        transition={{
+          y: { type: 'spring', stiffness: 135, damping: 11, mass: 1.15, delay: 0.15 },
+          opacity: { duration: 0.3, delay: 0.15 },
+          rotateZ: { duration: 2.1, delay: 0.25, ease: 'easeOut' },
+        }}
+        style={{ transformOrigin: 'top center', willChange: 'transform' }}
+        className="flex flex-col items-center w-full"
+      >
+        {/* ── Woven Nylon Lanyard Strap + Chrome Swivel Clasp ── */}
+        <div className="relative flex flex-col items-center z-20 pointer-events-none -mt-0.5">
+          <div
+            className="w-10 h-11 relative flex items-center justify-center shadow-md border-x border-slate-900/20 overflow-hidden"
+            style={{
+              background:
+                'repeating-linear-gradient(0deg, #172554 0px, #172554 2px, #1E3A8A 2px, #1E3A8A 4px)',
+            }}
+          >
+            <div className="absolute inset-y-0 left-1 w-[1px] border-l border-dashed border-sky-200/45" />
+            <div className="absolute inset-y-0 right-1 w-[1px] border-r border-dashed border-sky-200/45" />
+            <span className="text-[6px] font-mono font-bold tracking-[0.24em] text-white/95 -rotate-90 whitespace-nowrap">
+              HIT · DEV
+            </span>
+          </div>
+
+          {/* Leatherette Rivet Crimp + Silver Swivel Clasp */}
+          <div className="w-7 h-3 -mt-0.5 rounded-sm bg-gradient-to-b from-slate-800 to-slate-950 border border-slate-700 shadow flex items-center justify-center">
+            <div className="w-2 h-2 rounded-full bg-gradient-to-br from-slate-100 via-slate-300 to-slate-500 border border-slate-500 shadow-inner" />
+          </div>
+          <div className="w-4 h-3 -mt-0.5 rounded-md bg-gradient-to-r from-slate-300 via-white to-slate-400 border border-slate-500/70 shadow-sm flex items-center justify-center">
+            <div className="w-1.5 h-1.5 rounded-full bg-slate-600/80" />
+          </div>
+          <div className="w-2.5 h-3.5 -mt-0.5 rounded-full border-[2.5px] border-slate-400 bg-transparent shadow-sm" />
+        </div>
+
+        {/* ── Continuous Gentle Idle Lanyard Sway + Drag ── */}
+        <div
+          className="animate-lanyard-sway -mt-2 w-full max-w-[246px]"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          <motion.div
+            drag
+            dragConstraints={{ left: -24, right: 24, top: -10, bottom: 20 }}
+            dragElastic={0.22}
+            dragSnapToOrigin
+            whileDrag={{ scale: 1.03, cursor: 'grabbing' }}
+            whileHover={{ scale: 1.015 }}
+            onDoubleClick={() => setIsFlipped((f) => !f)}
+            style={{
+              x: dragX,
+              y: dragY,
+              rotateZ: smoothSwing,
+              rotateX: smoothTiltX,
+              rotateY: smoothTiltY,
+              transformStyle: 'preserve-3d',
+              willChange: 'transform',
+            }}
+            className="relative cursor-grab"
+          >
+            {/* Ambient Cast Drop Shadow */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-3 top-4 -bottom-3 rounded-[24px] bg-slate-900/20 blur-xl pointer-events-none"
+            />
+
+            {/* Rigid Clear Frosted Polycarbonate Holder Outer Shell */}
+            <div
+              className="relative rounded-[22px] p-[6px] border border-white/85 shadow-[0_18px_38px_-10px_rgba(15,23,42,0.32),inset_0_1px_2px_rgba(255,255,255,0.95)]"
+              style={{
+                background: 'linear-gradient(145deg, rgba(241,245,249,0.94), rgba(226,232,240,0.82))',
+                transformStyle: 'preserve-3d',
+              }}
+            >
+              {/* Punched Euro Slot Cutout */}
+              <div className="mx-auto w-12 h-2.5 rounded-full bg-slate-300/90 border border-slate-400/70 shadow-[inset_0_2px_4px_rgba(15,23,42,0.32)] mb-1.5" />
+
+              {/* 3D Flip Container (Zero Z-Fighting: explicit Z offset + instant inactive face hide) */}
+              <motion.div
+                animate={{ rotateY: isFlipped ? 180 : 0 }}
+                transition={{ type: 'spring', stiffness: 210, damping: 24 }}
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative w-full"
+              >
+                {/* ── FRONT FACE OF PHYSICAL PVC SMART CARD ── */}
+                <div
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    transform: 'translateZ(4px)',
+                    opacity: isFlipped ? 0 : 1,
+                    visibility: isFlipped ? 'hidden' : 'visible',
+                    transition: 'opacity 0.12s linear 0.12s, visibility 0s linear 0.15s',
+                    background: 'linear-gradient(165deg, #FFFFFF 0%, #F8FAFC 62%, #EFF6FF 100%)',
+                  }}
+                  className="relative rounded-[15px] p-3 border border-slate-300/85 shadow-inner overflow-hidden"
+                >
+                  {/* Micro Security Dot Pattern + Holographic Ribbon */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-[0.3]"
+                    style={{
+                      backgroundImage: 'radial-gradient(rgba(37,99,235,0.14) 0.7px, transparent 0.7px)',
+                      backgroundSize: '8px 8px',
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-1.5"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, #1D4ED8 0%, #0EA5E9 35%, #10B981 70%, #6366F1 100%)',
+                    }}
+                  />
+
+                  {/* Hover-Only Subtle Laminated Glare */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-20"
+                    style={{
+                      opacity: glare.active ? 0.5 : 0,
+                      background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 35%, transparent 62%)`,
+                    }}
+                  />
+
+                  {/* Top Institution & Access Level Header */}
+                  <div className="relative z-10 flex items-center justify-between pt-1 mb-2">
+                    <div>
+                      <p className="text-[8.5px] font-mono font-extrabold tracking-[0.14em] uppercase text-slate-900 leading-none">
+                        HALDIA INST. OF TECH
+                      </p>
+                      <p className="text-[7px] font-mono font-semibold text-blue-700 tracking-wider mt-0.5">
+                        ENGINEER ACCESS PASS
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-mono font-bold bg-emerald-50 border border-emerald-300 text-emerald-800">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      2027
+                    </span>
+                  </div>
+
+                  {/* Brushed Gold EMV Smart Chip + NFC + Holo Foil Seal */}
+                  <div className="relative z-10 flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <svg className="w-7 h-5 rounded-[4px] shadow-xs border border-amber-600/50" viewBox="0 0 36 26" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="emvGold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#FDE68A" />
+                            <stop offset="50%" stopColor="#F59E0B" />
+                            <stop offset="100%" stopColor="#D97706" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="36" height="26" rx="3" fill="url(#emvGold)" />
+                        <path d="M12 0 V26 M24 0 V26 M0 9 H12 M24 9 H36 M0 17 H12 M24 17 H36 M12 13 H24" stroke="#92400E" strokeWidth="1" fill="none" opacity="0.7" />
+                      </svg>
+                      <svg className="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="M6 16a6 6 0 0 1 0-8" strokeLinecap="round" />
+                        <path d="M10 19a10 10 0 0 1 0-14" strokeLinecap="round" />
+                        <path d="M14 21a13 13 0 0 1 0-18" strokeLinecap="round" />
+                      </svg>
+                    </div>
+
+                    <div
+                      className="w-6 h-6 rounded-full border border-white shadow-inner flex items-center justify-center text-[6.5px] font-mono font-black text-slate-800"
+                      style={{
+                        background:
+                          'conic-gradient(from 45deg, #bae6fd, #e9d5ff, #fde68a, #a7f3d0, #bae6fd)',
+                      }}
+                      title="Security Hologram"
+                    >
+                      SM
+                    </div>
+                  </div>
+
+                  {/* Crisp Laminated Photo Frame */}
+                  <div className="relative z-10 mx-auto w-full aspect-[4/3.8] rounded-xl overflow-hidden border border-slate-300 shadow-sm mb-2 bg-slate-900">
+                    <img
+                      src="/sayanpic.png"
+                      alt="Sayantan Maji"
+                      draggable={false}
+                      className="w-full h-full object-cover object-top pointer-events-none"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                    <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between">
+                      <span className="px-1.5 py-0.5 rounded bg-white/95 text-[8.5px] font-mono font-extrabold text-slate-950 shadow-xs">
+                        B.TECH CSE
+                      </span>
+                      <span className="text-[8.5px] font-mono text-white font-semibold">
+                        CGPA 7.28
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Cardholder Identity + Cursive Signature */}
+                  <div className="relative z-10 text-left flex items-end justify-between gap-2">
+                    <div>
+                      <h4
+                        className="text-[15px] font-extrabold tracking-tight text-slate-950 leading-tight"
+                        style={{ fontFamily: 'Inter Tight, Outfit, sans-serif' }}
+                      >
+                        Sayantan Maji
+                      </h4>
+                      <p className="text-[10px] font-bold text-blue-700 leading-tight mt-0.5">
+                        Full-Stack &amp; AI Builder
+                      </p>
+                    </div>
+                    <span
+                      className="text-xs italic font-semibold text-slate-700 shrink-0"
+                      style={{ fontFamily: 'Newsreader, Georgia, serif' }}
+                    >
+                      S. Maji
+                    </span>
+                  </div>
+
+                  {/* Bottom Code-128 Barcode + Serial Number */}
+                  <div className="relative z-10 mt-2 pt-2 border-t border-slate-200/90 flex items-center justify-between gap-2">
+                    <svg className="h-3.5 w-24 text-slate-900 opacity-85" viewBox="0 0 120 24" fill="currentColor" aria-hidden="true">
+                      <rect x="0" y="2" width="3" height="20" />
+                      <rect x="5" y="2" width="1.5" height="20" />
+                      <rect x="9" y="2" width="4" height="20" />
+                      <rect x="16" y="2" width="2" height="20" />
+                      <rect x="21" y="2" width="1" height="20" />
+                      <rect x="25" y="2" width="3.5" height="20" />
+                      <rect x="31" y="2" width="1.5" height="20" />
+                      <rect x="36" y="2" width="4" height="20" />
+                      <rect x="43" y="2" width="2" height="20" />
+                      <rect x="48" y="2" width="1.5" height="20" />
+                      <rect x="53" y="2" width="3" height="20" />
+                      <rect x="59" y="2" width="2" height="20" />
+                      <rect x="65" y="2" width="4" height="20" />
+                      <rect x="72" y="2" width="1.5" height="20" />
+                      <rect x="77" y="2" width="3" height="20" />
+                      <rect x="83" y="2" width="2" height="20" />
+                      <rect x="89" y="2" width="4" height="20" />
+                      <rect x="96" y="2" width="1.5" height="20" />
+                      <rect x="102" y="2" width="3.5" height="20" />
+                      <rect x="109" y="2" width="2" height="20" />
+                      <rect x="115" y="2" width="3" height="20" />
+                    </svg>
+                    <span className="text-[8.5px] font-mono font-bold text-slate-700">
+                      ID: SM-2027
+                    </span>
+                  </div>
+                </div>
+
+                {/* ── BACK FACE OF PHYSICAL PVC CARD (Rotated 180deg) ── */}
+                <div
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg) translateZ(4px)',
+                    opacity: isFlipped ? 1 : 0,
+                    visibility: isFlipped ? 'visible' : 'hidden',
+                    transition: 'opacity 0.12s linear 0.12s, visibility 0s linear 0.15s',
+                    background: 'linear-gradient(165deg, #F8FAFC 0%, #EFF6FF 100%)',
+                  }}
+                  className="absolute inset-0 rounded-[15px] border border-slate-300/85 shadow-inner overflow-hidden flex flex-col justify-between p-3 text-left"
+                >
+                  <div>
+                    <div className="-mx-3 mt-1 h-7 bg-[#141519] shadow-inner flex items-center justify-end px-3">
+                      <span className="text-[6.5px] font-mono tracking-widest text-slate-400">
+                        HICO MAGNETIC STRIPE
+                      </span>
+                    </div>
+
+                    <div className="mt-3">
+                      <span className="text-[7.5px] font-mono uppercase text-slate-500 font-bold block mb-1">
+                        Holder Signature
+                      </span>
+                      <div className="h-7 rounded bg-white border border-slate-300/80 px-2 flex items-center justify-between">
+                        <span
+                          className="text-sm italic font-semibold text-slate-800"
+                          style={{ fontFamily: 'Newsreader, Georgia, serif' }}
+                        >
+                          Sayantan Maji
+                        </span>
+                        <span className="text-[8px] font-mono text-emerald-700 font-bold">VERIFIED</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 space-y-1.5 text-[8.5px] leading-relaxed text-slate-600 font-medium">
+                      <p>
+                        <strong className="text-slate-900">Department:</strong> B.Tech Computer Science &amp; Engineering (2023–2027)
+                      </p>
+                      <p>
+                        <strong className="text-slate-900">Credentials:</strong> Certified AI Builder L2 · C-DAC Full Stack &amp; Java
+                      </p>
+                      <p>
+                        <strong className="text-slate-900">Campus:</strong> Haldia Institute of Technology, Haldia – 721657
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <svg className="w-8 h-8 text-slate-900" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h2v2h-2v-2zm3 0h4v2h-4v-2zm-3 3h4v4h-4v-4zm5 2h2v2h-2v-2zm-2-5h2v2h-2v-2z" />
+                    </svg>
+                    <div className="text-right">
+                      <p className="text-[8px] font-mono font-bold text-slate-800">ISSUED BY SM ARCHIVE</p>
+                      <p className="text-[7px] font-mono text-slate-500">Valid through June 2027</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Interactive Flip & Hint Controls */}
+        <div className="mt-2.5 flex items-center gap-2.5">
+          <span className="text-[10px] font-mono text-slate-500 font-semibold">
+            Drag or tilt card
+          </span>
+          <button
+            type="button"
+            onClick={() => setIsFlipped((f) => !f)}
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-300 hover:border-blue-600 text-slate-700 hover:text-blue-700 text-[10px] font-mono font-bold shadow-xs transition-colors cursor-pointer"
+          >
+            <FiRotateCw className="w-2.5 h-2.5" />
+            <span>{isFlipped ? 'Front' : 'Flip Back'}</span>
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
 };
 
 const About = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const macStageRef = useRef(null);
+  const screenScrollRef = useRef(null);
+  const [hasScrolledScreen, setHasScrolledScreen] = useState(false);
+  const [activeTab, setActiveTab] = useState('mac-story');
+
+  // Opens smoothly and completes before reaching center so text is always crisp & flat (0deg)
+  const { scrollYProgress } = useScroll({
+    target: macStageRef,
+    offset: ['start 92%', 'start 42%'],
+  });
+  const smoothOpen = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    mass: 0.3,
+  });
+
+  const lidRotateX = useTransform(smoothOpen, [0, 1], [-42, 0]);
+  const macScale = useTransform(smoothOpen, [0, 1], [0.95, 1]);
+  const screenOpacity = useTransform(smoothOpen, [0, 0.45], [0.85, 1]);
+  const baseOpacity = useTransform(smoothOpen, [0, 0.4], [0.8, 1]);
+
+  const scrollInsideMac = (targetId) => {
+    setActiveTab(targetId);
+    const container = screenScrollRef.current;
+    const el = document.getElementById(targetId);
+    if (container && el) {
+      container.scrollTo({
+        top: Math.max(0, el.offsetTop - 24),
+        behavior: 'smooth',
+      });
+    }
+  };
 
   return (
-    <section id="about" className="py-24 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      {/* Section Header */}
-      <motion.div 
+    <section
+      id="about"
+      className="py-20 sm:py-24 relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8"
+    >
+      {/* Outer Section Header */}
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-        className="text-left mb-16"
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="text-left mb-10 sm:mb-12"
       >
         <span className="section-label">01 // Profile</span>
-        <h3 
-          className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900 dark:text-white"
+        <h3
+          className="text-3xl sm:text-5xl md:text-6xl font-black mt-2 mb-3 tracking-tight text-slate-900"
           style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
         >
           <span className="text-gradient">About</span>
           <span> Sayantan</span>
         </h3>
-        <p className="text-base sm:text-lg max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
-          An engineering student combining computer science fundamentals with MERN stack web development and artificial intelligence systems.
+        <p className="text-sm sm:text-lg max-w-2xl leading-relaxed text-slate-600 font-medium">
+          Interactive MacBook developer profile showcasing engineering focus, academic standing, and verifiable identity pass.
         </p>
       </motion.div>
 
-      {/* Bento Grid Layout */}
-      <div ref={ref} className="grid grid-cols-1 md:grid-cols-12 gap-5">
-
-        {/* ── CARD 0: Portrait Photo & Status (Span 4) ── */}
-        <motion.div 
-          custom={0} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-4 bento-card p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden group min-h-[380px]"
+      {/* ─────────────────────────────────────────────────────────────
+          APPLE STUDIO MACBOOK WORKSPACE FRAME
+         ───────────────────────────────────────────────────────────── */}
+      <div
+        ref={macStageRef}
+        className="max-w-6xl mx-auto"
+        style={{ perspective: '1600px' }}
+      >
+        <motion.div
+          style={{ scale: macScale, willChange: 'transform' }}
+          className="w-full"
         >
-          {/* Glowing gradient background behind image */}
-          <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 via-indigo-500/5 to-purple-500/10 opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
-          
-          <div className="relative z-10 flex flex-col h-full justify-between space-y-4">
-            {/* Top header badge */}
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Available to Hire
-              </span>
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-semibold">
-                HIT Haldia
-              </span>
-            </div>
-
-            {/* Photo Container with Stylized Cyber Frame */}
-            <div className="relative mx-auto w-full max-w-[260px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-sky-500/30 group-hover:border-sky-400 transition-all duration-500 shadow-xl shadow-sky-500/10">
-              <img 
-                src="/sayanpic.png" 
-                alt="Sayantan Maji" 
-                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-              
-              {/* Overlay Tag on Photo */}
-              <div className="absolute bottom-3 left-3 right-3 text-left">
-                <p className="text-white font-bold text-sm leading-tight drop-shadow-md" style={{ fontFamily: 'Syne, Outfit, sans-serif' }}>
-                  Sayantan Maji
-                </p>
-                <p className="text-sky-300 text-[11px] font-mono font-medium drop-shadow">
-                  Full Stack &amp; AI Builder
-                </p>
-              </div>
-            </div>
-
-            {/* Bottom Meta */}
-            <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-white/10">
-              <span>B.Tech CSE '27</span>
-              <span className="text-sky-600 dark:text-sky-400 font-semibold">HIT Haldia, WB</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* ── CARD 1: Bio & Academic Journey (Span 8) ── */}
-        <motion.div 
-          custom={1} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-8 bento-card p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden group"
-        >
-          <div className="space-y-4 relative z-10">
-            <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-bold text-xs uppercase tracking-widest font-mono">
-              <FiBookOpen className="w-4 h-4" />
-              <span>The Journey</span>
-            </div>
-            <h4 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
-              B.Tech Computer Science &amp; Engineering
-            </h4>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
-              Currently pursuing my undergraduate studies at{' '}
-              <strong className="text-slate-900 dark:text-white font-bold underline underline-offset-4 decoration-sky-500/50">Haldia Institute of Technology</strong>{' '}
-              (2023 – 2027). I specialize in building complete web systems from database structures to <span className="text-sky-600 dark:text-sky-400 font-semibold">high-fidelity frontend interfaces</span>.
-            </p>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              My engineering approach focuses on writing maintainable, scalable code — leveraging caching structures like <span className="text-sky-600 dark:text-sky-400 font-mono font-semibold">Redis</span>,
-              containerizing workspaces via <span className="text-sky-600 dark:text-sky-400 font-mono font-semibold">Docker</span>, and securing transactions with <span className="text-sky-600 dark:text-sky-400 font-mono font-semibold">JWT</span>. Recently extended into{' '}
-              <strong className="text-sky-600 dark:text-sky-300 font-bold">AI-integrated applications</strong> using Groq Cloud LLM APIs.
-            </p>
-          </div>
-
-          <div className="mt-8 pt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-white/10 relative z-10">
-            <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-medium">
-              <FiMapPin className="text-sky-600 dark:text-sky-400" /> HIT Haldia, West Bengal
-            </span>
-            <span className="text-sky-600 dark:text-sky-400 font-semibold">Est. Graduation: June 2027</span>
-          </div>
-        </motion.div>
-
-        {/* ── CARD 2: Academic CGPA Callout (Span 4) ── */}
-        <motion.div 
-          custom={2} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-4 bento-card p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden group"
-        >
-          <div className="space-y-3 relative z-10">
-            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs uppercase tracking-widest font-mono">
-              <FiShield className="w-4 h-4" />
-              <span>Academics</span>
-            </div>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Cumulative Grade Point</p>
-            <div className="py-4 flex items-baseline gap-2">
-              <span 
-                className="text-6xl sm:text-7xl font-black tracking-tight"
-                style={{
-                  fontFamily: 'Syne, Space Grotesk, sans-serif',
-                  background: 'linear-gradient(135deg, #10B981, #34D399)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                7.13
-              </span>
-              <span className="text-lg font-mono text-slate-500 dark:text-slate-400 font-bold">/ 10</span>
-            </div>
-          </div>
-          <p className="text-xs font-mono text-slate-600 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-white/10 relative z-10 leading-relaxed">
-            Consistent learning across algorithms, database systems, and OOP paradigms.
-          </p>
-        </motion.div>
-
-        {/* ── CARD 3: Core Specialization Stack (Span 4) ── */}
-        <motion.div 
-          custom={3} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-4 bento-card p-7 flex flex-col justify-between relative overflow-hidden group"
-        >
-          <div className="space-y-4 relative z-10">
-            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-widest font-mono">
-              <FiActivity className="w-4 h-4" />
-              <span>Core Stack</span>
-            </div>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Current Specialization</p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {specialties.map((s) => (
-                <span 
-                  key={s.name} 
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-semibold transition-transform duration-200 hover:scale-105 ${s.color}`}
-                >
-                  {s.name}
+          {/* MacBook Lid Hinged at Bottom Edge */}
+          <motion.div
+            style={{
+              rotateX: lidRotateX,
+              transformOrigin: 'bottom center',
+              transformStyle: 'preserve-3d',
+              willChange: 'transform',
+            }}
+            className="mx-auto w-[96%] sm:w-[94%] rounded-t-[24px] sm:rounded-t-[34px] p-[3px] bg-gradient-to-b from-[#E5E7EB] via-[#CBD5E1] to-[#94A3B8] shadow-[0_32px_80px_-20px_rgba(15,23,42,0.28)]"
+          >
+            {/* Precision Black Glass Display Bezel */}
+            <div className="rounded-t-[21px] sm:rounded-t-[31px] bg-[#0B0C10] px-3 sm:px-6 pt-5 sm:pt-7 pb-3 sm:pb-4 relative">
+              {/* Camera Dot */}
+              <div className="absolute top-2 sm:top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#181A20] border border-slate-700 flex items-center justify-center">
+                  <span className="w-1 h-1 rounded-full bg-emerald-400/90" />
                 </span>
-              ))}
-            </div>
-          </div>
-          <p className="text-xs font-mono text-slate-600 dark:text-slate-300 pt-4 mt-4 border-t border-slate-200 dark:border-white/10 relative z-10">
-            Actively constructing production-ready full-stack applications.
-          </p>
-        </motion.div>
+              </div>
 
-        {/* ── CARD 4: Milestones & Stats (Span 4) ── */}
-        <motion.div 
-          custom={4} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-4 bento-card p-7 flex flex-col justify-between relative overflow-hidden group"
-        >
-          <div className="space-y-5 relative z-10">
-            <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold text-xs uppercase tracking-widest font-mono">
-              <FiCpu className="w-4 h-4" />
-              <span>Milestones &amp; Impact</span>
-            </div>
-            <div className="space-y-4 pt-1">
-              {[
-                { label: 'Internships', value: '02', sub: 'AI For Everyone & CDAC', color: 'text-sky-600 dark:text-sky-400' },
-                { label: 'AI Credentials', value: '02', sub: 'Certified AI Builder (L2)', color: 'text-emerald-600 dark:text-emerald-400' },
-                { label: 'Code Projects', value: '07+', sub: 'LIMS • MERN Stack', color: 'text-amber-600 dark:text-amber-400' },
-              ].map((m) => (
-                <div key={m.label} className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-2 last:border-0">
-                  <div>
-                    <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">{m.label}</p>
-                    <p className="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-medium">{m.sub}</p>
+              {/* ── CRISP HIGH-CONTRAST LIGHT MACBOOK DISPLAY ── */}
+              <motion.div
+                style={{ opacity: screenOpacity }}
+                className="relative rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner"
+              >
+                {/* Clean macOS Browser Toolbar */}
+                <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-[#F8FAFC] border-b border-slate-200">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                    </div>
+                    <span className="ml-2 px-3 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono font-semibold text-slate-700 hidden xs:inline shadow-xs">
+                      sayantanmaji.dev/profile
+                    </span>
                   </div>
-                  <p className={`text-2xl sm:text-3xl font-black font-heading ${m.color}`}>
-                    {m.value}
-                  </p>
+
+                  {/* Clean Segmented Tabs */}
+                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200/70 text-[11px] font-bold">
+                    {[
+                      { id: 'mac-story', label: 'Overview' },
+                      { id: 'mac-academics', label: 'Academics & Stack' },
+                      { id: 'mac-registry', label: 'Personal Info' },
+                    ].map((tab) => {
+                      const active = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => scrollInsideMac(tab.id)}
+                          className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                            active
+                              ? 'bg-white text-slate-950 shadow-xs'
+                              : 'text-slate-600 hover:text-slate-950'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              ))}
+
+                {/* Crisp Scrollable Display Content (Scrollbar Hidden!) */}
+                <div
+                  ref={screenScrollRef}
+                  onScroll={(e) => {
+                    const top = e.currentTarget.scrollTop;
+                    if (top > 24 && !hasScrolledScreen) setHasScrolledScreen(true);
+                    if (top < 220) setActiveTab('mac-story');
+                    else if (top < 470) setActiveTab('mac-academics');
+                    else setActiveTab('mac-registry');
+                  }}
+                  className="h-[520px] sm:h-[580px] lg:h-[620px] overflow-y-auto overscroll-contain macbook-scroll bg-[#F8FAFC] px-4 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-8 text-slate-900 relative"
+                >
+                  {/* ── SECTION 1: Executive Overview + Story/Mission/Values + Hanging ID Card ── */}
+                  <div
+                    id="mac-story"
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-8 border-b border-slate-200"
+                  >
+                    {/* Left Column (7 Cols) */}
+                    <div className="lg:col-span-7 space-y-5">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 mb-3">
+                          <FiCode className="w-3.5 h-3.5" />
+                          FULL-STACK &amp; APPLIED AI ENGINEER
+                        </span>
+                        <h4
+                          className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-[1.18]"
+                          style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
+                        >
+                          Building scalable web platforms, diagnostic AI systems, and reliable cloud products from Haldia.
+                        </h4>
+                        <p className="mt-3 text-[13.5px] sm:text-sm leading-relaxed text-slate-700 font-normal">
+                          Computer Science Engineering undergraduate at{' '}
+                          <strong className="font-bold text-slate-950">Haldia Institute of Technology (2023–2027)</strong>{' '}
+                          focused on clean full-stack architecture, Groq &amp; Gemini LLM pipelines, and production-ready MERN applications.
+                        </p>
+                      </div>
+
+                      {/* Clean 3-Card Story / Mission / Craft Grid */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-blue-600">
+                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-blue-700 font-mono">
+                            Background
+                          </h5>
+                          <p className="text-[12.5px] leading-relaxed text-slate-700">
+                            Hands-on internships at <strong className="text-slate-950">AI For Everyone</strong> &amp;{' '}
+                            <strong className="text-slate-950">C-DAC Kolkata</strong>.
+                          </p>
+                        </div>
+
+                        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-emerald-600">
+                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 font-mono">
+                            Engineering
+                          </h5>
+                          <p className="text-[12.5px] leading-relaxed text-slate-700">
+                            End-to-end delivery with React, Node.js, PostgreSQL RLS, MongoDB &amp; Vision OCR.
+                          </p>
+                        </div>
+
+                        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-violet-600">
+                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 font-mono">
+                            Craft
+                          </h5>
+                          <p className="text-[12.5px] leading-relaxed text-slate-700">
+                            Fast APIs, multi-tenant data safety, and intuitive responsive interfaces.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* crisp Key Fact Strip */}
+                      <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <span className="flex items-center gap-1.5 text-slate-800 font-semibold">
+                          <FiMapPin className="text-rose-600" /> Haldia, West Bengal · India
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
+                          Graduation: June 2027
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Right Column: Interactive Drop-In Hanging ID Badge (5 Cols) */}
+                    <div className="lg:col-span-5 rounded-2xl bg-gradient-to-b from-slate-100/80 to-blue-50/50 border border-slate-200 px-4 pb-4 pt-0 flex flex-col items-center justify-center shadow-xs overflow-hidden">
+                      <HangingIdCard />
+                    </div>
+                  </div>
+
+                  {/* ── SECTION 2: Crisp Bento Grid — Academics, Core Stack & Milestones ── */}
+                  <div id="mac-academics" className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {/* CGPA Card */}
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider font-mono">
+                          <FiShield className="w-4 h-4" />
+                          <span>Academics</span>
+                        </div>
+                        <p className="text-xs font-semibold text-slate-600">
+                          B.Tech CSE Cumulative GPA
+                        </p>
+                        <div className="py-2 flex items-baseline gap-2">
+                          <span
+                            className="text-5xl font-black tracking-tight text-emerald-700"
+                            style={{ fontFamily: 'Inter Tight, sans-serif' }}
+                          >
+                            7.28
+                          </span>
+                          <span className="text-base font-mono text-slate-500 font-bold">
+                            / 10
+                          </span>
+                        </div>
+                      </div>
+                      <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-700 font-semibold">
+                        <span>Class XII: 64.80%</span>
+                        <span>Class X: 92.60%</span>
+                      </div>
+                    </div>
+
+                    {/* Core Stack Card */}
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-blue-700 font-bold text-xs uppercase tracking-wider font-mono">
+                          <FiActivity className="w-4 h-4" />
+                          <span>Core Tech Stack</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {specialties.map((s) => (
+                            <span
+                              key={s.name}
+                              className={`px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${s.color}`}
+                            >
+                              {s.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-xs text-slate-600 font-medium pt-3 mt-3 border-t border-slate-200">
+                        Production engineering with MERN &amp; LLM orchestration.
+                      </p>
+                    </div>
+
+                    {/* Milestones Card */}
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-violet-700 font-bold text-xs uppercase tracking-wider font-mono">
+                          <FiAward className="w-4 h-4" />
+                          <span>Key Milestones</span>
+                        </div>
+                        <div className="space-y-3">
+                          {[
+                            { label: 'Internships', value: '02', sub: 'AI For Everyone & C-DAC', color: 'text-blue-700' },
+                            { label: 'Credentials', value: '02', sub: 'AI Builder L2 & Java Cluster', color: 'text-emerald-700' },
+                            { label: 'Live Builds', value: '07+', sub: 'LabIntel · ApnaBite · SeedMart', color: 'text-indigo-700' },
+                          ].map((m) => (
+                            <div
+                              key={m.label}
+                              className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0 last:pb-0"
+                            >
+                              <div>
+                                <p className="text-xs font-bold text-slate-900">{m.label}</p>
+                                <p className="text-[11px] text-slate-600">{m.sub}</p>
+                              </div>
+                              <p className={`text-xl font-black font-mono ${m.color}`}>
+                                {m.value}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* ── SECTION 3: Personal Info & Beyond Code ── */}
+                  <div id="mac-registry" className="grid grid-cols-1 md:grid-cols-12 gap-5 pb-4">
+                    {/* Personal Registry */}
+                    <div className="md:col-span-7 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider font-mono">
+                          <FiUser className="w-4 h-4 text-blue-700" />
+                          <span>Personal Details</span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-[13px]">
+                          <div className="space-y-2">
+                            <p className="text-slate-600">
+                              DOB: <strong className="text-slate-950 font-bold">15 Apr 2005</strong>
+                            </p>
+                            <p className="text-slate-600">
+                              Languages: <strong className="text-slate-950 font-bold">Hindi, English, Bengali</strong>
+                            </p>
+                            <p className="text-slate-600">
+                              Gender: <strong className="text-slate-950 font-bold">Male · Single</strong>
+                            </p>
+                          </div>
+
+                          <div className="space-y-2.5 text-xs">
+                            <div>
+                              <span className="text-[10.5px] font-mono uppercase tracking-wider text-blue-700 font-bold block mb-0.5">
+                                Campus Address
+                              </span>
+                              <p className="text-slate-700 font-medium leading-relaxed">
+                                Haldia, West Bengal – 721657
+                              </p>
+                            </div>
+                            <div>
+                              <span className="text-[10.5px] font-mono uppercase tracking-wider text-blue-700 font-bold block mb-0.5">
+                                Permanent Address
+                              </span>
+                              <p className="text-slate-700 font-medium leading-relaxed">
+                                Dingal, Debra, Paschim Medinipur – 721160
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-xs font-mono text-slate-800 font-semibold pt-3 mt-4 border-t border-slate-200">
+                        +91 9002761536 / +91 9474405133 · sayantanmaji2005@gmail.com
+                      </p>
+                    </div>
+
+                    {/* Hobbies & Interests */}
+                    <div className="md:col-span-5 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider font-mono">
+                          <FiBookOpen className="w-4 h-4 text-rose-600" />
+                          <span>Hobbies &amp; Interests</span>
+                        </div>
+
+                        <div className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/80">
+                          <div className="p-2 rounded-lg bg-blue-100 text-blue-700">
+                            <FiCpu className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <h5 className="text-xs font-bold text-slate-950">Football</h5>
+                            <p className="text-[11.5px] text-slate-600">
+                              Team coordination, focus &amp; strategy.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/80">
+                          <div className="p-2 rounded-lg bg-violet-100 text-violet-700">
+                            <FiPenTool className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <h5 className="text-xs font-bold text-slate-950">Painting &amp; Sketching</h5>
+                            <p className="text-[11.5px] text-slate-600">
+                              Visual thinking &amp; UI composition.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Subtle Floating Scroll Hint inside MacBook Display */}
+                {!hasScrolledScreen && (
+                  <button
+                    type="button"
+                    onClick={() => scrollInsideMac('mac-academics')}
+                    className="absolute bottom-3.5 right-4 z-30 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-[11px] font-mono font-semibold shadow-lg hover:bg-blue-700 transition-colors cursor-pointer"
+                  >
+                    <span>Scroll display</span>
+                    <FiChevronDown className="w-3.5 h-3.5 animate-bounce" />
+                  </button>
+                )}
+              </motion.div>
+
+              {/* Bottom Black Chin with Crisp Silver Wordmark */}
+              <div className="pt-2.5 sm:pt-3 pb-0.5 text-center">
+                <span
+                  className="text-[11px] sm:text-xs font-semibold tracking-wide select-none"
+                  style={{ color: '#CBD5E1' }}
+                >
+                  MacBook Pro
+                </span>
+              </div>
             </div>
-          </div>
-          <p className="text-xs font-mono text-slate-600 dark:text-slate-300 pt-4 mt-3 border-t border-slate-200 dark:border-white/10 relative z-10">
-            Team collaboration &amp; open-source contributions.
-          </p>
+          </motion.div>
+
+          {/* Unibody Silver Aluminum Base Lip + Thumb-Notch */}
+          <motion.div
+            style={{ opacity: baseOpacity }}
+            className="relative mx-auto w-full h-3.5 sm:h-4 rounded-b-xl sm:rounded-b-2xl bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8] shadow-[0_18px_35px_-12px_rgba(15,23,42,0.3)] border-t border-white/70"
+          >
+            <div className="mx-auto w-20 sm:w-28 h-1.5 sm:h-2 rounded-b-lg bg-gradient-to-b from-[#94A3B8] to-[#CBD5E1] shadow-inner" />
+          </motion.div>
         </motion.div>
-
-        {/* ── CARD 5: Personal Registry (Span 7) ── */}
-        <motion.div 
-          custom={4} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-7 bento-card p-7 flex flex-col justify-between relative overflow-hidden group"
-        >
-          <div className="space-y-5 relative z-10">
-            <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-bold text-xs uppercase tracking-widest font-mono">
-              <FiUser className="w-4 h-4" />
-              <span>Personal Registry</span>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm font-sans pt-1">
-              <div className="space-y-2">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold block">Identity &amp; Details</span>
-                <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm">Gender: <span className="text-slate-900 dark:text-white font-bold">Male</span></p>
-                <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm">Status: <span className="text-slate-900 dark:text-white font-bold">Single</span></p>
-                <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm">DOB: <span className="text-slate-900 dark:text-white font-bold">15 Apr, 2005</span></p>
-                <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm">Languages: <span className="text-slate-900 dark:text-white font-bold">English, Hindi, Bengali</span></p>
-              </div>
-
-              <div className="space-y-3">
-                <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold block mb-1">Current Address</span>
-                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
-                    Kshudiram nagar, Haldia, Purba Medinipur, West Bengal - 721657
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold block mb-1">Permanent Address</span>
-                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
-                    DINGAL, DEBRA, PASCHIM MEDINIPUR, West Bengal - 721160
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 pt-4 mt-6 border-t border-slate-200 dark:border-white/10 relative z-10">
-            Verified identity credentials. Contact line: +91 9002761536
-          </p>
-        </motion.div>
-
-        {/* ── CARD 6: Interests & Hobbies (Span 5) ── */}
-        <motion.div 
-          custom={5} 
-          initial="hidden" 
-          animate={inView ? 'visible' : 'hidden'} 
-          variants={cardVar}
-          className="md:col-span-5 bento-card p-7 flex flex-col justify-between relative overflow-hidden group"
-        >
-          <div className="space-y-5 relative z-10">
-            <div className="flex items-center gap-2 text-pink-600 dark:text-pink-400 font-bold text-xs uppercase tracking-widest font-mono">
-              <FiActivity className="w-4 h-4" />
-              <span>Interests &amp; Hobbies</span>
-            </div>
-            
-            <div className="space-y-3.5 pt-1">
-              {/* Football Hobby */}
-              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 transition-all duration-300 hover:translate-x-1 hover:border-sky-500/30">
-                <div className="p-2.5 rounded-xl flex-shrink-0 bg-sky-500/10 text-sky-600 dark:text-sky-400">
-                  <FiActivity className="w-4 h-4" />
-                </div>
-                <div>
-                  <h5 className="text-sm font-bold text-slate-900 dark:text-white">Football</h5>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-normal">
-                    Strategy, team coordination, &amp; physical endurance.
-                  </p>
-                </div>
-              </div>
-
-              {/* Drawing Hobby */}
-              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 transition-all duration-300 hover:translate-x-1 hover:border-indigo-500/30">
-                <div className="p-2.5 rounded-xl flex-shrink-0 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                  <FiPenTool className="w-4 h-4" />
-                </div>
-                <div>
-                  <h5 className="text-sm font-bold text-slate-900 dark:text-white">Drawing &amp; Sketching</h5>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-normal">
-                    Creative visualization, layouts, &amp; UI concept designs.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 pt-4 mt-6 border-t border-slate-200 dark:border-white/10 relative z-10">
-            Active pursuits outside core engineering.
-          </p>
-        </motion.div>
-
       </div>
     </section>
   );

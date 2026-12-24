@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import LoadingScreen from './components/LoadingScreen';
 import ProfessionalBackground from './components/ProfessionalBackground';
 import MouseGlow from './components/MouseGlow';
@@ -11,8 +11,7 @@ import Education from './components/Education';
 import Experience from './components/Experience';
 import Terminal from './components/Terminal';
 import Projects from './components/Projects';
-import SeedMartVision from './components/SeedMartVision';
-import ApnaBiteVision from './components/ApnaBiteVision';
+import VisualGallery from './components/VisualGallery';
 import Github from './components/Github';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -20,31 +19,51 @@ import Chatbot from './components/Chatbot';
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const [mainMounted, setMainMounted] = useState(false);
+  const [isSplitting, setIsSplitting] = useState(false);
 
   // Smooth lightweight top scroll progress
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
+
+  // Lock page scroll smoothly while fullscreen preloader stages run
+  useEffect(() => {
+    if (!loading) return;
+    const orig = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = orig;
+    };
+  }, [loading]);
 
   return (
     <>
-      {/* Loading Transition */}
-      <AnimatePresence mode="wait">
-        {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
+      {/* Preloader Sequence (Stage 1: Name -> Stage 2: Train -> Stage 3: Diagonal Corner Split) */}
+      {loading && (
+        <LoadingScreen
+          onPrepareMain={() => setMainMounted(true)}
+          onStartSplit={() => setIsSplitting(true)}
+          onComplete={() => setLoading(false)}
+        />
+      )}
 
-      {/* Main Content View */}
-      {!loading && (
-        <div className="relative min-h-screen text-textPrimary selection:bg-blue-500/20">
+      {/* Main Content View (Mounts underneath before split, scales forward smoothly to full screen as cut opens) */}
+      {mainMounted && (
+        <div
+          className={`relative min-h-screen text-textPrimary selection:bg-blue-500/20 ${
+            loading ? (isSplitting ? 'main-reveal-forward' : 'opacity-0 pointer-events-none') : ''
+          }`}
+        >
           {/* Top Sticky Scroll Progress Bar */}
           <motion.div
             className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-500 z-50 origin-left pointer-events-none"
-            style={{ 
+            style={{
               scaleX,
-              boxShadow: '0 0 10px rgba(56, 189, 248, 0.7)'
+              boxShadow: '0 0 10px rgba(56, 189, 248, 0.7)',
             }}
           />
 
@@ -54,7 +73,7 @@ function App() {
           {/* Dynamic mouse-following radial overlay spotlight */}
           <MouseGlow />
 
-          {/* Minimal sticky navigation menu */}
+          {/* Navigation Bar */}
           <Navbar />
 
           {/* Main Structured Sections */}
@@ -65,16 +84,15 @@ function App() {
             <Experience />
             <Education />
             <Projects />
+            <VisualGallery />
             <Terminal />
-            <SeedMartVision />
-            <ApnaBiteVision />
             <Github />
             <Contact />
           </main>
 
           {/* Footer */}
           <Footer />
-          
+
           <Chatbot />
         </div>
       )}
