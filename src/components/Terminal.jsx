@@ -56,7 +56,7 @@ const COMMANDS = [
     accentText: 'text-violet-600',
     pillBg: 'bg-violet-50 text-violet-700 border-violet-200',
     copyPayload:
-      '1. LabIntel (labintelorg.vercel.app) | 2. ApnaBite (apna-bite.vercel.app) | 3. SeedMart (seed-mart-one.vercel.app) | 4. Online Book Store (bookstore-iota-three.vercel.app)',
+      '1. LabIntel (labintelorg.vercel.app) | 2. INDICA AI Voice (ai-indic-voice-assistent.vercel.app) | 3. ApnaBite (apna-bite.vercel.app) | 4. SeedMart (seed-mart-one.vercel.app) | 5. Online Book Store (bookstore-iota-three.vercel.app)',
   },
   {
     id: 'status',
@@ -234,6 +234,12 @@ const Terminal = () => {
           desc: 'Multi-tenant diagnostic SaaS with Llama 4 Vision OCR, 9-section summaries & Hinglish voice narration.',
           stack: 'React · Node · Groq · Supabase · Twilio',
           url: 'https://labintelorg.vercel.app/lab/secondlab/login',
+        },
+        {
+          name: 'INDICA: The AI Indic Voice Assistant',
+          desc: 'Native Indic acoustic reasoning voice AI with live multi-engine evidence retrieval & document analysis.',
+          stack: 'React · Indic Voice AI · Multi-Engine Search · Document RAG',
+          url: 'https://ai-indic-voice-assistent.vercel.app/',
         },
         {
           name: 'ApnaBite',

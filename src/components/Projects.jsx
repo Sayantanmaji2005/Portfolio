@@ -15,7 +15,7 @@ import {
 import ProjectPresentationModal from './ProjectPresentationModal';
 
 /* ─────────────────────────────────────────────────────────────
-   PORTFOLIO ARCHIVE CATALOG (5 Real Projects × 4 Loops = 20 Tapes)
+   PORTFOLIO ARCHIVE CATALOG (6 Real Projects × 4 Loops = 24 Tapes)
    ───────────────────────────────────────────────────────────── */
 const projectsList = [
   {
@@ -87,6 +87,39 @@ const projectsList = [
     ],
     previewImage: '/projects/labintel/labintel_ai_portal.jpg',
     previewBg: '#ffffff',
+  },
+  {
+    id: 'indica',
+    category: 'ai-voice',
+    title: 'INDICA: The AI Indic Voice Assistant',
+    subtitle: 'NATIVE ACOUSTIC VOICE REASONING',
+    year: '2026',
+    genre: 'MULTILINGUAL AI',
+    tagline: 'Indic Dialect Voice Assistant & Multi-Engine Reasoning',
+    color: '#D95332',
+    spineBg: 'linear-gradient(180deg, #112A2A 0%, #071616 100%)',
+    spineAccent: '#E86C4A',
+    spineCode: 'AI-03',
+    hasDeck: false,
+    badge: '🎙️ AI Voice Assistant // Live',
+    description:
+      'INDICA replaces awkward machine transliteration with native acoustic reasoning. Speak in any Indian dialect—Indica retrieves live multi-engine evidence, analyzes dense documents, and speaks with human warmth.',
+    link: 'https://ai-indic-voice-assistent.vercel.app/',
+    github: 'https://github.com/Sayantanmaji2005/Ai-Indic-Voice-Assistent',
+    tech: ['React.js', 'Voice AI Studio', 'Indic Acoustic Reasoning', 'Multi-Engine RAG', 'Document Analyzer', 'Tailwind CSS'],
+    stats: [
+      { label: 'Focus', val: 'Indic Voice' },
+      { label: 'Engine', val: 'Multi-RAG' },
+      { label: 'Status', val: 'Live App' },
+    ],
+    features: [
+      'Native acoustic reasoning across diverse Indian dialects without transliteration lag',
+      'Live multi-engine evidence retrieval and structured dense-document analysis',
+      'Interactive Voice Studio & Tap-to-Speak Digital Worker live conversational mode',
+      'Clean enterprise typography and low-latency multilingual audio synthesis',
+    ],
+    previewImage: '/projects/indica/indica_portal.jpg',
+    previewBg: '#faf7f2',
   },
   {
     id: 'apnabite',
@@ -192,7 +225,7 @@ const projectsList = [
   },
 ];
 
-const COPIES = 4; // 4 × 5 = 20 virtual tapes along the receding bowl arc
+const COPIES = 4; // 4 × 6 = 24 virtual tapes along the receding bowl arc
 const TOTAL_TAPES = projectsList.length * COPIES;
 const PERSPECTIVE = 1400;
 
@@ -1321,7 +1354,7 @@ const Projects = () => {
                       const lines = [];
                       let curr = '';
                       words.forEach((w) => {
-                        if ((curr + ' ' + w).trim().length <= 19) {
+                        if ((curr + ' ' + w).trim().length <= 21) {
                           curr = (curr + ' ' + w).trim();
                         } else {
                           if (curr) lines.push(curr);
@@ -1331,7 +1364,7 @@ const Projects = () => {
                       if (curr) lines.push(curr);
                       const titleLines = lines.slice(0, 2);
                       const isTwoLine = titleLines.length > 1;
-                      const fontSize = isTwoLine ? 31 : detailProject.title.length > 14 ? 32 : 38;
+                      const fontSize = isTwoLine ? (detailProject.title.length > 28 ? 27 : 31) : detailProject.title.length > 14 ? 32 : 38;
                       return (
                         <>
                           {titleLines.map((ln, idx) => (

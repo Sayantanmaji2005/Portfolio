@@ -31,6 +31,7 @@ const Footer = () => {
 
   const flagshipBuilds = [
     { label: 'LabIntel – AI LIMS', url: 'https://labintelorg.vercel.app/lab/secondlab/login' },
+    { label: 'INDICA – Indic Voice AI', url: 'https://ai-indic-voice-assistent.vercel.app/' },
     { label: 'ApnaBite Platform', url: 'https://apna-bite.vercel.app/' },
     { label: 'SeedMart Marketplace', url: 'https://seed-mart-one.vercel.app/' },
     { label: 'Online Book Store', url: 'https://bookstore-iota-three.vercel.app' },

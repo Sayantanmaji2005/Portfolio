@@ -36,7 +36,13 @@ SAYANTAN MAJI - COMPLETE PORTFOLIO KNOWLEDGE BASE
    - Tech & Features: React.js, Vite, Tailwind CSS, Node.js, Express.js, Groq AI, Llama 4 Vision, Google Gemini, OCR, Supabase, PostgreSQL, Twilio SMS OTP passwordless login, Google Cloud TTS (reads 30-second Hinglish audio summary), 9-section patient-friendly health summary with dietary tips, health-trend graphs, and critical-value alerts.
    - Live URL: https://labintelorg.vercel.app/
 
-② SeedMart (Agro-Commerce & Seed Marketplace):
+② INDICA: The AI Indic Voice Assistant:
+   - Scope: Voice-first multilingual AI assistant replacing machine transliteration with native acoustic reasoning across Indian dialects.
+   - Features: Live multi-engine evidence retrieval, dense document analysis, Interactive Voice Studio & Tap-to-Speak Digital Worker experience.
+   - Live URL: https://ai-indic-voice-assistent.vercel.app/
+   - GitHub URL: https://github.com/Sayantanmaji2005/Ai-Indic-Voice-Assistent
+
+③ SeedMart (Agro-Commerce & Seed Marketplace):
    - Scope: Modern agriculture e-commerce platform connecting farmers directly with certified seed suppliers.
    - Tech & Features: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs, JWT Auth. Features seasonal crop catalogs (Kharif, Rabi, Zaid) and a dynamic tiered bulk-weight discounting engine. (Active in Live Demo Mode).
    - Live URL: https://seed-mart-one.vercel.app/
