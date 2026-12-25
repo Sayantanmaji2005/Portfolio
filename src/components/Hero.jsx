@@ -158,9 +158,9 @@ const Hero = () => {
             >
               <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full p-[2px] bg-gradient-to-tr from-sky-400 via-indigo-500 to-emerald-400 shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/sayanpic.png" 
+                  src="/sayantan-avatar.jpg" 
                   alt="Sayantan Maji" 
-                  className="w-full h-full object-cover object-top rounded-full border-2 border-[#08090D]"
+                  className="w-full h-full object-cover object-[50%_14%] bg-white rounded-full border-2 border-white"
                 />
               </div>
               <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-[#08090D] rounded-full animate-pulse" />

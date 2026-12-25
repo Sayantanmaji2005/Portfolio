@@ -274,14 +274,14 @@ const HangingIdCard = ({ readyToDrop = true }) => {
                   </div>
 
                   {/* Crisp Laminated Photo Frame */}
-                  <div className="relative z-10 mx-auto w-full aspect-[4/3.8] rounded-xl overflow-hidden border border-slate-300 shadow-sm mb-2 bg-slate-900">
+                  <div className="relative z-10 mx-auto w-full aspect-[4/3.8] rounded-xl overflow-hidden border border-slate-300 shadow-sm mb-2 bg-white">
                     <img
-                      src="/sayanpic.png"
+                      src="/sayantan-avatar.jpg"
                       alt="Sayantan Maji"
                       draggable={false}
-                      className="w-full h-full object-cover object-top pointer-events-none"
+                      className="w-full h-full object-cover object-[50%_14%] pointer-events-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
                     <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between">
                       <span className="px-1.5 py-0.5 rounded bg-white/95 text-[8.5px] font-mono font-extrabold text-slate-950 shadow-xs">
                         B.TECH CSE
@@ -908,10 +908,10 @@ const About = () => {
                       </div>
                     </div>
 
-                    {/* Right Column: Interactive Drop-In Hanging ID Badge (5 Cols) */}
+                    {/* Right Column: Open-Canvas Hanging ID Badge (No Outer Box, No Clipping) */}
                     <div
                       id="mac-id-card"
-                      className="lg:col-span-5 rounded-2xl bg-gradient-to-b from-slate-100/80 to-blue-50/50 border border-slate-200 px-3 sm:px-4 pb-4 pt-0 flex flex-col items-center justify-center shadow-xs overflow-hidden"
+                      className="lg:col-span-5 -mt-4 sm:-mt-8 px-2 sm:px-3 pb-2 flex flex-col items-center justify-start overflow-visible"
                     >
                       <HangingIdCard readyToDrop={idCardReady} />
                     </div>

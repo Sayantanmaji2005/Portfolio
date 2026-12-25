@@ -1,16 +1,27 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
 import { FiBriefcase, FiCalendar, FiCheck, FiEye } from 'react-icons/fi';
 import CertificateModal from './CertificateModal';
 
 const Experience = () => {
   const containerRef = useRef(null);
+  const expPicRef = useRef(null);
   const [selectedCert, setSelectedCert] = useState(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start center', 'end center'],
   });
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+
+  const { scrollYProgress: expPicScroll } = useScroll({
+    target: expPicRef,
+    offset: ['start 96%', 'start 38%'],
+  });
+  const smoothExpPicScroll = useSpring(expPicScroll, { stiffness: 120, damping: 24, mass: 0.35 });
+  const expPicY = useTransform(smoothExpPicScroll, [0, 1], [34, 0]);
+  const expPicScale = useTransform(smoothExpPicScroll, [0, 1], [0.92, 1]);
+  const expPicRotate = useTransform(smoothExpPicScroll, [0, 1], [-1.5, 0]);
+  const expPicOpacity = useTransform(smoothExpPicScroll, [0, 0.35, 1], [0.15, 0.9, 1]);
 
   const experiences = [
     {
@@ -47,23 +58,49 @@ const Experience = () => {
 
   return (
     <section id="experience" className="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Header */}
+      {/* Header with Desk Illustration anchored flush right above Heading (Open Canvas, No Box) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-        className="text-left mb-16"
+        className="text-left mb-14"
       >
+        <div
+          ref={expPicRef}
+          className="relative flex items-end justify-start border-b border-slate-200/90 mb-4 overflow-hidden pt-2"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-10 w-72 h-48 rounded-full opacity-70"
+            style={{
+              background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%)',
+            }}
+          />
+          <motion.img
+            src="/experience-sayantan.png"
+            alt="Sayantan Maji — Work Experience"
+            style={{
+              y: expPicY,
+              scale: expPicScale,
+              rotate: expPicRotate,
+              opacity: expPicOpacity,
+              transformOrigin: 'bottom center',
+              willChange: 'transform, opacity',
+            }}
+            className="relative z-10 w-full max-w-[440px] sm:max-w-[500px] h-auto object-contain object-bottom drop-shadow-[0_12px_22px_rgba(15,23,42,0.1)]"
+          />
+        </div>
+
         <span className="section-label">03 // Work Experience</span>
         <h3
-          className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900 dark:text-white"
+          className="text-4xl sm:text-5xl md:text-6xl font-black mt-2 mb-3 tracking-tight text-slate-900"
           style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
         >
           <span className="text-gradient">Work</span>
           <span> Experience</span>
         </h3>
-        <p className="text-base sm:text-lg max-w-xl leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
+        <p className="text-base sm:text-lg max-w-xl leading-relaxed text-slate-600 font-medium">
           Internships and collaborative software development experience.
         </p>
       </motion.div>

@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
 import { FiAward, FiCalendar, FiEye } from 'react-icons/fi';
 import CertificateModal from './CertificateModal';
@@ -133,6 +133,7 @@ const EducationItem = ({ institution, degree, year, grade, certificateUrl, index
 
 const Education = () => {
   const containerRef = useRef(null);
+  const eduPicRef = useRef(null);
   const [selectedCert, setSelectedCert] = useState(null);
 
   const { scrollYProgress } = useScroll({
@@ -141,28 +142,78 @@ const Education = () => {
   });
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
+  const { scrollYProgress: eduPicScroll } = useScroll({
+    target: eduPicRef,
+    offset: ['start 96%', 'start 36%'],
+  });
+  const smoothEduPicScroll = useSpring(eduPicScroll, { stiffness: 120, damping: 24, mass: 0.35 });
+  const eduPicY = useTransform(smoothEduPicScroll, [0, 1], [38, 0]);
+  const eduPicScale = useTransform(smoothEduPicScroll, [0, 1], [0.9, 1]);
+  const eduPicRotate = useTransform(smoothEduPicScroll, [0, 1], [2.4, 0]);
+  const eduPicOpacity = useTransform(smoothEduPicScroll, [0, 0.3, 1], [0.15, 0.9, 1]);
+
   return (
     <section id="education" className="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-        className="text-left mb-16"
-      >
-        <span className="section-label">04 // Academics &amp; Certifications</span>
-        <h3
-          className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900"
-          style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+      {/* Split Editorial Showcase Header (Heading Left + Floating Scroll-Animated Illustration Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6 text-left"
         >
-          <span className="text-gradient">Education</span>
-          <span> &amp; Certifications</span>
-        </h3>
-        <p className="text-base sm:text-lg max-w-xl leading-relaxed text-slate-600 font-medium">
-          Academic journey from high school through undergraduate computer science engineering and professional certifications.
-        </p>
-      </motion.div>
+          <span className="section-label">04 // Academics &amp; Certifications</span>
+          <h3
+            className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900"
+            style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+          >
+            <span className="text-gradient">Education</span>
+            <span> &amp; Certifications</span>
+          </h3>
+          <p className="text-base sm:text-lg max-w-xl leading-relaxed text-slate-600 font-medium">
+            Academic journey from high school through undergraduate computer science engineering and professional certifications.
+          </p>
+
+          {/* Compact Credential Quick Highlights */}
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-xs">
+              <FiAward className="w-3.5 h-3.5 text-blue-600" />
+              B.Tech CSE · 7.28 CGPA
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-bold text-blue-800 shadow-xs">
+              AI Builder L2 &amp; C-DAC Certified
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Right Column: Open-Canvas Floating Trophy & Certificate Cutout (Unclipped Sneaker & Ribbon) */}
+        <div
+          ref={eduPicRef}
+          className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-[420px] h-64 rounded-full opacity-80"
+            style={{
+              background: 'radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, rgba(250, 204, 21, 0.06) 45%, transparent 72%)',
+            }}
+          />
+          <motion.img
+            src="/education-sayantan.png"
+            alt="Sayantan Maji — Education & Certifications"
+            style={{
+              y: eduPicY,
+              scale: eduPicScale,
+              rotate: eduPicRotate,
+              opacity: eduPicOpacity,
+              transformOrigin: 'center center',
+              willChange: 'transform, opacity',
+            }}
+            className="relative z-10 w-full max-w-[440px] sm:max-w-[520px] h-auto object-contain drop-shadow-[0_18px_30px_rgba(15,23,42,0.14)]"
+          />
+        </div>
+      </div>
 
       {/* Clean Glowing Vertical Timeline (matching Work Experience) */}
       <div ref={containerRef} className="relative pt-4 pb-4">

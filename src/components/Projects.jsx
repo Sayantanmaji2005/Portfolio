@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   FiExternalLink,
   FiGithub,
@@ -257,6 +257,17 @@ const Projects = () => {
   const detailRef = useRef(null);
   const inkCircleRefs = useRef([]);
   const textLineRefs = useRef([]);
+
+  const projPicRef = useRef(null);
+  const { scrollYProgress: projScrollProgress } = useScroll({
+    target: projPicRef,
+    offset: ['start 96%', 'start 38%'],
+  });
+  const smoothProjScroll = useSpring(projScrollProgress, { stiffness: 120, damping: 24, mass: 0.35 });
+  const projPicY = useTransform(smoothProjScroll, [0, 1], [34, 0]);
+  const projPicScale = useTransform(smoothProjScroll, [0, 1], [0.92, 1]);
+  const projPicRotate = useTransform(smoothProjScroll, [0, 1], [-1.8, 0]);
+  const projPicOpacity = useTransform(smoothProjScroll, [0, 0.35, 1], [0.15, 0.9, 1]);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [captionDir, setCaptionDir] = useState(1);
@@ -690,8 +701,34 @@ const Projects = () => {
       id="projects"
       className="py-20 sm:py-24 relative z-10 w-full overflow-hidden select-none"
     >
-      {/* Top Section Title Header */}
+      {/* Top Section Title Header with Open-Canvas Scroll-Animated Illustration flush above Heading */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 relative z-20">
+        <div
+          ref={projPicRef}
+          className="relative flex items-end justify-start border-b border-slate-200/90 mb-4 overflow-hidden pt-2"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-10 w-80 h-48 rounded-full opacity-75"
+            style={{
+              background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%)',
+            }}
+          />
+          <motion.img
+            src="/projects-sayantan.png"
+            alt="Sayantan Maji — My Projects"
+            style={{
+              y: projPicY,
+              scale: projPicScale,
+              rotate: projPicRotate,
+              opacity: projPicOpacity,
+              transformOrigin: 'bottom center',
+              willChange: 'transform, opacity',
+            }}
+            className="relative z-10 w-full max-w-[460px] sm:max-w-[540px] h-auto object-contain object-bottom drop-shadow-[0_12px_22px_rgba(15,23,42,0.1)]"
+          />
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -702,14 +739,14 @@ const Projects = () => {
           <div>
             <span className="section-label">05 // Interactive Project Archive</span>
             <h3
-              className="text-3xl sm:text-5xl md:text-6xl font-black mt-2 tracking-tight text-slate-900 dark:text-white"
+              className="text-3xl sm:text-5xl md:text-6xl font-black mt-2 tracking-tight text-slate-900"
               style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
             >
               <span className="text-gradient">Featured</span>
               <span> Archive</span>
             </h3>
           </div>
-          <p className="text-xs sm:text-sm max-w-md text-slate-600 dark:text-slate-300 font-medium">
+          <p className="text-xs sm:text-sm max-w-md text-slate-600 font-medium">
             Drag the curved shelf, tap any spine to glide, or click the centered cover to expand the full case study.
           </p>
         </motion.div>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   FiGithub,
   FiGitCommit,
@@ -53,6 +53,16 @@ const generateHeatmapGrid = () => {
 };
 
 const Github = () => {
+  const githubMascotRef = useRef(null);
+  const { scrollYProgress: githubPicProgress } = useScroll({
+    target: githubMascotRef,
+    offset: ['start 96%', 'start 40%'],
+  });
+  const smoothGithubPic = useSpring(githubPicProgress, { stiffness: 120, damping: 24, mass: 0.35 });
+  const githubPicY = useTransform(smoothGithubPic, [0, 1], [34, 0]);
+  const githubPicScale = useTransform(smoothGithubPic, [0, 1], [0.9, 1]);
+  const githubPicOpacity = useTransform(smoothGithubPic, [0, 0.35, 1], [0.15, 0.9, 1]);
+
   const [activeTab, setActiveTab] = useState('velocity'); // 'velocity' | 'heatmap' | 'repos'
   const [apiData, setApiData] = useState({
     user: { public_repos: 18, followers: 1, following: 0, login: 'Sayantanmaji2005' },
@@ -173,10 +183,36 @@ const Github = () => {
   };
 
   return (
-    <section id="github" className="py-24 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="github" className="pt-10 sm:pt-12 pb-24 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Ambient background glow */}
       <div className="absolute top-10 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 left-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Centered GitHub Mascot Illustration bridging Terminal & GitHub Header */}
+      <div
+        ref={githubMascotRef}
+        className="relative flex items-end justify-center mx-auto mb-10 sm:mb-12 overflow-hidden pt-2"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-80 sm:w-96 h-48 rounded-full opacity-75"
+          style={{
+            background: 'radial-gradient(circle, rgba(37, 99, 235, 0.09) 0%, transparent 70%)',
+          }}
+        />
+        <motion.img
+          src="/github-mascot.png"
+          alt="GitHub Mascot — Open Source & Telemetry"
+          style={{
+            y: githubPicY,
+            scale: githubPicScale,
+            opacity: githubPicOpacity,
+            transformOrigin: 'bottom center',
+            willChange: 'transform, opacity',
+          }}
+          className="relative z-10 w-full max-w-[330px] sm:max-w-[400px] md:max-w-[440px] h-auto object-contain drop-shadow-[0_14px_26px_rgba(15,23,42,0.12)]"
+        />
+      </div>
 
       {/* Header */}
       <motion.div 

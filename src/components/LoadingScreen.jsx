@@ -71,6 +71,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
   const containerRef = useRef(null);
   const marqueeRef = useRef(null);
+  const planeRigRef = useRef(null);
   const imgRefs = useRef([]);
   const tlRef = useRef(null);
 
@@ -78,11 +79,11 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
     callbacksRef.current = { onPrepareMain, onStartSplit, onComplete };
   }, [onPrepareMain, onStartSplit, onComplete]);
 
-  // Preload train images during Stage 1 so Stage 2 renders instantaneously
+  // Preload train images and tow plane during Stage 1 so Stage 2 renders instantaneously
   useEffect(() => {
-    TRAIN_IMAGES.forEach((item) => {
+    ['/loader-plane.png', ...TRAIN_IMAGES.map((item) => item.src)].forEach((src) => {
       const img = new Image();
-      img.src = item.src;
+      img.src = src;
     });
 
     const stageTimer = setTimeout(() => {
@@ -119,6 +120,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
       const container = containerRef.current;
       const marqueeContent = marqueeRef.current;
+      const planeRig = planeRigRef.current;
       const images = imgRefs.current.filter(Boolean);
 
       if (!container || !marqueeContent || images.length === 0) {
@@ -151,6 +153,16 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         yPercent: -50,
         opacity: 0,
       });
+
+      if (planeRig) {
+        // Anchor right edge of plane+rope rig cleanly against left edge of PORTFOLIO
+        gsap.set(planeRig, {
+          x: startX + 8,
+          xPercent: -100,
+          yPercent: -54,
+          opacity: 0,
+        });
+      }
 
       images.forEach((img, index) => {
         const offset = textWidth + gap + index * (cardSize + gap) + cardSize / 2;
@@ -185,9 +197,9 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       const ZOOM_START = SLIDE_START + SLIDE_DUR - ZOOM_DUR;
       const SLIDE_END = SLIDE_START + SLIDE_DUR;
 
-      // Phase 1: Fade in PORTFOLIO marquee text
+      // Phase 1: Fade in PORTFOLIO marquee text + Towing Airplane
       tl.to(
-        marqueeContent,
+        [marqueeContent, planeRig].filter(Boolean),
         {
           opacity: 1,
           duration: 0.7,
@@ -196,7 +208,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         FADE_DELAY
       );
 
-      // Phase 2: Lockstep horizontal train slide
+      // Phase 2: Lockstep horizontal train slide (Plane tows PORTFOLIO + showcase train)
       tl.to(
         marqueeContent,
         {
@@ -206,6 +218,18 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         },
         SLIDE_START
       );
+
+      if (planeRig) {
+        tl.to(
+          planeRig,
+          {
+            x: startX + 8 - totalTravel,
+            duration: SLIDE_DUR,
+            ease: SLIDE_EASE,
+          },
+          SLIDE_START
+        );
+      }
 
       images.forEach((img, index) => {
         const offset = textWidth + gap + index * (cardSize + gap) + cardSize / 2;
@@ -234,7 +258,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       );
 
       tl.to(
-        [marqueeContent, ...otherImages],
+        [marqueeContent, planeRig, ...otherImages].filter(Boolean),
         {
           opacity: 0,
           duration: 0.75,
@@ -338,8 +362,100 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       )}
 
       {stage === 'train' && (
-        /* ── STAGE 2: Train Flow Preloader ── */
+        /* ── STAGE 2: Train Flow Preloader with Towing Airplane + Rope attached to PORTFOLIO ── */
         <>
+          {/* Airplane + Braided Tow Rope Rig (No difference blend so plane keeps crisp blue/white colors) */}
+          <div className="fixed inset-0 pointer-events-none z-[3]">
+            <div
+              ref={planeRigRef}
+              className="absolute top-1/2 left-1/2 flex items-center opacity-0"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              {/* Towing Plane (100% stable flight posture facing left, no wobble) */}
+              <div className="relative -mr-4 sm:-mr-6 shrink-0">
+                <img
+                  src="/loader-plane.png"
+                  alt="Towing Airplane"
+                  className="w-[125px] sm:w-[215px] md:w-[260px] h-auto object-contain drop-shadow-[0_14px_20px_rgba(15,23,42,0.16)]"
+                  style={{ transform: 'scaleX(-1)' }}
+                />
+              </div>
+
+              {/* Cel-Shaded Vector Braided Tow Rope + Steel Shackles (Matches Plane Ink Style) */}
+              <svg
+                viewBox="0 0 210 40"
+                className="w-[70px] sm:w-[130px] md:w-[162px] h-7 sm:h-9 shrink-0 overflow-visible mt-4 sm:mt-6"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="ropeBaseGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#FDE68A" />
+                    <stop offset="50%" stopColor="#D97706" />
+                    <stop offset="100%" stopColor="#92400E" />
+                  </linearGradient>
+                  <linearGradient id="shackleMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#F8FAFC" />
+                    <stop offset="50%" stopColor="#94A3B8" />
+                    <stop offset="100%" stopColor="#334155" />
+                  </linearGradient>
+                </defs>
+
+                {/* Soft Ground Shadow under Rope */}
+                <path
+                  d="M 10 17 Q 105 29 198 22"
+                  stroke="rgba(15, 23, 42, 0.14)"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  transform="translate(0, 5)"
+                />
+
+                {/* Outer Crisp Ink Outline matching Airplane Art */}
+                <path
+                  d="M 10 17 Q 105 29 198 22"
+                  stroke="#0F172A"
+                  strokeWidth="10.5"
+                  strokeLinecap="round"
+                />
+
+                {/* Warm Golden-Hemp Shaded Core */}
+                <path
+                  d="M 10 17 Q 105 29 198 22"
+                  stroke="url(#ropeBaseGrad)"
+                  strokeWidth="6.5"
+                  strokeLinecap="round"
+                />
+
+                {/* Twisted Braided Rope Strand Grooves */}
+                <path
+                  d="M 14 17.5 Q 105 29 194 22.3"
+                  stroke="#78350F"
+                  strokeWidth="6.5"
+                  strokeDasharray="3 11"
+                  strokeLinecap="butt"
+                />
+                <path
+                  d="M 14 16 Q 105 27.5 194 21"
+                  stroke="#FEF3C7"
+                  strokeWidth="2.2"
+                  strokeDasharray="7 7"
+                  strokeLinecap="round"
+                />
+
+                {/* Left Tail Hitch Knot + Steel Carabiner Loop */}
+                <rect x="4" y="11" width="12" height="12" rx="4" fill="url(#shackleMetal)" stroke="#0F172A" strokeWidth="2.2" />
+                <rect x="14" y="11.5" width="9" height="11" rx="3" fill="#B45309" stroke="#0F172A" strokeWidth="2" />
+                <line x1="18.5" y1="11.5" x2="18.5" y2="22.5" stroke="#FDE68A" strokeWidth="1.5" />
+
+                {/* Right Clamp Knot + Brushed Steel Hitch onto Letter P of PORTFOLIO */}
+                <rect x="187" y="16.5" width="9" height="11" rx="3" fill="#B45309" stroke="#0F172A" strokeWidth="2" />
+                <line x1="191.5" y1="16.5" x2="191.5" y2="27.5" stroke="#FDE68A" strokeWidth="1.5" />
+                <circle cx="201" cy="22" r="5.5" fill="url(#shackleMetal)" stroke="#0F172A" strokeWidth="2.2" />
+                <circle cx="201" cy="22" r="2" fill="#0F172A" />
+              </svg>
+            </div>
+          </div>
+
           <div className="train-marquee-wrapper">
             <div ref={marqueeRef} className="train-marquee-content">
               <span className="train-marquee-text">PORTFOLIO</span>

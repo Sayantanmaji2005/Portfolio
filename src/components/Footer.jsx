@@ -48,14 +48,33 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative z-10 bg-white border-t border-slate-200/90 text-slate-900">
-      {/* Subtle Top Gradient Accent Line */}
-      <div
-        aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-transparent via-blue-600/40 to-transparent"
-      />
+    <footer className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-44 sm:pt-60 md:pt-72 pb-8 sm:pb-10 text-slate-900">
+      <div className="relative">
+        {/* Character Standing Behind & Gripping Top Edge of Footer Card (No Legs Below) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full z-20 w-[260px] sm:w-[360px] md:w-[420px]"
+          style={{ transformOrigin: 'bottom center', willChange: 'transform, opacity' }}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-8 bottom-6 top-8 rounded-full opacity-75"
+            style={{
+              background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 72%)',
+            }}
+          />
+          <img
+            src="/footer-sayantan.png"
+            alt="Sayantan Maji holding portfolio footer"
+            className="relative w-full h-auto block translate-y-[6.4%] drop-shadow-[0_12px_22px_rgba(15,23,42,0.1)]"
+          />
+        </motion.div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+        {/* Crisp Rounded Bordered White Footer Card */}
+        <div className="relative z-10 rounded-[24px] sm:rounded-[28px] bg-white border-2 border-slate-900/90 shadow-[0_18px_45px_-16px_rgba(15,23,42,0.14)] px-5 sm:px-9 lg:px-11 pt-9 sm:pt-11 pb-7 sm:pb-9">
         {/* Top Brand Signature + Socials Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200/80">
           {/* Left Column: Calligraphic Signature Name + Summary (5 Cols) */}
@@ -215,6 +234,7 @@ const Footer = () => {
               <FiArrowUp className="w-3.5 h-3.5" />
             </motion.button>
           </div>
+        </div>
         </div>
       </div>
     </footer>

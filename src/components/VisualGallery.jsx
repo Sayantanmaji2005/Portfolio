@@ -21,10 +21,10 @@ const mosaicColumns = [
       },
       {
         type: 'photo',
-        src: '/sayanpic.png',
+        src: '/sayantan-avatar.jpg',
         title: 'Sayantan Maji',
         tag: 'CSE Engineer',
-        bg: '#0f172a',
+        bg: '#ffffff',
         cover: true,
         target: 'about',
       },
