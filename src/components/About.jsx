@@ -500,8 +500,22 @@ const MacBookKeyboardDeck = () => {
           />
         </div>
 
-        {/* Lower Oversized Glass Force Touch Trackpad + Thumb Lip */}
-        <div className="w-full flex flex-col items-center gap-2 sm:gap-3">
+        {/* Lower Oversized Glass Force Touch Trackpad + Student Vinyl Palm-Rest Stickers */}
+        <div className="relative w-full flex flex-col items-center gap-2 sm:gap-3">
+          {/* Left Palm-Rest Sticker (MARVEL) */}
+          <img
+            src="/sticker-marvel.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute left-[4%] sm:left-[7%] top-1/2 -translate-y-1/2 w-10 sm:w-20 md:w-24 -rotate-[5deg] drop-shadow-[0_2px_4px_rgba(15,23,42,0.28)]"
+          />
+          {/* Right Palm-Rest Sticker (Spider Emblem) */}
+          <img
+            src="/sticker-spidey-emblem.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute right-[6%] sm:right-[9%] top-1/2 -translate-y-1/2 w-6 sm:w-10 md:w-12 rotate-[9deg] drop-shadow-[0_2px_4px_rgba(15,23,42,0.26)]"
+          />
           <div className="w-[42%] max-w-[300px] h-[72px] sm:h-[135px] md:h-[170px] rounded-xl bg-gradient-to-b from-[#E2E8F0] to-[#CBD5E1] border border-slate-400/80" />
           <div className="w-16 sm:w-28 h-1 sm:h-1.5 rounded-full bg-slate-500/45" />
         </div>
@@ -721,13 +735,16 @@ const About = () => {
       >
         <span className="section-label">01 // Profile</span>
         <h3
-          className="text-3xl sm:text-5xl md:text-6xl font-black mt-2 mb-3 tracking-tight text-slate-900"
-          style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+          className="text-4xl sm:text-5xl md:text-6xl font-bold mt-2 mb-3 tracking-tight text-[#090B10]"
+          style={{ fontFamily: "'Kalam', cursive" }}
         >
           <span className="text-gradient">About</span>
           <span> Sayantan</span>
         </h3>
-        <p className="text-sm sm:text-lg max-w-2xl leading-relaxed text-slate-600 font-medium">
+        <p
+          className="text-base sm:text-[19px] max-w-2xl leading-relaxed text-slate-700 font-normal"
+          style={{ fontFamily: "'Kalam', cursive" }}
+        >
           Interactive MacBook developer profile showcasing engineering focus, academic standing, and verifiable identity pass.
         </p>
       </motion.div>
@@ -827,6 +844,26 @@ const About = () => {
                       </div>
                     </div>
 
+                    {/* Spider-Man Swinging Display Wallpaper (Medium-Soft Light Look matching Hero) */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 top-[34px] sm:top-[48px] z-0 overflow-hidden bg-white"
+                    >
+                      <img
+                        src="/mac-spidey-bg.jpg"
+                        alt=""
+                        className="w-full h-full object-cover object-center opacity-[0.48] sm:opacity-[0.52] saturate-[0.92] brightness-[1.03] contrast-[0.98] select-none"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/25 to-white/75" />
+                      <div
+                        className="hidden sm:block absolute inset-0"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse at 28% 38%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.16) 52%, transparent 80%)',
+                        }}
+                      />
+                    </div>
+
                     {/* Crisp Scrollable Display Content */}
                     <div
                       ref={screenScrollRef}
@@ -839,7 +876,7 @@ const About = () => {
                           setActiveTab(nextTab);
                         }
                       }}
-                      className="h-[280px] sm:h-[430px] lg:h-[510px] overflow-y-auto overscroll-contain touch-pan-y pointer-events-auto macbook-scroll bg-[#F8FAFC] px-3.5 sm:px-8 lg:px-10 py-4 sm:py-8 space-y-6 sm:space-y-8 text-slate-900 relative"
+                      className="h-[280px] sm:h-[430px] lg:h-[510px] overflow-y-auto overscroll-contain touch-pan-y pointer-events-auto macbook-scroll bg-transparent px-3.5 sm:px-8 lg:px-10 py-4 sm:py-8 space-y-6 sm:space-y-8 text-slate-900 relative z-10"
                     >
                   {/* ── SECTION 1: Executive Overview + Story/Mission/Values + Hanging ID Card ── */}
                   <div
@@ -849,60 +886,84 @@ const About = () => {
                     {/* Left Column (7 Cols) */}
                     <div className="lg:col-span-7 space-y-4 sm:space-y-5">
                       <div>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 mb-2 sm:mb-3">
-                          <FiCode className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        <span
+                          className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full text-xs font-bold bg-red-50 text-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] mb-2 sm:mb-3"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
+                          <FiCode className="w-3.5 h-3.5" />
                           FULL-STACK &amp; APPLIED AI ENGINEER
                         </span>
                         <h4
-                          className="text-lg sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-[1.18]"
-                          style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
+                          className="text-xl sm:text-3xl font-bold tracking-tight text-[#090B10] leading-[1.2]"
+                          style={{ fontFamily: "'Kalam', cursive" }}
                         >
                           Building scalable web platforms, diagnostic AI systems, and reliable cloud products from Haldia.
                         </h4>
-                        <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-slate-700 font-normal">
+                        <p
+                          className="mt-2 sm:mt-3 text-sm sm:text-[16px] leading-relaxed text-[#090B10] font-normal"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           Computer Science Engineering undergraduate at{' '}
-                          <strong className="font-bold text-slate-950">Haldia Institute of Technology (2023–2027)</strong>{' '}
+                          <strong className="font-bold text-[#1D4ED8]">Haldia Institute of Technology (2023–2027)</strong>{' '}
                           focused on clean full-stack architecture, Groq &amp; Gemini LLM pipelines, and production-ready MERN applications.
                         </p>
                       </div>
 
                       {/* Clean 3-Card Story / Mission / Craft Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
-                        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-blue-600">
-                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-blue-700 font-mono">
+                        <div className="p-4 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] space-y-1.5 border-t-[4px] border-t-[#1D4ED8]">
+                          <h5
+                            className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]"
+                            style={{ fontFamily: "'Kalam', cursive" }}
+                          >
                             Background
                           </h5>
-                          <p className="text-[12.5px] leading-relaxed text-slate-700">
-                            Hands-on internships at <strong className="text-slate-950">AI For Everyone</strong> &amp;{' '}
-                            <strong className="text-slate-950">C-DAC Kolkata</strong>.
+                          <p
+                            className="text-[13.5px] sm:text-sm leading-relaxed text-slate-700"
+                            style={{ fontFamily: "'Kalam', cursive" }}
+                          >
+                            Hands-on internships at <strong className="text-[#090B10]">AI For Everyone</strong> &amp;{' '}
+                            <strong className="text-[#090B10]">C-DAC Kolkata</strong>.
                           </p>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-emerald-600">
-                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 font-mono">
+                        <div className="p-4 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] space-y-1.5 border-t-[4px] border-t-[#DC2626]">
+                          <h5
+                            className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DC2626]"
+                            style={{ fontFamily: "'Kalam', cursive" }}
+                          >
                             Engineering
                           </h5>
-                          <p className="text-[12.5px] leading-relaxed text-slate-700">
+                          <p
+                            className="text-[13.5px] sm:text-sm leading-relaxed text-slate-700"
+                            style={{ fontFamily: "'Kalam', cursive" }}
+                          >
                             End-to-end delivery with React, Node.js, PostgreSQL RLS, MongoDB &amp; Vision OCR.
                           </p>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5 border-t-[3px] border-t-violet-600">
-                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 font-mono">
+                        <div className="p-4 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] space-y-1.5 border-t-[4px] border-t-[#090B10]">
+                          <h5
+                            className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#090B10]"
+                            style={{ fontFamily: "'Kalam', cursive" }}
+                          >
                             Craft
                           </h5>
-                          <p className="text-[12.5px] leading-relaxed text-slate-700">
+                          <p
+                            className="text-[13.5px] sm:text-sm leading-relaxed text-slate-700"
+                            style={{ fontFamily: "'Kalam', cursive" }}
+                          >
                             Fast APIs, multi-tenant data safety, and intuitive responsive interfaces.
                           </p>
                         </div>
                       </div>
 
                       {/* crisp Key Fact Strip */}
-                      <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                        <span className="flex items-center gap-1.5 text-slate-800 font-semibold">
-                          <FiMapPin className="text-rose-600" /> Haldia, West Bengal · India
+                      <div className="p-3.5 rounded-xl bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <span className="flex items-center gap-1.5 text-[#090B10] font-bold">
+                          <FiMapPin className="text-[#DC2626]" /> Haldia, West Bengal · India
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
+                        <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-[#1D4ED8] border border-[#090B10]/50 font-bold">
                           Graduation: June 2027
                         </span>
                       </div>
@@ -920,19 +981,25 @@ const About = () => {
                   {/* ── SECTION 2: Crisp Bento Grid — Academics, Core Stack & Milestones ── */}
                   <div id="mac-academics" className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {/* CGPA Card */}
-                    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] flex flex-col justify-between">
                       <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider font-mono">
+                        <div
+                          className="flex items-center gap-2 text-[#DC2626] font-bold text-sm uppercase tracking-wider"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           <FiShield className="w-4 h-4" />
                           <span>Academics</span>
                         </div>
-                        <p className="text-xs font-semibold text-slate-600">
+                        <p
+                          className="text-sm font-semibold text-slate-700"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           B.Tech CSE Cumulative GPA
                         </p>
                         <div className="py-2 flex items-baseline gap-2">
                           <span
-                            className="text-5xl font-black tracking-tight text-emerald-700"
-                            style={{ fontFamily: 'Inter Tight, sans-serif' }}
+                            className="text-5xl font-bold tracking-tight text-[#1D4ED8]"
+                            style={{ fontFamily: "'Kalam', cursive" }}
                           >
                             7.28
                           </span>
@@ -941,16 +1008,19 @@ const About = () => {
                           </span>
                         </div>
                       </div>
-                      <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-700 font-semibold">
+                      <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-[#090B10] font-bold">
                         <span>Class XII: 64.80%</span>
                         <span>Class X: 92.60%</span>
                       </div>
                     </div>
 
                     {/* Core Stack Card */}
-                    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] flex flex-col justify-between">
                       <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-blue-700 font-bold text-xs uppercase tracking-wider font-mono">
+                        <div
+                          className="flex items-center gap-2 text-[#1D4ED8] font-bold text-sm uppercase tracking-wider"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           <FiActivity className="w-4 h-4" />
                           <span>Core Tech Stack</span>
                         </div>
@@ -958,40 +1028,47 @@ const About = () => {
                           {specialties.map((s) => (
                             <span
                               key={s.name}
-                              className={`px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${s.color}`}
+                              className={`px-2.5 py-1 rounded-lg border text-xs font-bold ${s.color}`}
+                              style={{ fontFamily: "'Kalam', cursive" }}
                             >
                               {s.name}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <p className="text-xs text-slate-600 font-medium pt-3 mt-3 border-t border-slate-200">
+                      <p
+                        className="text-sm text-slate-700 font-medium pt-3 mt-3 border-t border-slate-200"
+                        style={{ fontFamily: "'Kalam', cursive" }}
+                      >
                         Production engineering with MERN &amp; LLM orchestration.
                       </p>
                     </div>
 
                     {/* Milestones Card */}
-                    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div className="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] flex flex-col justify-between">
                       <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-violet-700 font-bold text-xs uppercase tracking-wider font-mono">
-                          <FiAward className="w-4 h-4" />
+                        <div
+                          className="flex items-center gap-2 text-[#090B10] font-bold text-sm uppercase tracking-wider"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
+                          <FiAward className="w-4 h-4 text-[#DC2626]" />
                           <span>Key Milestones</span>
                         </div>
                         <div className="space-y-3">
                           {[
-                            { label: 'Internships', value: '02', sub: 'AI For Everyone & C-DAC', color: 'text-blue-700' },
-                            { label: 'Credentials', value: '02', sub: 'AI Builder L2 & Java Cluster', color: 'text-emerald-700' },
-                            { label: 'Live Builds', value: '07+', sub: 'LabIntel · ApnaBite · SeedMart', color: 'text-indigo-700' },
+                            { label: 'Internships', value: '02', sub: 'AI For Everyone & C-DAC', color: 'text-[#1D4ED8]' },
+                            { label: 'Credentials', value: '02', sub: 'AI Builder L2 & Java Cluster', color: 'text-[#DC2626]' },
+                            { label: 'Live Builds', value: '07+', sub: 'LabIntel · INDICA · ApnaBite', color: 'text-[#090B10]' },
                           ].map((m) => (
                             <div
                               key={m.label}
                               className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0 last:pb-0"
                             >
                               <div>
-                                <p className="text-xs font-bold text-slate-900">{m.label}</p>
-                                <p className="text-[11px] text-slate-600">{m.sub}</p>
+                                <p className="text-sm font-bold text-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>{m.label}</p>
+                                <p className="text-xs text-slate-600" style={{ fontFamily: "'Kalam', cursive" }}>{m.sub}</p>
                               </div>
-                              <p className={`text-xl font-black font-mono ${m.color}`}>
+                              <p className={`text-xl font-bold ${m.color}`} style={{ fontFamily: "'Kalam', cursive" }}>
                                 {m.value}
                               </p>
                             </div>
@@ -1004,29 +1081,32 @@ const About = () => {
                   {/* ── SECTION 3: Personal Info & Beyond Code ── */}
                   <div id="mac-registry" className="grid grid-cols-1 md:grid-cols-12 gap-5 pb-4">
                     {/* Personal Registry */}
-                    <div className="md:col-span-7 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div className="md:col-span-7 p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] flex flex-col justify-between">
                       <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider font-mono">
-                          <FiUser className="w-4 h-4 text-blue-700" />
+                        <div
+                          className="flex items-center gap-2 text-[#090B10] font-bold text-sm uppercase tracking-wider"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
+                          <FiUser className="w-4 h-4 text-[#1D4ED8]" />
                           <span>Personal Details</span>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-[13px]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm" style={{ fontFamily: "'Kalam', cursive" }}>
                           <div className="space-y-2">
-                            <p className="text-slate-600">
-                              DOB: <strong className="text-slate-950 font-bold">15 Apr 2005</strong>
+                            <p className="text-slate-700">
+                              DOB: <strong className="text-[#090B10] font-bold">15 Apr 2005</strong>
                             </p>
-                            <p className="text-slate-600">
-                              Languages: <strong className="text-slate-950 font-bold">Hindi, English, Bengali</strong>
+                            <p className="text-slate-700">
+                              Languages: <strong className="text-[#090B10] font-bold">Hindi, English, Bengali</strong>
                             </p>
-                            <p className="text-slate-600">
-                              Gender: <strong className="text-slate-950 font-bold">Male · Single</strong>
+                            <p className="text-slate-700">
+                              Gender: <strong className="text-[#090B10] font-bold">Male · Single</strong>
                             </p>
                           </div>
 
-                          <div className="space-y-2.5 text-xs">
+                          <div className="space-y-2.5 text-sm">
                             <div>
-                              <span className="text-[10.5px] font-mono uppercase tracking-wider text-blue-700 font-bold block mb-0.5">
+                              <span className="text-xs uppercase tracking-wider text-[#DC2626] font-bold block mb-0.5">
                                 Campus Address
                               </span>
                               <p className="text-slate-700 font-medium leading-relaxed">
@@ -1034,7 +1114,7 @@ const About = () => {
                               </p>
                             </div>
                             <div>
-                              <span className="text-[10.5px] font-mono uppercase tracking-wider text-blue-700 font-bold block mb-0.5">
+                              <span className="text-xs uppercase tracking-wider text-[#1D4ED8] font-bold block mb-0.5">
                                 Permanent Address
                               </span>
                               <p className="text-slate-700 font-medium leading-relaxed">
@@ -1045,38 +1125,41 @@ const About = () => {
                         </div>
                       </div>
 
-                      <p className="text-xs font-mono text-slate-800 font-semibold pt-3 mt-4 border-t border-slate-200">
+                      <p className="text-xs font-mono text-[#090B10] font-semibold pt-3 mt-4 border-t border-slate-200">
                         +91 9002761536 / +91 9474405133 · sayantanmaji2005@gmail.com
                       </p>
                     </div>
 
                     {/* Hobbies & Interests */}
-                    <div className="md:col-span-5 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+                    <div className="md:col-span-5 p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] flex flex-col justify-between space-y-3">
                       <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider font-mono">
-                          <FiBookOpen className="w-4 h-4 text-rose-600" />
+                        <div
+                          className="flex items-center gap-2 text-[#090B10] font-bold text-sm uppercase tracking-wider"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
+                          <FiBookOpen className="w-4 h-4 text-[#DC2626]" />
                           <span>Hobbies &amp; Interests</span>
                         </div>
 
-                        <div className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/80">
-                          <div className="p-2 rounded-lg bg-blue-100 text-blue-700">
+                        <div className="flex items-center gap-3 p-3.5 rounded-xl border border-[#090B10]/20 bg-blue-50/50">
+                          <div className="p-2 rounded-lg bg-[#1D4ED8] text-white">
                             <FiCpu className="w-4 h-4" />
                           </div>
                           <div>
-                            <h5 className="text-xs font-bold text-slate-950">Football</h5>
-                            <p className="text-[11.5px] text-slate-600">
+                            <h5 className="text-sm font-bold text-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>Football</h5>
+                            <p className="text-xs sm:text-[13px] text-slate-700" style={{ fontFamily: "'Kalam', cursive" }}>
                               Team coordination, focus &amp; strategy.
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/80">
-                          <div className="p-2 rounded-lg bg-violet-100 text-violet-700">
+                        <div className="flex items-center gap-3 p-3.5 rounded-xl border border-[#090B10]/20 bg-red-50/50">
+                          <div className="p-2 rounded-lg bg-[#DC2626] text-white">
                             <FiPenTool className="w-4 h-4" />
                           </div>
                           <div>
-                            <h5 className="text-xs font-bold text-slate-950">Painting &amp; Sketching</h5>
-                            <p className="text-[11.5px] text-slate-600">
+                            <h5 className="text-sm font-bold text-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>Painting &amp; Sketching</h5>
+                            <p className="text-xs sm:text-[13px] text-slate-700" style={{ fontFamily: "'Kalam', cursive" }}>
                               Visual thinking &amp; UI composition.
                             </p>
                           </div>
@@ -1111,7 +1194,7 @@ const About = () => {
                 </div>
               </div>
 
-              {/* ── BACK LID ALUMINUM SHELL WITH APPLE EMBLEM (Matches Lower Base Shell 1:1) ── */}
+              {/* ── BACK LID ALUMINUM SHELL WITH APPLE EMBLEM & STUDENT LAPTOP STICKERS ── */}
               <div
                 style={{
                   backfaceVisibility: 'hidden',
@@ -1128,6 +1211,39 @@ const About = () => {
                     background: 'linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 48%, transparent 72%)',
                   }}
                 />
+
+                {/* Top-Left Lid Sticker: Crouching Spider-Man */}
+                <img
+                  src="/sticker-spidey-crouch.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute top-[10%] left-[8%] w-[20%] max-w-[175px] h-auto -rotate-[9deg] drop-shadow-[0_6px_10px_rgba(15,23,42,0.28)] z-10"
+                />
+
+                {/* Top-Right Lid Sticker: Music Headphones Spider-Man */}
+                <img
+                  src="/sticker-spidey-music.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute top-[11%] right-[9%] w-[17%] max-w-[150px] h-auto rotate-[10deg] drop-shadow-[0_6px_10px_rgba(15,23,42,0.28)] z-10"
+                />
+
+                {/* Bottom-Left Lid Sticker: MARVEL Vinyl Tag */}
+                <img
+                  src="/sticker-marvel.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute bottom-[13%] left-[10%] w-[19%] max-w-[170px] h-auto -rotate-[6deg] drop-shadow-[0_5px_9px_rgba(15,23,42,0.26)] z-10"
+                />
+
+                {/* Bottom-Right Lid Sticker: Classic Spider Emblem */}
+                <img
+                  src="/sticker-spidey-emblem.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute bottom-[11%] right-[12%] w-[11.5%] max-w-[100px] h-auto rotate-[8deg] drop-shadow-[0_5px_9px_rgba(15,23,42,0.26)] z-10"
+                />
+
                 {/* Classic Mirror-Dark Apple Mark */}
                 <svg className="w-12 h-14 sm:w-20 sm:h-24 text-slate-800/80 drop-shadow-sm relative z-10" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                   <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />

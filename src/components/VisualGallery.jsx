@@ -116,10 +116,39 @@ const VisualGallery = () => {
       id="gallery"
       className="py-16 sm:py-20 relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8"
     >
-      {/* Editorial Museum / Archive Composition Frame */}
-      <div className="relative rounded-[28px] overflow-hidden bg-[#f5f4ef] dark:bg-[#0D1322] text-[#0f0f0e] dark:text-white border border-slate-300/80 dark:border-white/10 shadow-2xl">
-        {/* Floating White Rounded-Bottom Header Card (ATRIUM MTL signature strip) */}
-        <header className="relative z-20 mx-3 sm:mx-8 bg-white dark:bg-[#111827] rounded-b-[22px] border-x border-b border-[#0f0f0e]/10 dark:border-white/10 shadow-[0_16px_36px_-24px_rgba(15,15,14,0.30)]">
+      {/* Editorial Archive Composition Frame (Light Red 2D Spider-Man Theme) */}
+      <div className="relative rounded-[28px] overflow-hidden bg-[#FFF5F5] text-[#090B10] border-2 border-[#090B10] shadow-[8px_8px_0px_#090B10]">
+        {/* 2D Light Red Comic Backdrop Layers */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              'linear-gradient(135deg, #FFF7F7 0%, #FFE4E6 48%, #FECDD3 78%, #FFF5F5 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-65"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(220, 38, 38, 0.14) 1.35px, transparent 1.35px)',
+            backgroundSize: '20px 20px',
+          }}
+        />
+        {/* 2D Corner Spider-Web SVG (Bottom-Left) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 280"
+          className="pointer-events-none hidden sm:block absolute -bottom-4 -left-4 w-56 md:w-64 h-56 md:h-64 z-0 opacity-[0.16] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M0 280 L200 15 M0 280 L245 90 M0 280 L270 180 M0 280 L105 5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M0 212 Q54 210 82 175 Q70 138 34 120" stroke="#DC2626" strokeWidth="1.5" />
+          <path d="M0 144 Q90 142 135 94 Q114 48 64 22" stroke="#1D4ED8" strokeWidth="1.5" />
+        </svg>
+
+        {/* Floating White Rounded-Bottom Header Card */}
+        <header className="relative z-20 mx-3 sm:mx-8 bg-white rounded-b-[22px] border-x-[1.5px] border-b-[1.5px] border-[#090B10] shadow-[0_6px_0px_rgba(9,11,16,0.1)]">
           {/* Utility Strip */}
           <div className="hidden sm:flex items-center justify-between px-6 py-2.5 border-b border-[#0f0f0e]/10 dark:border-white/10 text-[11px] font-medium text-[#62615d] dark:text-slate-400">
             <div className="flex items-center gap-6">
@@ -156,12 +185,12 @@ const VisualGallery = () => {
           <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 gap-3">
             <div>
               <div
-                className="text-lg sm:text-2xl font-black tracking-tight text-[#0f0f0e] dark:text-white leading-none"
-                style={{ fontFamily: 'Archivo, Syne, sans-serif' }}
+                className="text-xl sm:text-2xl font-bold tracking-tight text-[#090B10] leading-none"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
-                SAYANTAN MTL
+                SAYANTAN <span className="text-[#DC2626]">MTL</span>
               </div>
-              <div className="text-[8.5px] font-mono uppercase tracking-[0.16em] text-[#62615d] dark:text-slate-400 mt-1">
+              <div className="text-[9px] font-mono uppercase tracking-[0.16em] text-slate-600 mt-1">
                 AN ARCHIVE OF CODE CAST IN PRODUCTION
               </div>
             </div>
@@ -170,10 +199,11 @@ const VisualGallery = () => {
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#0f0f0e] dark:text-slate-200 hover:opacity-75 transition-opacity cursor-pointer"
+                className="hidden md:inline-flex items-center gap-2 text-sm font-bold text-[#090B10] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <span>Case Studies</span>
-                <span className="w-6 h-6 rounded-full bg-[#0f0f0e] dark:bg-white text-white dark:text-[#0f0f0e] flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#1D4ED8] border border-[#090B10] text-white flex items-center justify-center">
                   <FiArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </button>
@@ -181,7 +211,8 @@ const VisualGallery = () => {
               <button
                 type="button"
                 onClick={() => scrollTo('contact')}
-                className="px-4 sm:px-5 py-2.5 rounded-full bg-[#0f0f0e] dark:bg-blue-600 text-white text-xs font-bold hover:scale-105 transition-transform cursor-pointer flex items-center gap-1.5"
+                className="px-4 sm:px-5 py-2 rounded-full bg-[#DC2626] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] hover:bg-[#b91c1c] transition-all cursor-pointer flex items-center gap-1.5"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <span>Hire / Contact</span>
                 <FiArrowUpRight className="w-3.5 h-3.5" />
@@ -190,26 +221,26 @@ const VisualGallery = () => {
           </div>
         </header>
 
-        {/* Main Split Composition: Left Editorial Copy + Right 3-Column Infinite Mosaic */}
+        {/* Main Split Composition: Left Copy + Right 3-Column Infinite Mosaic */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-5 sm:px-10 pt-10 pb-12 lg:py-0 lg:min-h-[640px] relative">
-          {/* LEFT COLUMN: Oversized Archivo Headline + Paragraph + CTAs */}
+          {/* LEFT COLUMN: Semi-Handwritten Spider-Man 2D Headline + Larger Details + CTAs */}
           <div className="lg:col-span-5 space-y-6 relative z-10 lg:py-14">
             <span className="section-label">06 // Visual Build &amp; Credential Mosaic</span>
 
             <h3
-              className="text-[42px] sm:text-[58px] xl:text-[68px] font-black uppercase leading-[0.94] tracking-[-0.045em] text-[#0f0f0e] dark:text-white"
-              style={{ fontFamily: 'Archivo, Syne, sans-serif' }}
+              className="text-[44px] sm:text-[58px] xl:text-[66px] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-[#090B10]"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               {headlineLines.map((line, i) => (
-                <span key={line} className="block overflow-hidden">
+                <span key={line} className="block">
                   <motion.span
-                    className="block"
-                    initial={{ y: '110%' }}
-                    whileInView={{ y: '0%' }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    className={`block ${i === 1 ? 'text-[#DC2626]' : i === 2 ? 'text-[#1D4ED8]' : ''}`}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.05 }}
                     transition={{
-                      duration: 0.85,
-                      delay: 0.1 + i * 0.08,
+                      duration: 0.65,
+                      delay: 0.05 + i * 0.08,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
@@ -224,10 +255,11 @@ const VisualGallery = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-base leading-relaxed text-[#474540] dark:text-slate-300 max-w-md"
+              className="text-base sm:text-[18px] leading-relaxed text-slate-700 max-w-md"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               Sayantan Maji archives real-world software as live interfaces and verified credentials — an{' '}
-              <strong className="text-[#0f0f0e] dark:text-white font-bold">
+              <strong className="text-[#090B10] font-bold">
                 Engineering Retrospective
               </strong>{' '}
               spanning healthcare AI, agro-commerce, and food delivery.
@@ -244,7 +276,8 @@ const VisualGallery = () => {
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#0f0f0e] dark:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#DC2626] text-white text-sm sm:text-base font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] hover:bg-[#b91c1c] transition-colors cursor-pointer"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <FiLayers className="w-4 h-4" />
                 <span>Explore Builds</span>
@@ -253,9 +286,10 @@ const VisualGallery = () => {
               <a
                 href="/Sayantan_Maji_Resume.pdf"
                 download="Sayantan_Maji_Resume.pdf"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-slate-800 border border-[#0f0f0e]/20 dark:border-white/15 text-[#0f0f0e] dark:text-white text-xs sm:text-sm font-bold hover:border-[#0f0f0e] dark:hover:border-white/40 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white border-[1.5px] border-[#090B10] text-[#090B10] text-sm sm:text-base font-bold shadow-[3px_3px_0px_#1D4ED8] hover:bg-blue-50 transition-colors cursor-pointer"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
-                <FiDownload className="w-4 h-4" />
+                <FiDownload className="w-4 h-4 text-[#1D4ED8]" />
                 <span>Resume PDF</span>
               </a>
             </motion.div>
@@ -341,28 +375,34 @@ const VisualGallery = () => {
         createPortal(
           <div
             onClick={() => setPreviewTile(null)}
-            className="fixed inset-0 z-[110] bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[110] bg-[#090B10]/65 backdrop-blur-md flex items-center justify-center p-4"
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/15 overflow-hidden shadow-2xl"
+              className="w-full max-w-2xl rounded-3xl bg-white border-2 border-[#090B10] shadow-[8px_8px_0px_#090B10] overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-white/10">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b-[1.5px] border-[#090B10]/15 bg-white">
                 <div>
-                  <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                  <h4
+                    className="font-bold text-base sm:text-lg text-[#090B10]"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
                     {previewTile.title}
                   </h4>
-                  <p className="text-[11px] font-mono text-blue-600 dark:text-sky-400">
+                  <p
+                    className="text-xs font-bold text-[#DC2626]"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
                     {previewTile.tag}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPreviewTile(null)}
-                  className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white border-[1.5px] border-[#090B10] hover:bg-red-50 text-[#090B10] hover:text-[#DC2626] shadow-[2px_2px_0px_#090B10] flex items-center justify-center cursor-pointer"
                   aria-label="Close preview"
                 >
                   <FiX className="w-4 h-4" />
@@ -376,11 +416,11 @@ const VisualGallery = () => {
                 <img
                   src={previewTile.src}
                   alt={previewTile.title}
-                  className="max-h-[58vh] w-auto object-contain rounded-xl border-2 border-black shadow-lg"
+                  className="max-h-[58vh] w-auto object-contain rounded-xl border-2 border-[#090B10] shadow-[4px_4px_0px_#1D4ED8]"
                 />
               </div>
 
-              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-white/10 flex items-center justify-end gap-3">
+              <div className="px-5 py-3.5 border-t-[1.5px] border-[#090B10]/15 bg-white flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -388,7 +428,8 @@ const VisualGallery = () => {
                     setPreviewTile(null);
                     if (target) scrollTo(target);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] text-white text-sm font-bold cursor-pointer"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
                   <span>Go to Section</span>
                   <FiExternalLink className="w-3.5 h-3.5" />

@@ -91,10 +91,57 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <section id="contact" className="py-20 relative z-10 w-full overflow-hidden">
+      {/* ── CONTACT SECTION SPIDER-MAN BACKGROUND + SUBTLE 2D WEBS ── */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+        <img
+          src="/contact-spidey-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-[50%_18%] opacity-[0.44] sm:opacity-[0.48] saturate-[0.92] brightness-[1.04] contrast-[0.98] select-none"
+        />
 
+        {/* Smooth White Top & Bottom Seamless Fade */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-white"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 25% 55%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.16) 52%, transparent 80%)',
+          }}
+        />
+
+        {/* Subtle Top-Left 2D Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 300"
+          className="hidden sm:block absolute top-0 -left-4 w-56 md:w-72 h-56 md:h-72 opacity-[0.15] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M0 0 L215 280 M0 0 L260 195 M0 0 L290 105 M0 0 L110 295 M0 0 L290 35" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M62 0 Q60 54 96 86 Q138 68 158 34" stroke="#DC2626" strokeWidth="1.5" />
+          <path d="M132 0 Q124 106 184 158 Q232 130 258 72" stroke="#1D4ED8" strokeWidth="1.5" />
+          <path d="M204 0 Q188 158 260 226" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+
+        {/* Subtle Bottom-Right 2D Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 300"
+          className="hidden sm:block absolute -bottom-4 -right-4 w-56 md:w-72 h-56 md:h-72 opacity-[0.14] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M300 300 L85 15 M300 300 L35 95 M300 300 L5 190 M300 300 L190 5 M300 300 L10 265" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M300 228 Q242 226 212 188 Q226 148 264 128" stroke="#1D4ED8" strokeWidth="1.5" />
+          <path d="M300 156 Q204 154 155 102 Q178 52 232 25" stroke="#DC2626" strokeWidth="1.5" />
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       {/* Header Matching Reference Template */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
@@ -104,21 +151,22 @@ const Contact = () => {
         className="mb-16 relative"
       >
         <span className="section-label mb-2">11 // Get In Touch</span>
-        <span className="text-xs font-mono font-medium text-slate-400 block mb-2">That's all for now.</span>
+        <span className="text-sm font-bold text-slate-600 block mb-2" style={{ fontFamily: "'Kalam', cursive" }}>That&apos;s all for now.</span>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h3 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight leading-tight" style={{ fontFamily: 'Syne, Outfit, sans-serif', color: 'var(--text-primary)' }}>
+            <h3 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight text-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>
               Got a project in mind?<br />
-              <span className="text-gradient">Let's talk</span>
+              <span className="text-gradient">Let&apos;s talk</span>
             </h3>
           </div>
 
-          {/* Large Floating Action Button (Matching Reference Screenshot 2 & 4) */}
+          {/* Large Floating Action Button (Spider-Man 2D Red Circle + Black Outline) */}
           <motion.a
             href="mailto:sayantanmaji2005@gmail.com"
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
-            className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center font-bold text-center text-xs sm:text-sm shadow-[0_10px_35px_rgba(37,99,235,0.5)] transition-all cursor-pointer flex-shrink-0"
+            className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white border-2 border-[#090B10] shadow-[5px_5px_0px_#090B10] flex items-center justify-center font-bold text-center text-base sm:text-lg transition-all cursor-pointer flex-shrink-0"
+            style={{ fontFamily: "'Kalam', cursive" }}
           >
             Get in touch
           </motion.a>
@@ -220,53 +268,64 @@ const Contact = () => {
             {/* Clean Contact Info List */}
             <div className="space-y-3 pt-2 border-t border-slate-200/80">
               <div className="flex items-center gap-3.5 group">
-                <div className="p-2.5 rounded-xl bg-blue-600/5 border border-blue-600/15 text-blue-600 shrink-0">
+                <div className="p-2.5 rounded-xl bg-blue-50 border-[1.5px] border-[#090B10] text-[#1D4ED8] shadow-[2px_2px_0px_#090B10] shrink-0">
                   <FiMail className="w-4 h-4" />
                 </div>
                 <div className="flex-grow min-w-0">
                   <span className="text-[10px] text-slate-500 font-mono block uppercase">Email Address</span>
-                  <a href="mailto:sayantanmaji2005@gmail.com" className="text-xs sm:text-sm text-slate-800 font-semibold hover:text-blue-600 transition-colors truncate block">
+                  <a
+                    href="mailto:sayantanmaji2005@gmail.com"
+                    className="text-sm sm:text-base text-[#090B10] font-bold hover:text-[#DC2626] transition-colors truncate block"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
                     sayantanmaji2005@gmail.com
                   </a>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopy('sayantanmaji2005@gmail.com', 'email')}
-                  className="p-2 rounded-lg bg-blue-600/5 hover:bg-blue-600/10 text-blue-600 border border-blue-600/15 transition-colors cursor-pointer shrink-0"
+                  className="p-2 rounded-lg bg-white hover:bg-blue-50 text-[#1D4ED8] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] transition-colors cursor-pointer shrink-0"
                   title="Copy Email"
                 >
-                  {copiedText === 'email' ? <FiCheck className="w-3.5 h-3.5" /> : <FiCopy className="w-3.5 h-3.5" />}
+                  {copiedText === 'email' ? <FiCheck className="w-3.5 h-3.5 text-[#DC2626]" /> : <FiCopy className="w-3.5 h-3.5" />}
                 </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex items-center gap-3 group">
-                  <div className="p-2.5 rounded-xl bg-emerald-500/5 border border-emerald-500/15 text-emerald-600 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-red-50 border-[1.5px] border-[#090B10] text-[#DC2626] shadow-[2px_2px_0px_#090B10] shrink-0">
                     <FiPhone className="w-4 h-4" />
                   </div>
                   <div className="flex-grow min-w-0">
                     <span className="text-[10px] text-slate-500 font-mono block uppercase">Phone</span>
-                    <a href="tel:+919002761536" className="text-xs text-slate-800 font-semibold hover:text-emerald-600 transition-colors truncate block">
+                    <a
+                      href="tel:+919002761536"
+                      className="text-sm text-[#090B10] font-bold hover:text-[#1D4ED8] transition-colors truncate block"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
                       +91 9002761536
                     </a>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy('+91 9002761536', 'phone')}
-                    className="p-1.5 rounded-lg bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-600 border border-emerald-500/15 transition-colors cursor-pointer shrink-0"
+                    className="p-1.5 rounded-lg bg-white hover:bg-red-50 text-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] transition-colors cursor-pointer shrink-0"
                     title="Copy Phone"
                   >
-                    {copiedText === 'phone' ? <FiCheck className="w-3.5 h-3.5" /> : <FiCopy className="w-3.5 h-3.5" />}
+                    {copiedText === 'phone' ? <FiCheck className="w-3.5 h-3.5 text-[#1D4ED8]" /> : <FiCopy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-amber-500/5 border border-amber-500/15 text-amber-600 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-blue-50 border-[1.5px] border-[#090B10] text-[#1D4ED8] shadow-[2px_2px_0px_#090B10] shrink-0">
                     <FiMapPin className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-[10px] text-slate-500 font-mono block uppercase">Location</span>
-                    <span className="text-xs text-slate-800 font-semibold truncate block">
+                    <span
+                      className="text-sm text-[#090B10] font-bold truncate block"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
                       Haldia, WB, India
                     </span>
                   </div>
@@ -341,15 +400,24 @@ const Contact = () => {
                         <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-extrabold text-slate-950 leading-tight truncate">
+                        <p
+                          className="text-sm font-bold text-[#090B10] leading-tight truncate"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           Sayantan Maji
                         </p>
-                        <p className="text-[11px] font-mono text-emerald-700 font-bold leading-tight mt-0.5">
+                        <p
+                          className="text-xs text-[#DC2626] font-bold leading-tight mt-0.5"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           Direct Inbox · Online
                         </p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-mono font-bold text-blue-700 shrink-0">
+                    <span
+                      className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-[#090B10] text-xs font-bold text-[#1D4ED8] shrink-0"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
                       DM
                     </span>
                   </div>
@@ -422,8 +490,8 @@ const Contact = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.28, duration: 0.35 }}
-                            className="text-lg font-extrabold text-slate-950 tracking-tight"
-                            style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
+                            className="text-xl font-bold text-[#090B10] tracking-tight"
+                            style={{ fontFamily: "'Kalam', cursive" }}
                           >
                             Message Sent Successfully!
                           </motion.h4>
@@ -432,7 +500,8 @@ const Contact = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.38, duration: 0.35 }}
-                            className="text-xs text-slate-600 mt-2 max-w-[240px] leading-relaxed"
+                            className="text-sm text-slate-700 mt-2 max-w-[240px] leading-relaxed"
+                            style={{ fontFamily: "'Kalam', cursive" }}
                           >
                             Delivered cleanly to Sayantan&apos;s inbox. He will get back to you soon.
                           </motion.p>
@@ -443,7 +512,8 @@ const Contact = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.48, duration: 0.3 }}
                             onClick={() => setStatus('idle')}
-                            className="mt-6 px-4 py-2 rounded-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-mono font-bold transition-colors cursor-pointer"
+                            className="mt-6 px-5 py-2 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-colors cursor-pointer"
+                            style={{ fontFamily: "'Kalam', cursive" }}
                           >
                             Send Another Message
                           </motion.button>
@@ -544,10 +614,11 @@ const Contact = () => {
                           <button
                             type="submit"
                             disabled={status === 'sending'}
-                            className="relative w-full py-3.5 mt-3 rounded-2xl font-extrabold uppercase tracking-wider text-white overflow-hidden group disabled:opacity-75 transition-transform hover:scale-[1.015] active:scale-[0.98] shadow-lg shadow-blue-600/25 cursor-pointer"
+                            className="relative w-full py-3.5 mt-3 rounded-2xl font-bold uppercase tracking-wider text-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] overflow-hidden group disabled:opacity-75 transition-transform hover:scale-[1.015] active:scale-[0.98] cursor-pointer"
+                            style={{ fontFamily: "'Kalam', cursive" }}
                           >
-                            <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 bg-[length:200%_auto] animate-[gradient-shift_3s_ease_infinite]" />
-                            <div className="relative flex items-center justify-center gap-2 text-[13px]">
+                            <div className="absolute inset-0 bg-gradient-to-r from-[#DC2626] via-[#1D4ED8] to-[#DC2626] bg-[length:200%_auto] animate-[gradient-shift_3s_ease_infinite]" />
+                            <div className="relative flex items-center justify-center gap-2 text-sm">
                               {status === 'sending' ? (
                                 <>
                                   <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -587,6 +658,7 @@ const Contact = () => {
           </motion.div>
         </motion.div>
 
+      </div>
       </div>
     </section>
   );

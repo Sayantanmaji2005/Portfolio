@@ -76,34 +76,37 @@ const EducationItem = ({ institution, degree, year, grade, certificateUrl, index
       {/* Content Bento Card */}
       <div className={`w-full md:w-5/12 pl-12 md:pl-0 ${isEven ? 'md:order-3 md:pl-8' : 'md:order-1 md:pr-8 md:text-right'}`}>
         <motion.div
-          className="bento-card p-6 relative overflow-hidden group hover:border-sky-500/40 transition-all duration-300"
+          className="bento-card p-6 relative overflow-hidden group transition-all duration-300"
           initial={{ opacity: 0, x: isEven ? 30 : -30, y: 15 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Mobile Year Tag */}
-          <div className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 mb-3 rounded-lg bg-sky-500/10 border border-sky-500/20 text-xs text-sky-600 font-mono font-semibold">
+          <div className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 mb-3 rounded-lg bg-red-50 border border-[#090B10] text-xs text-[#DC2626] font-mono font-bold">
             <FiCalendar className="w-3 h-3" />
             <span>{year}</span>
           </div>
 
           <h4
-            className="text-base sm:text-lg font-bold group-hover:text-sky-600 transition-colors leading-tight text-slate-900"
-            style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+            className="text-lg sm:text-xl font-bold group-hover:text-[#DC2626] transition-colors leading-tight text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
           >
             {institution}
           </h4>
-          <h5 className="text-xs sm:text-sm font-medium mt-1 text-slate-600">
+          <h5
+            className="text-sm sm:text-base font-medium mt-1 text-slate-700"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             {degree}
           </h5>
 
-          <div className={`mt-4 flex items-center gap-2 text-xs font-mono ${isEven ? '' : 'md:justify-end'}`}>
-            <span className="p-1 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-600">
+          <div className={`mt-4 flex items-center gap-2 text-xs sm:text-sm font-bold ${isEven ? '' : 'md:justify-end'}`} style={{ fontFamily: "'Kalam', cursive" }}>
+            <span className="p-1 rounded-md bg-blue-50 border border-[#090B10]/60 text-[#1D4ED8]">
               <FiAward className="w-3.5 h-3.5" />
             </span>
             <span className="text-slate-600">
-              Score/ID: <span className="text-slate-900 font-bold">{grade}</span>
+              Score/ID: <span className="text-[#090B10] font-bold">{grade}</span>
             </span>
           </div>
 
@@ -118,7 +121,8 @@ const EducationItem = ({ institution, degree, year, grade, certificateUrl, index
                     url: certificateUrl,
                   })
                 }
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 w-fit rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-mono text-xs font-bold shadow-md hover:shadow-sky-500/20 transition-all cursor-pointer hover:scale-105"
+                className="inline-flex items-center gap-2 px-4 py-1.5 w-fit rounded-full bg-[#1D4ED8] hover:bg-[#1e40af] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <FiEye className="w-3.5 h-3.5" />
                 <span>View Certificate</span>
@@ -153,7 +157,56 @@ const Education = () => {
   const eduPicOpacity = useTransform(smoothEduPicScroll, [0, 0.3, 1], [0.15, 0.9, 1]);
 
   return (
-    <section id="education" className="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="education" className="py-20 relative z-10 w-full overflow-hidden">
+      {/* ── EDUCATION & CERTIFICATIONS SPIDER-MAN SKYLINE BACKGROUND + 2D WEBS ── */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+        <img
+          src="/edu-spidey-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-[50%_26%] opacity-[0.40] sm:opacity-[0.44] saturate-[0.92] brightness-[1.04] contrast-[0.98] select-none"
+        />
+
+        {/* Smooth White Top & Bottom Seamless Fade */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-white"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 32% 45%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.16) 55%, transparent 82%)',
+          }}
+        />
+
+        {/* Top-Left 2D Comic Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 280"
+          className="hidden sm:block absolute top-0 -left-4 w-52 md:w-64 h-52 md:h-64 opacity-[0.15] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M0 0 L200 260 M0 0 L245 180 M0 0 L270 95 M0 0 L100 275 M0 0 L270 30" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M58 0 Q56 50 90 80 Q128 64 148 32" stroke="#DC2626" strokeWidth="1.5" />
+          <path d="M124 0 Q116 98 172 148 Q218 122 242 68" stroke="#1D4ED8" strokeWidth="1.5" />
+        </svg>
+
+        {/* Bottom-Right 2D Comic Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 280"
+          className="hidden sm:block absolute -bottom-4 -right-4 w-52 md:w-64 h-52 md:h-64 opacity-[0.15] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M280 280 L80 15 M280 280 L30 90 M280 280 L5 180 M280 280 L175 5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M280 212 Q226 210 198 175 Q210 138 246 120" stroke="#1D4ED8" strokeWidth="1.5" />
+          <path d="M280 144 Q190 142 145 94 Q166 48 216 22" stroke="#DC2626" strokeWidth="1.5" />
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       {/* Split Editorial Showcase Header (Heading Left + Floating Scroll-Animated Illustration Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-16">
         <motion.div
@@ -165,23 +218,32 @@ const Education = () => {
         >
           <span className="section-label">04 // Academics &amp; Certifications</span>
           <h3
-            className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900"
-            style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+            className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 mb-4 tracking-tight text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
           >
             <span className="text-gradient">Education</span>
             <span> &amp; Certifications</span>
           </h3>
-          <p className="text-base sm:text-lg max-w-xl leading-relaxed text-slate-600 font-medium">
+          <p
+            className="text-base sm:text-[19px] max-w-xl leading-relaxed text-slate-700 font-normal"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             Academic journey from high school through undergraduate computer science engineering and professional certifications.
           </p>
 
           {/* Compact Credential Quick Highlights */}
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-xs">
-              <FiAward className="w-3.5 h-3.5 text-blue-600" />
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <span
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#090B10] text-sm font-bold text-[#090B10] shadow-[2px_2px_0px_#090B10]"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
+              <FiAward className="w-4 h-4 text-[#DC2626]" />
               B.Tech CSE · 7.28 CGPA
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-bold text-blue-800 shadow-xs">
+            <span
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border-[1.5px] border-[#090B10] text-sm font-bold text-[#1D4ED8] shadow-[2px_2px_0px_#090B10]"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
               AI Builder L2 &amp; C-DAC Certified
             </span>
           </div>
@@ -215,12 +277,12 @@ const Education = () => {
         </div>
       </div>
 
-      {/* Clean Glowing Vertical Timeline (matching Work Experience) */}
+      {/* Clean Glowing Vertical Timeline (Spider-Man Red -> Cobalt Blue -> Ink Black) */}
       <div ref={containerRef} className="relative pt-4 pb-4">
-        <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-slate-200 z-0" />
+        <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2.5px] -translate-x-1/2 bg-[#090B10]/15 z-0" />
         <motion.div
-          className="absolute left-4 md:left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-sky-500 via-indigo-500 to-purple-600 z-10"
-          style={{ height: lineHeight, boxShadow: '0 0 10px rgba(56,189,248,0.6)' }}
+          className="absolute left-4 md:left-1/2 top-0 w-[2.5px] -translate-x-1/2 bg-gradient-to-b from-[#DC2626] via-[#1D4ED8] to-[#090B10] z-10"
+          style={{ height: lineHeight, boxShadow: '0 0 10px rgba(29,78,216,0.45)' }}
         />
 
         <div className="relative z-20">
@@ -241,6 +303,7 @@ const Education = () => {
         onClose={() => setSelectedCert(null)}
         certificate={selectedCert}
       />
+      </div>
     </section>
   );
 };

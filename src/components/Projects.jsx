@@ -739,14 +739,17 @@ const Projects = () => {
           <div>
             <span className="section-label">05 // Interactive Project Archive</span>
             <h3
-              className="text-3xl sm:text-5xl md:text-6xl font-black mt-2 tracking-tight text-slate-900"
-              style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+              className="text-4xl sm:text-5xl md:text-6xl font-bold mt-2 tracking-tight text-[#090B10]"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               <span className="text-gradient">Featured</span>
               <span> Archive</span>
             </h3>
           </div>
-          <p className="text-xs sm:text-sm max-w-md text-slate-600 font-medium">
+          <p
+            className="text-base sm:text-[18px] max-w-md text-slate-700 font-normal leading-snug"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             Drag the curved shelf, tap any spine to glide, or click the centered cover to expand the full case study.
           </p>
         </motion.div>
@@ -771,7 +774,7 @@ const Projects = () => {
         {/* Left & Right Giant Editorial Halftone Watermark Text */}
         <div
           aria-hidden="true"
-          className="hidden md:block absolute left-[2.5vw] top-8 pointer-events-none font-black uppercase tracking-wider opacity-25 dark:opacity-15 text-blue-700/60 dark:text-sky-400/50"
+          className="hidden md:block absolute left-[2.5vw] top-8 pointer-events-none font-black uppercase tracking-wider opacity-20 text-[#DC2626]"
           style={{
             writingMode: 'vertical-rl',
             fontSize: 'min(14vh, 9vw)',
@@ -783,7 +786,7 @@ const Projects = () => {
         </div>
         <div
           aria-hidden="true"
-          className="hidden md:block absolute right-[2.5vw] top-4 pointer-events-none font-black uppercase tracking-wider opacity-25 dark:opacity-15 text-blue-700/60 dark:text-sky-400/50"
+          className="hidden md:block absolute right-[2.5vw] top-4 pointer-events-none font-black uppercase tracking-wider opacity-20 text-[#1D4ED8]"
           style={{
             writingMode: 'vertical-rl',
             fontSize: 'min(14vh, 9vw)',
@@ -920,8 +923,8 @@ const Projects = () => {
                   {/* Cover Bold Title */}
                   <div className="my-1.5 min-w-0">
                     <h4
-                      className="text-[13px] sm:text-[15px] font-extrabold leading-[1.15] tracking-tight text-slate-900 dark:text-white line-clamp-2 break-words"
-                      style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
+                      className="text-[14px] sm:text-[16px] font-bold leading-[1.15] tracking-tight text-[#090B10] line-clamp-2 break-words"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       {project.title}
                     </h4>
@@ -982,7 +985,7 @@ const Projects = () => {
           }}
           title="Open Project Case Study"
           aria-label={`Inspect ${activeProject.title}`}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 translate-y-2 z-30 w-10 h-10 rounded-full border border-blue-600 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md flex items-center justify-center text-blue-600 dark:text-sky-400 shadow-lg hover:scale-110 transition-transform cursor-pointer"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 translate-y-2 z-30 w-10 h-10 rounded-full border-[1.5px] border-[#090B10] bg-white flex items-center justify-center text-[#DC2626] shadow-[2px_2px_0px_#090B10] hover:scale-110 transition-transform cursor-pointer"
         >
           <FiPlay className="w-3.5 h-3.5 ml-0.5 fill-current" />
         </button>
@@ -997,7 +1000,7 @@ const Projects = () => {
           type="button"
           onClick={() => stepShelf(-1)}
           aria-label="Previous Project"
-          className="w-11 h-11 rounded-full border border-slate-300 dark:border-white/15 bg-white/80 dark:bg-slate-900/80 hover:border-blue-600 dark:hover:border-sky-400 text-blue-700 dark:text-sky-400 flex items-center justify-center transition-all hover:scale-105 cursor-pointer shrink-0 shadow-sm"
+          className="w-11 h-11 rounded-full border-[1.5px] border-[#090B10] bg-white hover:bg-red-50 text-[#090B10] hover:text-[#DC2626] flex items-center justify-center transition-all hover:scale-105 cursor-pointer shrink-0 shadow-[2px_2px_0px_#090B10]"
         >
           <FiArrowLeft className="w-4 h-4" />
         </button>
@@ -1010,8 +1013,8 @@ const Projects = () => {
               initial={{ y: `${captionDir * 105}%` }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
-              className="text-2xl sm:text-4xl font-black tracking-tight text-blue-700 dark:text-sky-400"
-              style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+              className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D4ED8]"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               {activeProject.title}
             </motion.h4>
@@ -1023,13 +1026,14 @@ const Projects = () => {
               initial={{ y: `${captionDir * 105}%` }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.55, delay: 0.04, ease: [0.2, 0.8, 0.2, 1] }}
-              className="text-[10px] font-mono font-bold tracking-[0.22em] uppercase text-blue-600/85 dark:text-sky-300/85"
+              className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#DC2626]"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               {activeProject.subtitle}
             </motion.p>
           </div>
 
-          <div className="w-5 h-[1px] bg-blue-600 dark:bg-sky-400 mx-auto my-2.5" />
+          <div className="w-6 h-[2px] bg-[#DC2626] mx-auto my-2.5" />
 
           <div className="overflow-hidden">
             <motion.p
@@ -1037,7 +1041,7 @@ const Projects = () => {
               initial={{ y: `${captionDir * 105}%` }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.8, 0.2, 1] }}
-              className="text-[11px] font-mono font-semibold tracking-wider text-slate-700 dark:text-slate-300"
+              className="text-xs font-mono font-bold tracking-wider text-[#090B10]/80"
             >
               {activeProject.year} — {activeProject.genre}
             </motion.p>
@@ -1049,14 +1053,14 @@ const Projects = () => {
           type="button"
           onClick={() => stepShelf(1)}
           aria-label="Next Project"
-          className="w-11 h-11 rounded-full border border-slate-300 dark:border-white/15 bg-white/80 dark:bg-slate-900/80 hover:border-blue-600 dark:hover:border-sky-400 text-blue-700 dark:text-sky-400 flex items-center justify-center transition-all hover:scale-105 cursor-pointer shrink-0 shadow-sm"
+          className="w-11 h-11 rounded-full border-[1.5px] border-[#090B10] bg-white hover:bg-blue-50 text-[#090B10] hover:text-[#1D4ED8] flex items-center justify-center transition-all hover:scale-105 cursor-pointer shrink-0 shadow-[2px_2px_0px_#090B10]"
         >
           <FiArrowRight className="w-4 h-4" />
         </button>
       </div>
 
       {/* Quick Action Bar for Active Film */}
-      <div className="max-w-2xl mx-auto px-4 mt-5 flex flex-wrap items-center justify-center gap-2.5">
+      <div className="max-w-2xl mx-auto px-4 mt-5 flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => {
@@ -1064,7 +1068,8 @@ const Projects = () => {
             const coverEl = tapeRefs.current[mod(activeV, TOTAL_TAPES)]?.querySelector('.cv');
             openDetailSheet(activeProject, coverEl);
           }}
-          className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition-all hover:-translate-y-0.5 cursor-pointer"
+          className="px-5 py-2 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white text-sm font-bold flex items-center gap-1.5 border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all hover:-translate-y-0.5 cursor-pointer"
+          style={{ fontFamily: "'Kalam', cursive" }}
         >
           <FiZap className="w-3.5 h-3.5 text-amber-300" />
           <span>Open Case Study</span>
@@ -1074,17 +1079,19 @@ const Projects = () => {
           href={activeProject.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 hover:border-blue-500 text-slate-800 dark:text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+          className="px-5 py-2 rounded-full bg-white border-[1.5px] border-[#090B10] hover:bg-blue-50 text-[#090B10] text-sm font-bold flex items-center gap-1.5 shadow-[3px_3px_0px_#1D4ED8] transition-all cursor-pointer"
+          style={{ fontFamily: "'Kalam', cursive" }}
         >
           <span>Live Demo</span>
-          <FiExternalLink className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+          <FiExternalLink className="w-3.5 h-3.5 text-[#1D4ED8]" />
         </a>
 
         {activeProject.hasDeck && (
           <button
             type="button"
             onClick={() => openPresentationDeck(activeProject)}
-            className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-white/15 hover:border-indigo-500 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-full bg-white border-[1.5px] border-[#090B10] hover:bg-red-50 text-[#090B10] text-sm font-bold flex items-center gap-1.5 shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer"
+            style={{ fontFamily: "'Kalam', cursive" }}
           >
             <span>View {activeProject.deckLabel} Deck</span>
           </button>
@@ -1092,16 +1099,16 @@ const Projects = () => {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          BOTTOM TIMELINE RULER (With Gliding Cobalt Indicator Dot)
+          BOTTOM TIMELINE RULER (Spider-Man Red & Blue Indicator Dot)
          ───────────────────────────────────────────────────────────── */}
       <div className="max-w-5xl mx-auto px-6 sm:px-10 mt-10">
         <div className="relative pt-3 pb-6">
           {/* Ruler Line */}
-          <div className="relative h-[1px] bg-blue-600/60 dark:bg-sky-400/50">
+          <div className="relative h-[2px] bg-[#090B10]/20">
             {/* Gliding Dot */}
             <div
               ref={dotRef}
-              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-sky-400 shadow-[0_0_10px_rgba(37,99,235,0.8)] pointer-events-none"
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#DC2626] border border-[#090B10] shadow-[0_0_8px_rgba(220,38,38,0.65)] pointer-events-none"
               style={{ left: '0%' }}
             />
           </div>
@@ -1155,16 +1162,20 @@ const Projects = () => {
               <button
                 type="button"
                 onClick={closeDetailSheet}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-slate-900/80 dark:border-white/30 text-[10.5px] font-mono font-bold tracking-[0.14em] uppercase hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-xs font-bold tracking-[0.1em] uppercase text-[#090B10] hover:bg-[#DC2626] hover:text-white transition-colors cursor-pointer"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <FiX className="w-3.5 h-3.5" />
                 <span>CLOSE / 閉じる</span>
               </button>
 
-              <div className="hidden sm:flex items-center gap-4 text-[10.5px] font-mono font-bold tracking-[0.14em] uppercase text-blue-700 dark:text-sky-400">
+              <div
+                className="hidden sm:flex items-center gap-4 text-xs font-bold tracking-[0.12em] uppercase text-[#1D4ED8]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 <span>SAYANTAN MAJI</span>
-                <span className="w-10 h-[1px] bg-blue-700 dark:bg-sky-400" />
-                <span>PROJECT ARCHIVE</span>
+                <span className="w-10 h-[2px] bg-[#DC2626]" />
+                <span className="text-[#DC2626]">PROJECT ARCHIVE</span>
               </div>
             </div>
 
@@ -1174,7 +1185,10 @@ const Projects = () => {
               <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
                 <div className="overflow-hidden">
                   <div ref={(el) => (textLineRefs.current[0] = el)}>
-                    <span className="text-[10.5px] font-mono font-bold tracking-[0.2em] uppercase text-blue-700 dark:text-sky-400">
+                    <span
+                      className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#DC2626]"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
                       {detailProject.subtitle}
                     </span>
                   </div>
@@ -1183,8 +1197,8 @@ const Projects = () => {
                 <div className="overflow-hidden">
                   <div ref={(el) => (textLineRefs.current[1] = el)}>
                     <h2
-                      className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-blue-700 dark:text-sky-400 leading-[1.02]"
-                      style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+                      className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#090B10] leading-[1.04]"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       {detailProject.title}
                     </h2>
@@ -1193,7 +1207,7 @@ const Projects = () => {
 
                 <div className="overflow-hidden">
                   <div ref={(el) => (textLineRefs.current[2] = el)}>
-                    <p className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                    <p className="text-xs font-mono font-bold text-[#1D4ED8] uppercase tracking-wider">
                       {detailProject.year} / {detailProject.genre} / {detailProject.badge}
                     </p>
                   </div>
@@ -1202,8 +1216,8 @@ const Projects = () => {
                 <div className="overflow-hidden">
                   <div ref={(el) => (textLineRefs.current[3] = el)}>
                     <p
-                      className="text-base sm:text-lg leading-relaxed text-slate-800 dark:text-slate-200 max-w-[46ch]"
-                      style={{ fontFamily: 'Newsreader, Georgia, serif' }}
+                      className="text-base sm:text-xl leading-relaxed text-slate-800 max-w-[46ch]"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       {detailProject.description}
                     </p>
@@ -1216,12 +1230,15 @@ const Projects = () => {
                     {detailProject.stats.map((s) => (
                       <div
                         key={s.label}
-                        className="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-900/15 dark:border-white/10"
+                        className="p-3 rounded-xl bg-white border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10]"
                       >
-                        <span className="text-[9px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
                           {s.label}
                         </span>
-                        <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">
+                        <span
+                          className="text-base font-bold text-[#1D4ED8]"
+                          style={{ fontFamily: "'Kalam', cursive" }}
+                        >
                           {s.val}
                         </span>
                       </div>
@@ -1236,9 +1253,10 @@ const Projects = () => {
                       {detailProject.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+                          className="flex items-start gap-2 text-sm sm:text-base text-slate-800"
+                          style={{ fontFamily: "'Kalam', cursive" }}
                         >
-                          <FiCheckCircle className="w-4 h-4 mt-0.5 shrink-0 text-blue-700 dark:text-sky-400" />
+                          <FiCheckCircle className="w-4 h-4 mt-1 shrink-0 text-[#DC2626]" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -1248,7 +1266,8 @@ const Projects = () => {
                       {detailProject.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold bg-white/80 dark:bg-slate-800 border border-slate-900/15 dark:border-white/10 text-slate-800 dark:text-slate-200"
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 border-[1.5px] border-[#090B10]/70 text-[#090B10]"
+                          style={{ fontFamily: "'Kalam', cursive" }}
                         >
                           {t}
                         </span>
@@ -1264,7 +1283,8 @@ const Projects = () => {
                       href={detailProject.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 border border-blue-700 dark:border-sky-400 bg-blue-700 dark:bg-sky-500 text-white text-xs font-mono font-bold tracking-wider uppercase inline-flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                      className="px-5 py-2.5 rounded-full border-[1.5px] border-[#090B10] bg-[#DC2626] hover:bg-[#b91c1c] text-white text-sm font-bold shadow-[3px_3px_0px_#090B10] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       <span>LAUNCH LIVE DEMO</span>
                       <FiExternalLink className="w-3.5 h-3.5" />
@@ -1274,9 +1294,10 @@ const Projects = () => {
                       href={detailProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 border border-slate-900/80 dark:border-white/30 text-slate-900 dark:text-white text-xs font-mono font-bold tracking-wider uppercase inline-flex items-center gap-2 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-full border-[1.5px] border-[#090B10] bg-white text-[#090B10] text-sm font-bold shadow-[3px_3px_0px_#1D4ED8] inline-flex items-center gap-2 hover:bg-blue-50 transition-colors cursor-pointer"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
-                      <FiGithub className="w-3.5 h-3.5" />
+                      <FiGithub className="w-3.5 h-3.5 text-[#1D4ED8]" />
                       <span>SOURCE CODE</span>
                     </a>
 
@@ -1285,7 +1306,8 @@ const Projects = () => {
                         <button
                           type="button"
                           onClick={() => openPresentationDeck(detailProject)}
-                          className="px-4 py-3 border border-indigo-600/50 bg-indigo-600/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-bold tracking-wider uppercase inline-flex items-center gap-1.5 hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+                          className="px-4 py-2.5 rounded-full border-[1.5px] border-[#090B10] bg-[#1D4ED8] text-white text-sm font-bold shadow-[3px_3px_0px_#090B10] inline-flex items-center gap-1.5 hover:bg-[#1e40af] transition-colors cursor-pointer"
+                          style={{ fontFamily: "'Kalam', cursive" }}
                         >
                           <FiZap className="w-3.5 h-3.5" />
                           <span>OPEN {detailProject.deckLabel} DECK</span>
@@ -1294,10 +1316,11 @@ const Projects = () => {
                         <a
                           href={detailProject.deckFile}
                           download
-                          className="px-3.5 py-3 border border-slate-900/30 dark:border-white/20 text-xs font-mono font-bold inline-flex items-center gap-1.5 hover:border-blue-600 transition-colors cursor-pointer"
+                          className="px-4 py-2.5 rounded-full border-[1.5px] border-[#090B10] bg-white text-[#090B10] text-sm font-bold shadow-[2px_2px_0px_#090B10] inline-flex items-center gap-1.5 hover:bg-red-50 transition-colors cursor-pointer"
+                          style={{ fontFamily: "'Kalam', cursive" }}
                           title={`Download ${detailProject.deckLabel}`}
                         >
-                          <FiDownload className="w-3.5 h-3.5" />
+                          <FiDownload className="w-3.5 h-3.5 text-[#DC2626]" />
                           <span>{detailProject.deckLabel}</span>
                         </a>
                       </>

@@ -154,22 +154,22 @@ const Navbar = () => {
       initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none"
+      className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-5 lg:px-6 pointer-events-none"
     >
-      <div className="max-w-6xl mx-auto pointer-events-auto">
-        {/* ── Floating Full-Rounded Capsule Pill Navbar ── */}
+      <div className="max-w-[1560px] mx-auto flex flex-col items-stretch lg:items-center pointer-events-auto">
+        {/* ── Floating Full-Rounded Capsule Pill Navbar (Compact & Centered on Desktop) ── */}
         <nav
           aria-label="Primary navigation"
-          className={`flex items-center justify-between gap-3 rounded-full px-5 sm:px-7 transition-all duration-300 backdrop-blur-2xl border ${
+          className={`w-full lg:w-fit flex items-center justify-between gap-2 lg:gap-4 rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 transition-all duration-300 backdrop-blur-2xl border-[1.5px] border-[#090B10]/85 ${
             scrolled
-              ? 'py-2.5 border-slate-200/95 shadow-[0_18px_46px_rgba(15,23,42,0.14)]'
-              : 'py-2.5 sm:py-3 border-white/80 shadow-[0_12px_36px_rgba(15,23,42,0.11)]'
+              ? 'py-2 shadow-[4px_4px_0px_#090B10]'
+              : 'py-2 sm:py-2.5 shadow-[3px_3px_0px_#090B10]'
           }`}
           style={{
-            backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.96)' : 'rgba(248, 250, 252, 0.92)',
+            backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.97)' : 'rgba(255, 255, 255, 0.94)',
           }}
         >
-          {/* Left: Bold Calligraphic Signature Wordmark Only */}
+          {/* Left: Spider-Man 2D Semi-Handwritten Signature Wordmark */}
           <button
             type="button"
             onClick={() => scrollToSection('home')}
@@ -178,18 +178,18 @@ const Navbar = () => {
             aria-label="Scroll to top"
           >
             <span
-              className="text-[22px] sm:text-[25px] font-bold italic tracking-[-0.025em] text-[#090D16] group-hover:opacity-85 transition-opacity leading-none block pr-1.5"
-              style={{ fontFamily: 'Newsreader, Georgia, serif' }}
+              className="text-[22px] sm:text-[24px] xl:text-[26px] font-bold tracking-[-0.015em] text-[#090B10] group-hover:opacity-85 transition-opacity leading-none block pr-1"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               Sayantan{' '}
-              <span className="bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent pr-1">
+              <span className="text-[#DC2626] pr-1">
                 Maji
               </span>
             </span>
           </button>
 
-          {/* Center: Bold Capsule Navigation Links (Desktop lg+) */}
-          <div className="hidden lg:flex items-center gap-1">
+          {/* Center: Bold 2D Capsule Navigation Links (Desktop lg+) */}
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {primaryLinks.map(({ id, label }) => {
               const isActive = activeSection === id;
               return (
@@ -198,17 +198,18 @@ const Navbar = () => {
                   type="button"
                   onClick={() => scrollToSection(id)}
                   onMouseEnter={playHover}
-                  className={`relative px-3.5 py-1.5 rounded-full text-[13.5px] tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${
+                  className={`relative px-2.5 xl:px-3.5 py-1 rounded-full text-[14px] xl:text-[15px] tracking-normal transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? 'text-blue-700 font-bold'
-                      : 'text-[#0F172A] hover:text-blue-700 hover:bg-slate-200/60 font-semibold'
+                      ? 'text-white font-bold'
+                      : 'text-[#090B10] hover:text-[#DC2626] hover:bg-red-50/70 font-bold'
                   }`}
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="floatingNavActivePill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-white border border-slate-200/90 shadow-xs -z-10"
+                      className="absolute inset-0 rounded-full bg-[#1D4ED8] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] -z-10"
                     />
                   )}
                   <span className="relative z-10">{label}</span>
@@ -226,17 +227,18 @@ const Navbar = () => {
                 }}
                 onMouseEnter={playHover}
                 aria-expanded={moreOpen}
-                className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[13.5px] tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${
+                className={`relative inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-1 rounded-full text-[14px] xl:text-[15px] tracking-normal transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                   isSecondaryActive || moreOpen
-                    ? 'text-blue-700 font-bold bg-white border border-slate-200/90 shadow-xs'
-                    : 'text-[#0F172A] hover:text-blue-700 hover:bg-slate-200/60 font-semibold'
+                    ? 'text-white font-bold bg-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10]'
+                    : 'text-[#090B10] hover:text-[#DC2626] hover:bg-red-50/70 font-bold'
                 }`}
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <span>Explore</span>
                 <FiChevronDown
-                  className={`w-3.5 h-3.5 text-slate-700 transition-transform duration-200 ${
-                    moreOpen ? 'rotate-180 text-blue-700' : ''
-                  }`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    isSecondaryActive || moreOpen ? 'text-white' : 'text-[#090B10]'
+                  } ${moreOpen ? 'rotate-180' : ''}`}
                 />
               </button>
 
@@ -247,7 +249,7 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.97 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-1/2 -translate-x-1/2 mt-3.5 w-[290px] rounded-2xl bg-white backdrop-blur-2xl border border-slate-200 shadow-[0_24px_60px_rgba(15,23,42,0.16)] overflow-hidden z-50 p-2 space-y-0.5"
+                    className="absolute left-1/2 -translate-x-1/2 mt-3.5 w-[300px] rounded-2xl bg-white border-[1.5px] border-[#090B10] shadow-[5px_5px_0px_#090B10] overflow-hidden z-50 p-2 space-y-1"
                   >
                     {secondaryLinks.map((item) => {
                       const Icon = item.icon;
@@ -259,21 +261,27 @@ const Navbar = () => {
                           onClick={() => scrollToSection(item.id)}
                           onMouseEnter={playHover}
                           className={`group w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors cursor-pointer ${
-                            active ? 'bg-blue-50/80' : 'hover:bg-slate-50'
+                            active ? 'bg-blue-50 border border-[#1D4ED8]/30' : 'hover:bg-red-50/60'
                           }`}
                         >
-                          <div className={`p-2 rounded-xl border ${item.accent} shrink-0`}>
+                          <div className="p-2 rounded-xl border-[1.5px] border-[#090B10]/80 bg-blue-50 text-[#1D4ED8] shrink-0">
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-[13px] font-bold text-slate-900 leading-tight">
+                            <p
+                              className="text-[15px] font-bold text-[#090B10] leading-tight"
+                              style={{ fontFamily: "'Kalam', cursive" }}
+                            >
                               {item.label}
                             </p>
-                            <p className="text-[11px] text-slate-500 mt-0.5 leading-snug truncate">
+                            <p
+                              className="text-[13px] text-slate-600 mt-0.5 leading-snug truncate"
+                              style={{ fontFamily: "'Kalam', cursive" }}
+                            >
                               {item.desc}
                             </p>
                           </div>
-                          <FiArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
+                          <FiArrowRight className="w-3.5 h-3.5 text-[#DC2626] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
                         </button>
                       );
                     })}
@@ -283,22 +291,26 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Right: Clean Floating Pill Status Cluster (No Resume button) */}
+          {/* Right: Clean Floating Pill Status Cluster */}
           <div className="flex items-center gap-2 shrink-0">
             {/* Visitor Counter Capsule */}
             <div
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 text-[#0F172A] font-mono text-[11.5px] font-bold shadow-xs"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border-[1.5px] border-[#090B10]/80 text-[#090B10] text-[13px] font-bold shadow-[2px_2px_0px_#090B10]"
+              style={{ fontFamily: "'Kalam', cursive" }}
               title="Total Unique Portfolio Visitors"
             >
-              <FiEye className="w-3.5 h-3.5 text-blue-700" />
+              <FiEye className="w-3.5 h-3.5 text-[#1D4ED8]" />
               <span>{formattedCount}</span>
             </div>
 
             {/* Live Open to Work Capsule */}
-            <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[11.5px] font-bold tracking-tight shadow-xs">
+            <div
+              className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border-[1.5px] border-[#090B10] text-[#DC2626] text-[13px] font-bold tracking-tight shadow-[2px_2px_0px_#090B10] whitespace-nowrap"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DC2626] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#DC2626]" />
               </span>
               <span>Open to Work</span>
             </div>
@@ -312,14 +324,14 @@ const Navbar = () => {
               }}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden w-9 h-9 rounded-full bg-white border border-slate-200/90 text-slate-900 hover:bg-slate-100 flex items-center justify-center shadow-xs cursor-pointer active:scale-95 transition-all"
+              className="lg:hidden w-9 h-9 rounded-full bg-white border-[1.5px] border-[#090B10] text-[#090B10] hover:bg-red-50 flex items-center justify-center shadow-[2px_2px_0px_#090B10] cursor-pointer active:scale-95 transition-all"
             >
               {mobileOpen ? <FiX className="w-4 h-4" /> : <FiMenu className="w-4 h-4" />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile / Tablet Rounded Floating Glass Sheet */}
+        {/* Mobile / Tablet Rounded Floating 2D Sheet */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -327,15 +339,21 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden mt-2.5 rounded-3xl p-4 bg-white backdrop-blur-2xl border border-slate-200 shadow-[0_24px_60px_rgba(15,23,42,0.16)]"
+              className="lg:hidden mt-2.5 rounded-3xl p-4 bg-white border-[1.5px] border-[#090B10] shadow-[6px_6px_0px_#090B10]"
             >
-              <div className="flex items-center justify-between px-1 pb-3 mb-3 border-b border-slate-200/80">
-                <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold text-emerald-700">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="flex items-center justify-between px-1 pb-3 mb-3 border-b border-slate-200">
+                <span
+                  className="inline-flex items-center gap-2 text-[13px] font-bold text-[#DC2626]"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
                   Open to Work
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-slate-600">
-                  <FiEye className="w-3.5 h-3.5 text-blue-700" />
+                <span
+                  className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#090B10]"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
+                  <FiEye className="w-3.5 h-3.5 text-[#1D4ED8]" />
                   {formattedCount} visits
                 </span>
               </div>
@@ -349,11 +367,12 @@ const Navbar = () => {
                       key={id}
                       type="button"
                       onClick={() => scrollToSection(id)}
-                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold transition-colors cursor-pointer text-left ${
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl text-sm font-bold transition-colors cursor-pointer text-left border-[1.5px] ${
                         active
-                          ? 'bg-blue-600 text-white shadow-sm'
-                          : 'bg-slate-50 text-slate-800 hover:bg-slate-100 border border-slate-200/70'
+                          ? 'bg-[#DC2626] text-white border-[#090B10] shadow-[2px_2px_0px_#090B10]'
+                          : 'bg-white text-[#090B10] hover:bg-blue-50 border-[#090B10]/20'
                       }`}
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">{label}</span>

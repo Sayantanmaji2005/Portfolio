@@ -183,10 +183,91 @@ const Github = () => {
   };
 
   return (
-    <section id="github" className="pt-10 sm:pt-12 pb-24 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Ambient background glow */}
-      <div className="absolute top-10 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section id="github" className="pt-10 sm:pt-12 pb-24 relative z-10 w-full overflow-hidden">
+      {/* ── LIGHT BLUE 2D SPIDER-MAN COMIC SKY BACKDROP + HALFTONE + WEBS ── */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+        {/* Soft Sky-Blue 2D Comic Atmosphere Gradient fading seamlessly into white top & bottom */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 20%, #DBEAFE 52%, #E0F2FE 76%, #FFFFFF 100%)',
+          }}
+        />
+
+        {/* Crisp 2D Cobalt Comic Halftone Dots Pattern */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-65"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(29, 78, 216, 0.14) 1.35px, transparent 1.35px)',
+            backgroundSize: '20px 20px',
+          }}
+        />
+
+        {/* Subtle 2D Light-Blue Clouds & Graphic Skyline Silhouette */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 420"
+          preserveAspectRatio="none"
+          className="absolute bottom-8 left-0 w-full h-[260px] sm:h-[340px] opacity-65"
+          fill="none"
+        >
+          {/* Soft White Comic Clouds */}
+          <path
+            d="M40 160 Q95 105 165 135 Q220 75 305 120 Q365 95 415 148 L415 190 L40 190 Z"
+            fill="#FFFFFF"
+            fillOpacity="0.82"
+          />
+          <path
+            d="M980 120 Q1040 62 1125 98 Q1190 48 1280 94 Q1345 78 1395 132 L1395 170 L980 170 Z"
+            fill="#FFFFFF"
+            fillOpacity="0.8"
+          />
+          {/* Minimal 2D Sky-Blue Skyline Silhouette with crisp thin Ink outline */}
+          <path
+            d="M0 420 L0 315 L65 315 L65 255 L128 255 L128 325 L175 325 L175 215 L235 200 L285 215 L285 300 L345 300 L345 248 L415 248 L415 335 L515 335 L515 270 L585 270 L585 340 L765 340 L765 262 L840 262 L840 318 L925 318 L925 225 L995 225 L995 290 L1065 290 L1065 195 L1125 182 L1185 195 L1185 305 L1260 305 L1260 245 L1335 245 L1335 310 L1440 310 L1440 420 Z"
+            fill="#BFDBFE"
+            fillOpacity="0.45"
+            stroke="#1D4ED8"
+            strokeOpacity="0.18"
+            strokeWidth="2"
+          />
+        </svg>
+
+        {/* Top-Right 2D Comic Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 300"
+          className="hidden sm:block absolute top-0 -right-4 w-56 md:w-72 h-56 md:h-72 opacity-[0.18] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M300 0 L85 280 M300 0 L35 200 M300 0 L5 110 M300 0 L190 295 M300 0 L10 35" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M238 0 Q240 54 204 86 Q162 68 142 34" stroke="#1D4ED8" strokeWidth="1.5" />
+          <path d="M168 0 Q176 106 116 158 Q68 130 42 72" stroke="#DC2626" strokeWidth="1.5" />
+        </svg>
+
+        {/* Bottom-Left 2D Comic Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 280"
+          className="hidden sm:block absolute -bottom-4 -left-4 w-52 md:w-64 h-52 md:h-64 opacity-[0.16] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M0 280 L200 15 M0 280 L245 90 M0 280 L270 180 M0 280 L105 5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M0 212 Q54 210 82 175 Q70 138 34 120" stroke="#1D4ED8" strokeWidth="1.5" />
+          <path d="M0 144 Q90 142 135 94 Q114 48 64 22" stroke="#DC2626" strokeWidth="1.5" />
+        </svg>
+
+        {/* Top & Bottom White Edge Blend */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white"
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
       {/* Centered GitHub Mascot Illustration bridging Terminal & GitHub Header */}
       <div
@@ -224,20 +305,23 @@ const Github = () => {
       >
         <div className="flex items-center gap-2 mb-2">
           <span className="section-label">10 // Codebase & Metrics</span>
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+          <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-red-50 text-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex items-center gap-1.5" style={{ fontFamily: "'Kalam', cursive" }}>
+            <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-ping" />
             Live GitHub API Synced
           </span>
         </div>
 
         <h3 
-          className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900 dark:text-white"
-          style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+          className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 mb-4 tracking-tight text-[#090B10]"
+          style={{ fontFamily: "'Kalam', cursive" }}
         >
           <span className="text-gradient">GitHub</span>
           <span> Telemetry & Velocity</span>
         </h3>
-        <p className="text-base sm:text-lg max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
+        <p
+          className="text-base sm:text-[19px] max-w-2xl leading-relaxed text-slate-700 font-normal"
+          style={{ fontFamily: "'Kalam', cursive" }}
+        >
           Real-time stream of repositories, continuous commit cadence, and language breakdown fetched directly from GitHub.
         </p>
       </motion.div>
@@ -258,23 +342,26 @@ const Github = () => {
             transition={{ duration: 0.5 }}
           >
             {/* Top Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-lg border border-blue-200 dark:border-blue-500/30">
+                <div className="w-9 h-9 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center font-bold text-lg border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10]">
                   <FiGithub />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white font-sans">
+                  <h4
+                    className="text-base sm:text-lg font-bold text-[#090B10]"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
                     Activity & Contribution Stream
                   </h4>
-                  <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-mono text-slate-600">
                     github.com/Sayantanmaji2005
                   </p>
                 </div>
               </div>
 
               {/* View Mode Switcher */}
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-50 border-[1.5px] border-[#090B10]">
                 {[
                   { id: 'velocity', label: 'Commit Wave', icon: <FiTrendingUp /> },
                   { id: 'heatmap', label: 'Contribution Matrix', icon: <FiActivity /> }
@@ -284,9 +371,10 @@ const Github = () => {
                     onClick={() => setActiveTab(mode.id)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       activeTab === mode.id
-                        ? 'bg-blue-600 text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#DC2626] text-white shadow-xs'
+                        : 'text-[#090B10] hover:text-[#1D4ED8]'
                     }`}
+                    style={{ fontFamily: "'Kalam', cursive" }}
                   >
                     <span className="text-xs">{mode.icon}</span>
                     <span>{mode.label}</span>
@@ -521,32 +609,40 @@ const Github = () => {
               </div>
 
               {/* Developer Profile Card */}
-              <div className="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-500/20 space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-bold">
-                  <FiCheckCircle className="text-blue-600 dark:text-blue-400" />
-                  <span>Full-Stack & Systems Focus</span>
+              <div className="p-4 rounded-2xl bg-blue-50/90 border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#1D4ED8] space-y-2 text-xs">
+                <div
+                  className="flex items-center gap-2 text-[#1D4ED8] font-bold text-sm"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
+                  <FiCheckCircle className="text-[#DC2626]" />
+                  <span>Full-Stack &amp; Systems Focus</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+                <p
+                  className="text-xs sm:text-[13.5px] text-slate-800 leading-relaxed font-normal"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
                   Heavy focus on JavaScript/React/Node.js full-stack ecosystems, Java high-concurrency microservices, and Python algorithmic pipelines.
                 </p>
               </div>
             </div>
 
             {/* Visit GitHub Button */}
-            <div className="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
+            <div className="pt-6 mt-6 border-t border-slate-200">
               <a
                 href="https://github.com/Sayantanmaji2005"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+                className="w-full py-3 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 <span>Visit GitHub Profile</span>
-                <FiGithub className="w-4 h-4 text-blue-400" />
+                <FiGithub className="w-4 h-4 text-white" />
               </a>
             </div>
           </motion.div>
         </div>
 
+      </div>
       </div>
     </section>
   );

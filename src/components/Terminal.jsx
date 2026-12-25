@@ -21,10 +21,10 @@ const COMMANDS = [
     cmdText: '~/sayantan.dev $ whoami --verbose',
     desc: 'Developer identity, CS engineering foundation, and core AI architecture focus.',
     icon: FiUser,
-    borderGradient: 'linear-gradient(135deg, #f43f5e 0%, #fb7185 48%, #f59e0b 100%)',
-    glowGradient: 'linear-gradient(135deg, rgba(244,63,94,0.45), rgba(245,158,11,0.45))',
-    accentText: 'text-rose-600',
-    pillBg: 'bg-rose-50 text-rose-700 border-rose-200',
+    borderGradient: 'linear-gradient(135deg, #DC2626 0%, #090B10 100%)',
+    glowGradient: 'linear-gradient(135deg, rgba(220,38,38,0.35), rgba(9,11,16,0.22))',
+    accentText: 'text-[#DC2626]',
+    pillBg: 'bg-red-50 text-[#DC2626] border-[#090B10]/60',
     copyPayload:
       'Sayantan Maji | Full-Stack Developer & Certified AI Builder | B.Tech CSE (7.28 CGPA) @ HIT Haldia | Haldia, West Bengal, India',
   },
@@ -35,10 +35,10 @@ const COMMANDS = [
     cmdText: '~/sayantan.dev $ skills --list --all',
     desc: 'Query production frameworks, languages, API pipelines, and database systems.',
     icon: FiCode,
-    borderGradient: 'linear-gradient(135deg, #93c5fd 0%, #38bdf8 50%, #06b6d4 100%)',
-    glowGradient: 'linear-gradient(135deg, rgba(56,189,248,0.48), rgba(6,182,212,0.45))',
-    accentText: 'text-sky-600',
-    pillBg: 'bg-sky-50 text-sky-700 border-sky-200',
+    borderGradient: 'linear-gradient(135deg, #1D4ED8 0%, #090B10 100%)',
+    glowGradient: 'linear-gradient(135deg, rgba(29,78,216,0.35), rgba(9,11,16,0.22))',
+    accentText: 'text-[#1D4ED8]',
+    pillBg: 'bg-blue-50 text-[#1D4ED8] border-[#090B10]/60',
     copyPayload:
       'Languages: Python, Java, C++, JS (ES6+) | Frontend: React.js, Tailwind CSS, Vite | Backend: Node.js, Express.js, REST, JWT | DB: MongoDB, PostgreSQL, Supabase | AI: Groq, Llama 4 Vision, Gemini, OCR, Cloud TTS',
   },
@@ -49,10 +49,10 @@ const COMMANDS = [
     cmdText: '~/sayantan.dev $ projects --featured',
     desc: 'Inspect flagship platforms built end-to-end from UI craft to cloud deployment.',
     icon: FiLayers,
-    borderGradient: 'linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #ec4899 100%)',
-    glowGradient: 'linear-gradient(135deg, rgba(99,102,241,0.45), rgba(236,72,153,0.45))',
-    accentText: 'text-violet-600',
-    pillBg: 'bg-violet-50 text-violet-700 border-violet-200',
+    borderGradient: 'linear-gradient(135deg, #090B10 0%, #DC2626 100%)',
+    glowGradient: 'linear-gradient(135deg, rgba(9,11,16,0.3), rgba(220,38,38,0.32))',
+    accentText: 'text-[#DC2626]',
+    pillBg: 'bg-red-50 text-[#DC2626] border-[#090B10]/60',
     copyPayload:
       '1. LabIntel (labintelorg.vercel.app) | 2. INDICA AI Voice (ai-indic-voice-assistent.vercel.app) | 3. ApnaBite (apna-bite.vercel.app) | 4. SeedMart (seed-mart-one.vercel.app) | 5. Online Book Store (bookstore-iota-three.vercel.app)',
   },
@@ -63,10 +63,10 @@ const COMMANDS = [
     cmdText: '~/sayantan.dev $ systemctl status engineer',
     desc: 'Check live engineering availability, certifications, and workspace telemetry.',
     icon: FiActivity,
-    borderGradient: 'linear-gradient(135deg, #10b981 0%, #2dd4bf 50%, #0ea5e9 100%)',
-    glowGradient: 'linear-gradient(135deg, rgba(16,185,129,0.42), rgba(14,165,233,0.42))',
-    accentText: 'text-emerald-600',
-    pillBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    borderGradient: 'linear-gradient(135deg, #1D4ED8 0%, #DC2626 100%)',
+    glowGradient: 'linear-gradient(135deg, rgba(29,78,216,0.35), rgba(220,38,38,0.35))',
+    accentText: 'text-[#1D4ED8]',
+    pillBg: 'bg-blue-50 text-[#1D4ED8] border-[#090B10]/60',
     copyPayload:
       'Status: Open to SDE / Full-Stack / AI Roles | CGPA: 7.28/10 | Certs: Certified AI Builder L2 (CERT-9IB1WQ-TDMUYV), C-DAC Cluster 2',
   },
@@ -225,9 +225,19 @@ const Terminal = () => {
           {projRows.map((p) => (
             <div key={p.name} className="py-3.5 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <h5 className="text-sm sm:text-base font-bold text-slate-950 leading-snug">{p.name}</h5>
-                <p className="text-xs sm:text-[13px] text-slate-600 mt-0.5 leading-relaxed">{p.desc}</p>
-                <span className="inline-block mt-1 text-[11px] font-mono font-medium text-blue-700">
+                <h5
+                  className="text-base sm:text-lg font-bold text-[#090B10] leading-snug"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
+                  {p.name}
+                </h5>
+                <p
+                  className="text-sm sm:text-[15px] text-slate-700 mt-0.5 leading-relaxed"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
+                  {p.desc}
+                </p>
+                <span className="inline-block mt-1 text-[11px] font-mono font-bold text-[#1D4ED8]">
                   {p.stack}
                 </span>
               </div>
@@ -235,7 +245,8 @@ const Terminal = () => {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 transition-colors pt-0.5"
+                className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-[#DC2626] hover:text-[#1D4ED8] transition-colors pt-0.5"
+                style={{ fontFamily: "'Kalam', cursive" }}
                 title={`Open ${p.name}`}
               >
                 <span>Live</span>
@@ -260,11 +271,19 @@ const Terminal = () => {
               <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-slate-500 block">
                 {stat.label}
               </span>
-              <span className="text-2xl font-extrabold tracking-tight text-slate-950 mt-0.5 flex items-center gap-2" style={{ fontFamily: 'Inter Tight, sans-serif' }}>
-                {stat.dot && <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />}
+              <span
+                className="text-2xl font-bold tracking-tight text-[#090B10] mt-0.5 flex items-center gap-2"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
+                {stat.dot && <span className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />}
                 {stat.val}
               </span>
-              <span className="text-xs font-medium text-slate-500 block">{stat.sub}</span>
+              <span
+                className="text-xs font-semibold text-slate-600 block"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
+                {stat.sub}
+              </span>
             </div>
           ))}
         </div>
@@ -288,7 +307,56 @@ const Terminal = () => {
   };
 
   return (
-    <section id="terminal" className="py-20 relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="terminal" className="py-20 relative z-10 w-full overflow-hidden">
+      {/* ── INTERACTIVE SHELL SPIDER-MAN HAMMOCK BACKGROUND + 2D WEBS ── */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+        <img
+          src="/terminal-spidey-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-[50%_52%] scale-[1.06] opacity-[0.42] sm:opacity-[0.46] saturate-[0.92] brightness-[1.04] contrast-[0.98] select-none"
+        />
+
+        {/* Smooth White Top & Bottom Seamless Fade */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-white"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 62%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.16) 55%, transparent 82%)',
+          }}
+        />
+
+        {/* Subtle Top-Left 2D Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 280"
+          className="hidden sm:block absolute top-0 -left-4 w-52 md:w-64 h-52 md:h-64 opacity-[0.15] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M0 0 L200 260 M0 0 L245 180 M0 0 L270 95 M0 0 L100 275 M0 0 L270 30" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M58 0 Q56 50 90 80 Q128 64 148 32" stroke="#1D4ED8" strokeWidth="1.5" />
+          <path d="M124 0 Q116 98 172 148 Q218 122 242 68" stroke="#DC2626" strokeWidth="1.5" />
+        </svg>
+
+        {/* Subtle Bottom-Right 2D Spider-Web SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 280"
+          className="hidden sm:block absolute -bottom-4 -right-4 w-52 md:w-64 h-52 md:h-64 opacity-[0.15] text-[#090B10]"
+          fill="none"
+        >
+          <path d="M280 280 L80 15 M280 280 L30 90 M280 280 L5 180 M280 280 L175 5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M280 212 Q226 210 198 175 Q210 138 246 120" stroke="#DC2626" strokeWidth="1.5" />
+          <path d="M280 144 Q190 142 145 94 Q166 48 216 22" stroke="#1D4ED8" strokeWidth="1.5" />
+        </svg>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       {/* Header Row: Left Typography + Compact Scroll-Animated Shell Illustration on Right */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
         <motion.div
@@ -300,13 +368,16 @@ const Terminal = () => {
         >
           <span className="section-label">07 // Interactive Shell</span>
           <h3
-            className="text-4xl sm:text-5xl md:text-6xl font-black mt-3 mb-4 tracking-tight text-slate-900"
-            style={{ fontFamily: 'Syne, Outfit, sans-serif' }}
+            className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 mb-4 tracking-tight text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
           >
             <span className="text-gradient">Interactive</span>
             <span> Shell</span>
           </h3>
-          <p className="text-base sm:text-lg leading-relaxed text-slate-600 font-medium">
+          <p
+            className="text-base sm:text-[19px] leading-relaxed text-slate-700 font-normal"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             Query Sayantan&apos;s developer profiles, technologies practiced, and career updates using the shell simulator below.
           </p>
         </motion.div>
@@ -406,12 +477,15 @@ const Terminal = () => {
 
                   <div className={activeMeta ? 'mt-5' : 'mt-10'}>
                     <h4
-                      className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight mb-1.5"
-                      style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
+                      className="text-xl sm:text-2xl font-bold text-[#090B10] tracking-tight mb-1.5"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       {cmd.label}
                     </h4>
-                    <p className="text-[12.5px] leading-relaxed text-slate-500 font-normal">
+                    <p
+                      className="text-sm leading-relaxed text-slate-700 font-normal"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
                       {cmd.desc}
                     </p>
                   </div>
@@ -465,6 +539,7 @@ const Terminal = () => {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
       </div>
     </section>
   );

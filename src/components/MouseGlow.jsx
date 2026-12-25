@@ -51,7 +51,7 @@ const MouseGlow = () => {
       className="pointer-events-none fixed top-0 left-0 w-[450px] h-[450px] rounded-full z-[1] hidden md:block"
       style={{
         background:
-          'radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(124,58,237,0.07) 40%, transparent 70%)',
+          'radial-gradient(circle, rgba(220,38,38,0.065) 0%, rgba(29,78,216,0.06) 42%, transparent 70%)',
         transform: 'translate3d(-1000px, -1000px, 0)',
         willChange: 'transform',
       }}

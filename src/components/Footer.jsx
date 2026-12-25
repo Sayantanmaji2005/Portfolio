@@ -73,11 +73,61 @@ const Footer = () => {
           />
         </motion.div>
 
-        {/* Crisp Rounded Bordered White Footer Card */}
-        <div className="relative z-10 rounded-[24px] sm:rounded-[28px] bg-white border-2 border-slate-900/90 shadow-[0_18px_45px_-16px_rgba(15,23,42,0.14)] px-5 sm:px-9 lg:px-11 pt-9 sm:pt-11 pb-7 sm:pb-9">
+        {/* Crisp Rounded Spider-Man 2D Light-Themed Footer Card */}
+        <div
+          className="relative z-10 overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#F8FAFF] border-2 border-[#090B10] shadow-[6px_6px_0px_#090B10] px-5 sm:px-9 lg:px-11 pt-9 sm:pt-11 pb-7 sm:pb-9"
+          style={{
+            background:
+              'linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 46%, #FFF1F2 100%)',
+          }}
+        >
+          {/* Subtle 2D Comic Halftone Dots & Corner Spider-Web Accents */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-50"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(29, 78, 216, 0.11) 1.25px, transparent 1.25px)',
+              backgroundSize: '20px 20px',
+            }}
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 240 240"
+            className="pointer-events-none hidden sm:block absolute -top-2 -right-2 w-44 md:w-52 h-44 md:h-52 z-0 opacity-[0.14] text-[#090B10]"
+            fill="none"
+          >
+            <path d="M240 0 L65 220 M240 0 L25 155 M240 0 L5 85 M240 0 L150 235" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M188 0 Q190 44 160 72 Q126 56 108 28" stroke="#DC2626" strokeWidth="1.4" />
+            <path d="M132 0 Q138 86 90 128 Q50 105 30 58" stroke="#1D4ED8" strokeWidth="1.4" />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 220 220"
+            className="pointer-events-none hidden sm:block absolute -bottom-2 -left-2 w-40 md:w-48 h-40 md:h-48 z-0 opacity-[0.13] text-[#090B10]"
+            fill="none"
+          >
+            <path d="M0 220 L165 15 M0 220 L200 75 M0 220 L215 145 M0 220 L85 5" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M0 166 Q44 164 68 136 Q56 106 28 92" stroke="#1D4ED8" strokeWidth="1.4" />
+            <path d="M0 112 Q72 110 108 72 Q90 36 50 18" stroke="#DC2626" strokeWidth="1.4" />
+          </svg>
+
+          {/* Soft Light-Colored SPIDER-MAN x SAYANTAN Watermark Centered in Footer Background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 z-0 flex items-center justify-center px-6 sm:px-14"
+          >
+            <img
+              src="/spidey-x-sayantan-logo.png"
+              alt=""
+              draggable={false}
+              className="w-full max-w-[680px] h-auto object-contain opacity-[0.13] sm:opacity-[0.16] saturate-[0.82]"
+            />
+          </div>
+
         {/* Top Brand Signature + Socials Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200/80">
-          {/* Left Column: Calligraphic Signature Name + Summary (5 Cols) */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#090B10]/15">
+          {/* Left Column: Spider-Man Semi-Handwritten Name + Summary (5 Cols) */}
           <div className="lg:col-span-5 space-y-5">
             <button
               type="button"
@@ -86,31 +136,36 @@ const Footer = () => {
               aria-label="Scroll to top"
             >
               <span
-                className="text-5xl sm:text-6xl font-bold leading-none inline-block text-[#050505] overflow-visible pr-3 group-hover:opacity-80 transition-opacity"
+                className="text-4xl sm:text-5xl font-bold leading-none inline-block text-[#090B10] overflow-visible pr-3 group-hover:opacity-85 transition-opacity"
                 style={{
-                  fontFamily: "'Great Vibes', 'Pinyon Script', cursive",
-                  WebkitTextStroke: '0.45px #050505',
+                  fontFamily: "'Kalam', cursive",
                 }}
               >
-                Sayantan Maji
+                Sayantan <span className="text-[#DC2626]">Maji</span>
               </span>
             </button>
 
-            <p className="text-sm leading-relaxed text-slate-600 max-w-md font-medium">
+            <p
+              className="text-base sm:text-[17px] leading-relaxed text-slate-700 max-w-md font-normal"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
               Full-Stack MERN Developer &amp; Certified AI Builder engineering scalable web platforms, diagnostic SaaS systems, and human-centered interfaces.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+              <span
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border-[1.5px] border-[#090B10] text-[#DC2626] text-xs font-bold shadow-[2px_2px_0px_#090B10]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DC2626] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#DC2626]" />
                 </span>
                 Open for SDE &amp; AI Roles
               </span>
 
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 font-medium">
-                <FiMapPin className="w-3.5 h-3.5 text-rose-500" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 font-bold">
+                <FiMapPin className="w-3.5 h-3.5 text-[#1D4ED8]" />
                 Haldia, West Bengal, IN
               </span>
             </div>
@@ -120,7 +175,10 @@ const Footer = () => {
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {/* Column 1: Navigation */}
             <div className="space-y-3.5">
-              <h4 className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-slate-400">
+              <h4
+                className="text-xs font-bold uppercase tracking-[0.12em] text-[#1D4ED8]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 Navigation
               </h4>
               <ul className="space-y-2.5">
@@ -130,7 +188,8 @@ const Footer = () => {
                       type="button"
                       onClick={() => scrollToSection(item.id)}
                       onMouseEnter={playHoverSound}
-                      className="text-[13px] font-semibold text-slate-700 hover:text-blue-700 transition-colors cursor-pointer text-left"
+                      className="text-[15px] font-bold text-[#090B10] hover:text-[#DC2626] transition-colors cursor-pointer text-left"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       {item.label}
                     </button>
@@ -141,7 +200,10 @@ const Footer = () => {
 
             {/* Column 2: Shipped Projects */}
             <div className="space-y-3.5">
-              <h4 className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-slate-400">
+              <h4
+                className="text-xs font-bold uppercase tracking-[0.12em] text-[#DC2626]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 Live Platforms
               </h4>
               <ul className="space-y-2.5">
@@ -152,7 +214,8 @@ const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onMouseEnter={playHoverSound}
-                      className="group inline-flex items-center gap-1 text-[13px] font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+                      className="group inline-flex items-center gap-1 text-[15px] font-bold text-[#090B10] hover:text-[#1D4ED8] transition-colors"
+                      style={{ fontFamily: "'Kalam', cursive" }}
                     >
                       <span>{proj.label}</span>
                       <FiArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
@@ -164,19 +227,23 @@ const Footer = () => {
 
             {/* Column 3: Direct Contact & CV */}
             <div className="space-y-3.5 col-span-2 sm:col-span-1">
-              <h4 className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-slate-400">
+              <h4
+                className="text-xs font-bold uppercase tracking-[0.12em] text-[#090B10]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 Connect
               </h4>
-              <div className="space-y-2.5 text-[13px]">
+              <div className="space-y-2.5 text-[14px]">
                 <a
                   href="mailto:sayantanmaji2005@gmail.com"
-                  className="block font-semibold text-slate-700 hover:text-blue-700 transition-colors truncate"
+                  className="block font-bold text-[#090B10] hover:text-[#DC2626] transition-colors truncate"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
                   sayantanmaji2005@gmail.com
                 </a>
                 <a
                   href="tel:+919002761536"
-                  className="block font-mono text-xs font-semibold text-slate-600 hover:text-blue-700 transition-colors"
+                  className="block font-mono text-xs font-bold text-slate-600 hover:text-[#1D4ED8] transition-colors"
                 >
                   +91 9002761536
                 </a>
@@ -184,9 +251,10 @@ const Footer = () => {
                   href="/Sayantan_Maji_Resume.pdf"
                   download="Sayantan_Maji_Resume.pdf"
                   onClick={playClickSound}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 mt-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-bold text-slate-800 hover:text-blue-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 mt-1 rounded-full bg-[#1D4ED8] hover:bg-[#1e40af] border-[1.5px] border-[#090B10] text-sm font-bold text-white shadow-[2px_2px_0px_#090B10] transition-colors"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
-                  <FiDownload className="w-3 h-3" />
+                  <FiDownload className="w-3.5 h-3.5" />
                   <span>Resume PDF</span>
                 </a>
               </div>
@@ -195,11 +263,11 @@ const Footer = () => {
         </div>
 
         {/* Bottom Copyright, Social Icons & Back to Top Pill */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs font-mono text-slate-500 font-medium">
+        <div className="relative z-10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs font-mono text-[#090B10]/75 font-semibold">
             <span>© {new Date().getFullYear()} Sayantan Maji. All rights reserved.</span>
-            <span className="hidden sm:inline text-slate-300">·</span>
-            <span className="text-slate-500">B.Tech CSE (2023–2027)</span>
+            <span className="hidden sm:inline text-[#090B10]/30">·</span>
+            <span className="text-[#1D4ED8] font-bold">B.Tech CSE (2023–2027)</span>
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -215,7 +283,7 @@ const Footer = () => {
                   onMouseEnter={playHoverSound}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-9 h-9 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-500/50 text-slate-700 hover:text-blue-700 transition-all flex items-center justify-center shadow-2xs"
+                  className="w-9 h-9 rounded-full border-[1.5px] border-[#090B10] bg-white hover:bg-blue-50 text-[#090B10] hover:text-[#1D4ED8] transition-all flex items-center justify-center shadow-[2px_2px_0px_#090B10]"
                 >
                   <Icon className="w-4 h-4" />
                 </motion.a>
@@ -228,7 +296,8 @@ const Footer = () => {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
               aria-label="Scroll back to top"
-              className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer ml-1"
+              className="inline-flex items-center gap-1.5 px-5 h-9 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-colors cursor-pointer ml-1"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               <span>Back to top</span>
               <FiArrowUp className="w-3.5 h-3.5" />

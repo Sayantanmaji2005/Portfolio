@@ -95,8 +95,11 @@ const Chatbot = () => {
         </div>
 
         {/* Hover label pill */}
-        <span className="hidden sm:inline-flex items-center gap-1.5 absolute right-full mr-2.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 border border-teal-500/30 shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">
-          <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
+        <span
+          className="hidden sm:inline-flex items-center gap-1.5 absolute right-full mr-2.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#090B10] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap"
+          style={{ fontFamily: "'Kalam', cursive" }}
+        >
+          <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
           NEXA AI
         </span>
 
@@ -127,38 +130,35 @@ const Chatbot = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 25, scale: 0.95 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed bottom-20 sm:bottom-24 right-3 sm:right-6 w-[360px] max-w-[calc(100vw-1.5rem)] h-[520px] max-h-[80vh] rounded-3xl flex flex-col z-[150] shadow-2xl overflow-hidden bg-white dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800"
-              style={{ 
-                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.35)'
-              }}
+              className="fixed bottom-20 sm:bottom-24 right-3 sm:right-6 w-[360px] max-w-[calc(100vw-1.5rem)] h-[520px] max-h-[80vh] rounded-3xl flex flex-col z-[150] overflow-hidden bg-white border-2 border-[#090B10] shadow-[7px_7px_0px_#090B10]"
             >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-sm" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="flex items-center justify-between px-4 py-3.5 border-b-[1.5px] border-[#090B10]/15 bg-white">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+                <div className="w-9 h-9 rounded-xl bg-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex items-center justify-center text-white">
                   <FiCpu className="w-4 h-4 animate-pulse" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h4 className="text-sm font-black text-slate-900 dark:text-white tracking-tight" style={{ fontFamily: 'Syne, Outfit, sans-serif' }}>
+                    <h4 className="text-base font-bold text-[#090B10] tracking-tight" style={{ fontFamily: "'Kalam', cursive" }}>
                       NEXA AI
                     </h4>
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-blue-500/10 text-blue-600 dark:text-sky-400 border border-blue-500/20">
+                    <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-50 text-[#1D4ED8] border border-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>
                       v2.0
                     </span>
                   </div>
-                  <p className="text-[10px] text-emerald-500 flex items-center gap-1 font-mono font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Portfolio Scanner Online
+                  <p className="text-[11px] text-[#DC2626] flex items-center gap-1 font-bold" style={{ fontFamily: "'Kalam', cursive" }}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] animate-pulse" /> Portfolio Scanner Online
                   </p>
                 </div>
               </div>
-              <button onClick={() => { playClick(); setIsOpen(false); }} className="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
+              <button onClick={() => { playClick(); setIsOpen(false); }} className="p-2 rounded-full bg-white border-[1.5px] border-[#090B10] hover:bg-red-50 text-[#090B10] hover:text-[#DC2626] shadow-[2px_2px_0px_#090B10] transition-colors cursor-pointer">
                 <FiX className="w-4 h-4" />
               </button>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3.5" style={{ background: 'var(--bg-base)' }}>
+            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FFFFFF]">
               {messages.map((msg, i) => (
                 <motion.div
                   key={i}
@@ -167,11 +167,12 @@ const Chatbot = () => {
                   className={`flex ${msg.isAi ? 'justify-start' : 'justify-end'}`}
                 >
                   <div 
-                    className={`max-w-[88%] p-3.5 rounded-2xl text-[12.5px] leading-relaxed shadow-sm ${
+                    className={`max-w-[88%] p-3.5 rounded-2xl text-[13.5px] leading-relaxed border-[1.5px] border-[#090B10] ${
                       msg.isAi 
-                        ? 'rounded-tl-none bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80' 
-                        : 'rounded-tr-none bg-blue-600 text-white shadow-md'
+                        ? 'rounded-tl-none bg-[#F8FAFC] text-[#090B10] shadow-[2px_2px_0px_#1D4ED8]' 
+                        : 'rounded-tr-none bg-[#1D4ED8] text-white shadow-[2px_2px_0px_#090B10]'
                     }`}
+                    style={{ fontFamily: "'Kalam', cursive" }}
                   >
                     {/* Basic markdown parsing for bold text */}
                     {msg.text.split('**').map((part, index) => 
@@ -187,11 +188,11 @@ const Chatbot = () => {
                   animate={{ opacity: 1, x: 0 }}
                   className="flex justify-start"
                 >
-                  <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
-                    <span className="text-[10px] font-mono text-slate-400 mr-1">Scanning portfolio</span>
-                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
-                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} className="w-1.5 h-1.5 bg-sky-400 rounded-full" />
-                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                  <div className="bg-[#F8FAFC] rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1.5 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#DC2626]">
+                    <span className="text-xs font-bold text-[#090B10] mr-1" style={{ fontFamily: "'Kalam', cursive" }}>Scanning portfolio</span>
+                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} className="w-1.5 h-1.5 bg-[#DC2626] rounded-full" />
+                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} className="w-1.5 h-1.5 bg-[#1D4ED8] rounded-full" />
+                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} className="w-1.5 h-1.5 bg-[#090B10] rounded-full" />
                   </div>
                 </motion.div>
               )}
@@ -199,13 +200,14 @@ const Chatbot = () => {
             </div>
 
             {/* Quick Suggestion Chips */}
-            <div className="px-3 py-1.5 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="px-3 py-1.5 bg-white border-t-[1.5px] border-[#090B10]/15 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {quickPrompts.map((p, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleQuickPrompt(p)}
                   disabled={isTyping}
-                  className="px-2.5 py-1 rounded-full text-[10px] font-mono whitespace-nowrap bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-sky-400 transition-all cursor-pointer shadow-xs"
+                  className="px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-white border-[1.5px] border-[#090B10]/70 text-[#090B10] hover:border-[#DC2626] hover:text-[#DC2626] transition-all cursor-pointer"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
                   {p}
                 </button>
@@ -213,20 +215,20 @@ const Chatbot = () => {
             </div>
 
             {/* Input Area */}
-            <form onSubmit={handleSend} className="p-3 flex gap-2 items-center" style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
+            <form onSubmit={handleSend} className="p-3 flex gap-2 items-center border-t-[1.5px] border-[#090B10]/15 bg-white">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask NEXA about Sayantan..."
-                className="flex-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl outline-none text-xs sm:text-sm px-3.5 py-2.5 transition-colors focus:border-blue-500"
-                style={{ color: 'var(--text-primary)' }}
+                className="flex-1 bg-[#F8FAFC] border-[1.5px] border-[#090B10] rounded-xl outline-none text-sm px-3.5 py-2 transition-colors focus:border-[#1D4ED8] text-[#090B10]"
+                style={{ fontFamily: "'Kalam', cursive" }}
               />
               <button 
                 type="submit" 
                 disabled={!input.trim() || isTyping}
                 onMouseEnter={playHover}
-                className="w-10 h-10 rounded-xl flex flex-shrink-0 items-center justify-center bg-blue-600 text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer hover:bg-blue-500 shadow-md shadow-blue-500/20"
+                className="w-10 h-10 rounded-xl flex flex-shrink-0 items-center justify-center bg-[#DC2626] border-[1.5px] border-[#090B10] text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer hover:bg-[#b91c1c] shadow-[2px_2px_0px_#090B10]"
               >
                 <FiSend className="w-4 h-4" />
               </button>

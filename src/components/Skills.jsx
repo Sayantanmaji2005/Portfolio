@@ -1150,8 +1150,31 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-12 sm:py-16 relative z-10 w-full select-none"
+      className="py-12 sm:py-16 relative z-10 w-full overflow-hidden select-none"
     >
+      {/* ── SOFT MARVEL WATERMARK BACKDROP BEHIND 3D SKILL LIBRARY ── */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white">
+        <img
+          src="/skills-marvel-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center opacity-[0.16] sm:opacity-[0.19] saturate-[0.88] contrast-[1.04] select-none"
+        />
+        {/* Smooth Top & Bottom White Seamless Fades + Center Soft Veil */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-white"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.22) 55%, transparent 85%)',
+          }}
+        />
+      </div>
+
       {/* Full-Bleed Main Page Stage (No outer box/card border — books float directly on page) */}
       <div
         ref={stageRef}
@@ -1164,7 +1187,7 @@ const Skills = () => {
           simRef.current.hoveredIdx = -1;
           handleStagePointerUp();
         }}
-        className="relative w-full h-[780px] sm:h-[880px] overflow-x-clip overflow-y-visible bg-transparent text-slate-900 dark:text-slate-100 touch-pan-y"
+        className="relative z-10 w-full h-[780px] sm:h-[880px] overflow-x-clip overflow-y-visible bg-transparent text-slate-900 dark:text-slate-100 touch-pan-y"
         style={{ perspective: '1900px' }}
       >
         {/* ── TOP BAR ALIGNED WITH PAGE CONTAINER ── */}
@@ -1173,25 +1196,28 @@ const Skills = () => {
           className="relative z-40 max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 pt-4"
         >
           {/* Left Counter */}
-          <div className="hidden md:flex items-center gap-2 text-xs font-medium text-[#86827A] dark:text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div
+            className="hidden md:flex items-center gap-2 text-sm font-bold text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse border border-[#090B10]" />
             <span>{skillsCatalog.length} skills · 6 engineering domains</span>
           </div>
 
           {/* Center Stacked Wordmark + Search Pill */}
           <div className="flex flex-1 md:flex-initial items-center justify-center gap-3 sm:gap-5">
             <div
-              className="text-left leading-[0.86] tracking-[-0.04em] font-bold text-lg sm:text-xl text-[#141414] dark:text-white shrink-0"
-              style={{ fontFamily: 'Inter, Syne, sans-serif' }}
+              className="text-left leading-[0.88] tracking-tight font-bold text-xl sm:text-2xl text-[#090B10] shrink-0"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               <div>Skill</div>
-              <div>Room</div>
+              <div className="text-[#DC2626]">Room</div>
             </div>
 
             {/* Search Pill */}
             <div className="relative w-full max-w-[240px] sm:max-w-[310px]">
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FBFAF6]/90 dark:bg-slate-900/90 backdrop-blur-md border border-[#141414]/10 dark:border-white/15 shadow-sm">
-                <FiSearch className="w-3.5 h-3.5 text-[#86827A] shrink-0" />
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10]">
+                <FiSearch className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -1216,7 +1242,8 @@ const Skills = () => {
                     }
                   }}
                   placeholder="Search 18 skills..."
-                  className="w-full bg-transparent text-xs font-medium text-[#141414] dark:text-white placeholder:text-[#86827A] focus:outline-none"
+                  className="w-full bg-transparent text-sm font-bold text-[#090B10] placeholder:text-slate-500 focus:outline-none"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 />
                 {searchQuery ? (
                   <button
@@ -1337,14 +1364,17 @@ const Skills = () => {
                 : 'top-1/2 -translate-y-1/2 scale-100'
           }`}
         >
-          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-blue-700 dark:text-sky-400 mb-2">
+          <span
+            className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#DC2626] mb-2"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             02 // Interactive 3D Skill Library
           </span>
 
           {/* Headline with inline Mini 3D Book */}
           <h3
-            className="text-3xl sm:text-5xl md:text-[54px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#141414] dark:text-white"
-            style={{ fontFamily: 'Syne, Inter, sans-serif' }}
+            className="text-4xl sm:text-5xl md:text-[58px] font-bold tracking-[-0.015em] leading-[1.06] text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
           >
             <span className="block">One Stack for</span>
             <span className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
@@ -1354,7 +1384,7 @@ const Skills = () => {
                 type="button"
                 onClick={shuffleShelf}
                 title="Click to shuffle skill books"
-                className="inline-flex items-center justify-center w-[0.68em] h-[0.9em] -rotate-[9deg] hover:scale-115 transition-transform duration-300 cursor-pointer relative rounded-[3px] shadow-md border border-black/20"
+                className="inline-flex items-center justify-center w-[0.68em] h-[0.9em] -rotate-[9deg] hover:scale-115 transition-transform duration-300 cursor-pointer relative rounded-[3px] shadow-[2px_2px_0px_#090B10] border-[1.5px] border-[#090B10]"
                 style={{
                   backgroundColor: miniBook.coverBg,
                   color: miniBook.coverText,
@@ -1362,11 +1392,14 @@ const Skills = () => {
               >
                 <span className="text-[0.38em]">{miniBook.icon}</span>
               </button>
-              <span>Curious Build.</span>
+              <span className="text-[#1D4ED8]">Curious Build.</span>
             </span>
           </h3>
 
-          <p className="mt-3 text-xs sm:text-sm text-[#6E6A63] dark:text-slate-300 max-w-md font-medium">
+          <p
+            className="mt-3 text-base sm:text-[18px] text-slate-700 max-w-lg font-normal leading-snug"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             A 3D engineering archive of production frameworks, languages, databases, and cloud systems.
           </p>
 
@@ -1375,15 +1408,16 @@ const Skills = () => {
             <button
               type="button"
               onClick={() => toggleLayout()}
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141414] dark:bg-blue-600 text-white text-xs font-semibold shadow-lg hover:scale-105 transition-transform cursor-pointer"
+              className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DC2626] text-white text-sm sm:text-base font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] hover:bg-[#b91c1c] hover:-translate-y-0.5 transition-all cursor-pointer"
+              style={{ fontFamily: "'Kalam', cursive" }}
             >
               <span>{layoutMode === 'grid' ? 'Back to Orbit' : 'View Collections'}</span>
-              <FiArrowRight className="w-3.5 h-3.5 group-hover:-rotate-45 transition-transform duration-300" />
+              <FiArrowRight className="w-4 h-4 group-hover:-rotate-45 transition-transform duration-300" />
             </button>
           </div>
 
           {/* Category Chips */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             {categories.map((cat) => {
               const count = skillsCatalog.filter((b) => b.category === cat).length;
               const isSelected = selectedCategory === cat;
@@ -1392,13 +1426,14 @@ const Skills = () => {
                   type="button"
                   key={cat}
                   onClick={() => setSelectedCategory((prev) => (prev === cat ? null : cat))}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${
+                  className={`px-3.5 py-1 rounded-full text-xs sm:text-[13px] font-bold border-[1.5px] transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#141414] dark:bg-white text-white dark:text-[#141414] border-transparent shadow-sm'
-                      : 'bg-[#FBFAF6]/80 dark:bg-slate-900/70 text-[#6E6A63] dark:text-slate-300 border-[#141414]/15 dark:border-white/15 hover:border-[#141414]/40'
+                      ? 'bg-[#1D4ED8] text-white border-[#090B10] shadow-[2px_2px_0px_#090B10]'
+                      : 'bg-white text-[#090B10] border-[#090B10]/70 hover:border-[#DC2626] hover:text-[#DC2626] shadow-[2px_2px_0px_rgba(9,11,16,0.12)]'
                   }`}
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
-                  {cat} <span className="opacity-65 font-mono">{count}</span>
+                  {cat} <span className="opacity-75 font-mono text-[11px]">{count}</span>
                 </button>
               );
             })}
@@ -1665,33 +1700,39 @@ const Skills = () => {
               </div>
 
               <h4
-                className="text-2xl sm:text-4xl font-black tracking-tight text-[#141414] dark:text-white leading-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
+                className="text-3xl sm:text-4xl font-bold tracking-tight text-[#090B10] leading-tight"
+                style={{ fontFamily: "'Kalam', cursive" }}
               >
                 {focusedBook.name}
               </h4>
 
-              <p className="text-xs font-medium text-[#86827A] dark:text-slate-400">
+              <p
+                className="text-sm font-bold text-[#1D4ED8]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 by {focusedBook.author}
               </p>
 
               {/* Meta Hairline Row */}
-              <div className="grid grid-cols-3 gap-2 py-2.5 border-y border-[#141414]/10 dark:border-white/10 text-xs">
+              <div className="grid grid-cols-3 gap-2 py-2.5 border-y-[1.5px] border-[#090B10]/15 text-xs">
                 <div>
-                  <span className="text-[9px] font-mono uppercase text-[#86827A] block">Proficiency</span>
-                  <span className="font-bold font-mono text-[#141414] dark:text-white">{focusedBook.proficiency}%</span>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Proficiency</span>
+                  <span className="font-bold text-sm text-[#DC2626]" style={{ fontFamily: "'Kalam', cursive" }}>{focusedBook.proficiency}%</span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-mono uppercase text-[#86827A] block">Tier</span>
-                  <span className="font-bold text-[#141414] dark:text-white">{focusedBook.level}</span>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Tier</span>
+                  <span className="font-bold text-sm text-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>{focusedBook.level}</span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-mono uppercase text-[#86827A] block">Applied In</span>
-                  <span className="font-semibold text-[#141414] dark:text-white truncate block">{focusedBook.appliedIn}</span>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Applied In</span>
+                  <span className="font-bold text-sm text-[#1D4ED8] truncate block" style={{ fontFamily: "'Kalam', cursive" }}>{focusedBook.appliedIn}</span>
                 </div>
               </div>
 
-              <p className="hidden sm:block text-xs sm:text-sm leading-relaxed text-[#47443E] dark:text-slate-300">
+              <p
+                className="hidden sm:block text-sm sm:text-base leading-relaxed text-slate-700"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 {focusedBook.note}
               </p>
 
@@ -1700,7 +1741,8 @@ const Skills = () => {
                 {focusedBook.concepts.map((c) => (
                   <span
                     key={c}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-[#141414]/5 dark:bg-white/10 text-[#141414] dark:text-slate-200"
+                    className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-50 border border-[#090B10]/60 text-[#090B10]"
+                    style={{ fontFamily: "'Kalam', cursive" }}
                   >
                     {c}
                   </span>
@@ -1708,7 +1750,7 @@ const Skills = () => {
               </div>
 
               {/* Code Pattern */}
-              <div className="p-2.5 rounded-xl bg-[#141414] text-sky-300 font-mono text-[10.5px] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+              <div className="p-2.5 rounded-xl bg-[#090B10] border-[1.5px] border-[#090B10] text-sky-300 font-mono text-[10.5px] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
                 <code className="truncate">{focusedBook.snippet}</code>
                 <button
                   type="button"
@@ -1729,7 +1771,8 @@ const Skills = () => {
                     setCoverOpenToggle(next);
                     simRef.current.coverOpenTarget = next ? 0.92 : 0.08;
                   }}
-                  className="px-4 py-2 rounded-full bg-[#141414] dark:bg-blue-600 text-white text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-[#DC2626] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] hover:bg-[#b91c1c] transition-colors cursor-pointer"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
                   {coverOpenToggle ? 'Close cover' : 'Read sample'}
                 </button>
@@ -1737,11 +1780,12 @@ const Skills = () => {
                 <button
                   type="button"
                   onClick={(e) => handlePinBook(focusedBook, e.currentTarget)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`px-5 py-2 rounded-full text-sm font-bold border-[1.5px] transition-colors cursor-pointer shadow-[2px_2px_0px_#090B10] ${
                     pinnedIds.includes(focusedBook.id)
-                      ? 'bg-emerald-600 border-emerald-600 text-white'
-                      : 'border-[#141414]/25 dark:border-white/25 text-[#141414] dark:text-white hover:border-[#141414]'
+                      ? 'bg-[#1D4ED8] border-[#090B10] text-white'
+                      : 'bg-white border-[#090B10] text-[#090B10] hover:bg-blue-50'
                   }`}
+                  style={{ fontFamily: "'Kalam', cursive" }}
                 >
                   {pinnedIds.includes(focusedBook.id) ? 'On your stack ✓' : 'Add to stack'}
                 </button>
@@ -1755,7 +1799,7 @@ const Skills = () => {
                 onClick={() =>
                   openBookFocus(skillsCatalog[(focusedBook.index - 1 + skillsCatalog.length) % skillsCatalog.length])
                 }
-                className="w-9 h-9 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#090B10] text-white border-[1.5px] border-[#090B10] flex items-center justify-center shadow-[2px_2px_0px_#1D4ED8] hover:scale-105 transition-transform cursor-pointer"
                 aria-label="Previous skill"
               >
                 <FiArrowLeft className="w-4 h-4" />

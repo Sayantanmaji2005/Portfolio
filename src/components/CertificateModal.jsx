@@ -51,43 +51,49 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
   return createPortal(
     <AnimatePresence>
       <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 overflow-hidden">
-        {/* Soft Editorial Scrim */}
+        {/* Soft Ink Scrim */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleClose}
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-md transition-opacity cursor-pointer"
+          className="fixed inset-0 bg-[#090B10]/60 backdrop-blur-md transition-opacity cursor-pointer"
         />
 
-        {/* Executive Credential Viewer Shell */}
+        {/* Spider-Man 2D Comic Credential Viewer Shell */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-4xl bg-white rounded-3xl border border-slate-200/90 shadow-[0_32px_90px_rgba(15,23,42,0.22)] flex flex-col overflow-hidden z-10"
+          className="relative w-full max-w-4xl bg-white rounded-3xl border-2 border-[#090B10] shadow-[8px_8px_0px_#090B10] flex flex-col overflow-hidden z-10"
         >
           {/* Top Document Toolbar */}
-          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200/80 bg-white">
+          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b-[1.5px] border-[#090B10]/15 bg-white">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/80 flex items-center justify-center text-blue-700 text-lg shrink-0 shadow-xs">
+              <div className="w-11 h-11 rounded-2xl bg-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex items-center justify-center text-white text-lg shrink-0">
                 <FiAward />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-2.5 flex-wrap">
                   <h4
-                    className="font-bold text-sm sm:text-base text-slate-950 tracking-tight truncate"
-                    style={{ fontFamily: 'Inter Tight, Plus Jakarta Sans, sans-serif' }}
+                    className="font-bold text-base sm:text-xl text-[#090B10] tracking-tight truncate"
+                    style={{ fontFamily: "'Kalam', cursive" }}
                   >
                     {certificate.title || 'Verified Credential'}
                   </h4>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full border border-emerald-200 shrink-0">
-                    <FiCheckCircle className="w-3 h-3 text-emerald-600" />
+                  <span
+                    className="inline-flex items-center gap-1 text-xs font-bold bg-blue-50 text-[#1D4ED8] px-2.5 py-0.5 rounded-full border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] shrink-0"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
+                    <FiCheckCircle className="w-3.5 h-3.5 text-[#1D4ED8]" />
                     Verified
                   </span>
                 </div>
-                <p className="text-xs font-medium text-slate-500 mt-0.5 truncate">
+                <p
+                  className="text-xs sm:text-sm font-bold text-[#DC2626] mt-0.5 truncate"
+                  style={{ fontFamily: "'Kalam', cursive" }}
+                >
                   {certificate.issuer || 'Official Academic / Engineering Credential'}
                 </p>
               </div>
@@ -96,17 +102,20 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
             {/* Right Controls */}
             <div className="flex items-center gap-2 shrink-0">
               {!isPdf && (
-                <div className="hidden sm:inline-flex items-center gap-0.5 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                <div className="hidden sm:inline-flex items-center gap-0.5 p-1 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10]">
                   <button
                     type="button"
                     onClick={() => setZoom((z) => Math.max(1, +(z - 0.25).toFixed(2)))}
                     disabled={zoom <= 1}
                     title="Zoom out"
-                    className="p-1.5 rounded-lg text-slate-700 hover:bg-white disabled:opacity-35 transition-all cursor-pointer disabled:cursor-not-allowed"
+                    className="p-1.5 rounded-full text-[#090B10] hover:bg-blue-50 hover:text-[#1D4ED8] disabled:opacity-35 transition-all cursor-pointer disabled:cursor-not-allowed"
                   >
                     <FiZoomOut className="w-3.5 h-3.5" />
                   </button>
-                  <span className="px-2 text-[11px] font-mono font-bold text-slate-700 min-w-[44px] text-center">
+                  <span
+                    className="px-2 text-xs font-bold text-[#090B10] min-w-[46px] text-center"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
                     {Math.round(zoom * 100)}%
                   </span>
                   <button
@@ -114,7 +123,7 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
                     onClick={() => setZoom((z) => Math.min(2, +(z + 0.25).toFixed(2)))}
                     disabled={zoom >= 2}
                     title="Zoom in"
-                    className="p-1.5 rounded-lg text-slate-700 hover:bg-white disabled:opacity-35 transition-all cursor-pointer disabled:cursor-not-allowed"
+                    className="p-1.5 rounded-full text-[#090B10] hover:bg-red-50 hover:text-[#DC2626] disabled:opacity-35 transition-all cursor-pointer disabled:cursor-not-allowed"
                   >
                     <FiZoomIn className="w-3.5 h-3.5" />
                   </button>
@@ -123,7 +132,7 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
                       type="button"
                       onClick={() => setZoom(1)}
                       title="Reset zoom"
-                      className="p-1.5 rounded-lg text-blue-600 hover:bg-white transition-all cursor-pointer"
+                      className="p-1.5 rounded-full text-[#1D4ED8] hover:bg-blue-50 transition-all cursor-pointer"
                     >
                       <FiRotateCcw className="w-3.5 h-3.5" />
                     </button>
@@ -135,7 +144,8 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
                 <a
                   href={certificate.url}
                   download={certificate.url.split('/').pop()}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white text-xs sm:text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] flex items-center gap-1.5 transition-all cursor-pointer"
+                  style={{ fontFamily: "'Kalam', cursive" }}
                   title="Download Certificate"
                 >
                   <FiDownload className="w-3.5 h-3.5" />
@@ -147,25 +157,25 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close certificate modal"
-                className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-700 hover:text-slate-950 hover:bg-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-white border-[1.5px] border-[#090B10] text-[#090B10] hover:text-[#DC2626] hover:bg-red-50 shadow-[2px_2px_0px_#090B10] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <FiX className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Gallery-Matted Document Stage (Crisp Light Archival Surface) */}
+          {/* Gallery-Matted Document Stage (Crisp White Spider-Man 2D Dot Stage) */}
           <div
-            className={`p-4 sm:p-8 flex items-center justify-center bg-[#f1f5f9] select-none ${
+            className={`p-4 sm:p-8 flex items-center justify-center bg-[#F8FAFC] select-none ${
               zoom > 1 ? 'overflow-auto' : 'overflow-hidden'
             }`}
             style={{
-              backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px)',
+              backgroundImage: 'radial-gradient(rgba(9, 11, 16, 0.11) 1px, transparent 1px)',
               backgroundSize: '18px 18px',
             }}
           >
             {isPdf ? (
-              <div className="w-full aspect-[1.414/1] max-h-[68vh] rounded-2xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.12)] bg-white flex items-center justify-center">
+              <div className="w-full aspect-[1.414/1] max-h-[68vh] rounded-2xl overflow-hidden border-2 border-[#090B10] shadow-[6px_6px_0px_#1D4ED8] bg-white flex items-center justify-center">
                 <iframe
                   src={`${certificate.url}#toolbar=0&navpanes=0&scrollbar=0&view=Fit&zoom=page-fit`}
                   title={certificate.title}
@@ -179,7 +189,7 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
                 onClick={() => setZoom((z) => (z === 1 ? 1.35 : 1))}
                 onContextMenu={(e) => e.preventDefault()}
                 title={zoom === 1 ? 'Click to zoom' : 'Click to reset zoom'}
-                className={`relative rounded-2xl bg-white p-2 sm:p-3 border border-slate-200/90 shadow-[0_22px_55px_rgba(15,23,42,0.14),0_4px_14px_rgba(15,23,42,0.06)] transition-transform duration-300 ease-out flex items-center justify-center ${
+                className={`relative rounded-2xl bg-white p-2 sm:p-3 border-2 border-[#090B10] shadow-[6px_6px_0px_#1D4ED8] transition-transform duration-300 ease-out flex items-center justify-center ${
                   zoom > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
                 }`}
                 style={{
@@ -187,7 +197,7 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
                   transformOrigin: 'center center',
                 }}
               >
-                <div className="rounded-xl overflow-hidden border border-slate-200/70 bg-slate-50">
+                <div className="rounded-xl overflow-hidden border border-[#090B10]/20 bg-white">
                   <img
                     src={certificate.url}
                     alt={certificate.title}
@@ -201,12 +211,12 @@ const CertificateModal = ({ isOpen, onClose, certificate }) => {
           </div>
 
           {/* Executive Metadata Footer */}
-          <div className="px-5 sm:px-6 py-3 border-t border-slate-200/80 bg-white flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600">
-            <span className="flex items-center gap-2 font-semibold">
-              <FiShield className="text-emerald-600 w-3.5 h-3.5" />
+          <div className="px-5 sm:px-6 py-3 border-t-[1.5px] border-[#090B10]/15 bg-white flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>
+            <span className="flex items-center gap-2 font-bold">
+              <FiShield className="text-[#1D4ED8] w-4 h-4" />
               <span>Authenticated Record • Holder: Sayantan Maji</span>
             </span>
-            <span className="text-[10.5px] text-slate-500 font-medium">
+            <span className="text-xs sm:text-sm text-slate-600 font-semibold">
               {!isPdf ? 'Click image to zoom · ' : ''}Press Esc to close
             </span>
           </div>

@@ -54,16 +54,16 @@ function App() {
       {/* Main Content View (Mounts underneath before split, scales forward smoothly to full screen as cut opens) */}
       {mainMounted && (
         <div
-          className={`relative min-h-screen text-textPrimary selection:bg-blue-500/20 ${
+          className={`relative min-h-screen text-textPrimary selection:bg-red-500/20 ${
             loading ? (isSplitting ? 'main-reveal-forward' : 'opacity-0 pointer-events-none') : ''
           }`}
         >
-          {/* Top Sticky Scroll Progress Bar */}
+          {/* Top Sticky Scroll Progress Bar (Spider-Man 2D Accent) */}
           <motion.div
-            className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-500 z-50 origin-left pointer-events-none"
+            className="fixed top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-[#DC2626] via-[#1D4ED8] to-[#090B10] z-50 origin-left pointer-events-none"
             style={{
               scaleX,
-              boxShadow: '0 0 10px rgba(56, 189, 248, 0.7)',
+              boxShadow: '0 1px 8px rgba(220, 38, 38, 0.45)',
             }}
           />
 

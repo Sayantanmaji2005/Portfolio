@@ -132,35 +132,35 @@ html.dark .bg-dark-only { display: block; }
    CSS VARIABLES
    ============================================================ */
 :root {
-  /* ── Premium Light Theme ── */
-  --bg-base:          #F8FAFC;
+  /* ── Spider-Man 2D Light Theme ── */
+  --bg-base:          #FFFFFF;
   --bg-card:          #FFFFFF;
   --bg-card-hover:    #FFFFFF;
-  --bg-nav:           rgba(248,250,252,0.85);
-  --bg-code:          #F1F5F9;
-  --bg-chip:          rgba(37,99,235,0.05);
+  --bg-nav:           rgba(255,255,255,0.92);
+  --bg-code:          #F8FAFC;
+  --bg-chip:          rgba(29,78,216,0.06);
   --bg-input:         #FFFFFF;
-  --border-card:      #E2E8F0;
-  --border-subtle:    #F1F5F9;
-  --border-input:     #E2E8F0;
-  --text-primary:     #0F172A;
-  --text-secondary:   #475569;
-  --text-muted:       #64748B;
-  --text-code:        #2563EB;
-  --shadow-card:      0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  --shadow-card-hover:0 10px 15px -3px rgba(37,99,235,0.05), 0 4px 6px -4px rgba(37,99,235,0.05);
-  --scrollbar-track:  #F8FAFC;
-  --aurora-purple:    rgba(139, 92, 246, 0.06);
-  --aurora-cyan:      rgba(6, 182, 212, 0.05);
-  --aurora-pink:      rgba(236, 72, 153, 0.03);
-  --grid-line:        rgba(15, 23, 42, 0.04);
-  --vignette-color:   #F8FAFC;
-  --timeline-line:    rgba(37, 99, 235, 0.15);
-  --tag-bg:           rgba(37, 99, 235, 0.05);
-  --tag-border:       #E2E8F0;
-  --tag-text:         #2563EB;
-  --section-num:      #2563EB;
-  --heading-plain:    #0F172A;
+  --border-card:      rgba(9,11,16,0.85);
+  --border-subtle:    rgba(9,11,16,0.14);
+  --border-input:     rgba(9,11,16,0.75);
+  --text-primary:     #090B10;
+  --text-secondary:   #334155;
+  --text-muted:       #475569;
+  --text-code:        #1D4ED8;
+  --shadow-card:      3px 3px 0px #090B10;
+  --shadow-card-hover:5px 5px 0px #1D4ED8;
+  --scrollbar-track:  #FFFFFF;
+  --aurora-purple:    rgba(29, 78, 216, 0.06);
+  --aurora-cyan:      rgba(220, 38, 38, 0.05);
+  --aurora-pink:      rgba(220, 38, 38, 0.04);
+  --grid-line:        rgba(9, 11, 16, 0.045);
+  --vignette-color:   #FFFFFF;
+  --timeline-line:    rgba(29, 78, 216, 0.25);
+  --tag-bg:           rgba(29, 78, 216, 0.06);
+  --tag-border:       rgba(9, 11, 16, 0.75);
+  --tag-text:         #1D4ED8;
+  --section-num:      #DC2626;
+  --heading-plain:    #090B10;
 }
 
 .dark {
@@ -204,7 +204,7 @@ html.dark .bg-dark-only { display: block; }
   }
 
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     background-color: var(--bg-base);
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -232,7 +232,7 @@ html.dark .bg-dark-only { display: block; }
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #2563EB, #06B6D4);
+    background: linear-gradient(to bottom, #DC2626, #1D4ED8);
     border-radius: 2px;
   }
   ::selection {
@@ -249,10 +249,8 @@ html.dark .bg-dark-only { display: block; }
   /* Bento Card */
   .bento-card {
     background: var(--bg-card);
-    border: 1px solid var(--border-card);
-    border-radius: 1.25rem;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--border-card);
+    border-radius: 1.15rem;
     box-shadow: var(--shadow-card);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
@@ -262,9 +260,9 @@ html.dark .bg-dark-only { display: block; }
   }
   .bento-card:hover {
     background: var(--bg-card-hover);
-    border-color: rgba(56, 189, 248, 0.35);
+    border-color: #1D4ED8;
     box-shadow: var(--shadow-card-hover);
-    transform: translateY(-3px) translateZ(0);
+    transform: translate(-1px, -2px) translateZ(0);
   }
 
   /* Glass Card */
@@ -287,7 +285,7 @@ html.dark .bg-dark-only { display: block; }
 
   /* Text Gradients */
   .text-gradient {
-    background: linear-gradient(135deg, #2563EB 0%, #8B5CF6 100%);
+    background: linear-gradient(135deg, #DC2626 0%, #1D4ED8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -304,10 +302,10 @@ html.dark .bg-dark-only { display: block; }
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
+    font-family: 'Kalam', cursive;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--section-num);
     margin-bottom: 12px;
@@ -316,8 +314,15 @@ html.dark .bg-dark-only { display: block; }
     content: '';
     display: block;
     width: 24px;
-    height: 1px;
-    background: linear-gradient(90deg, #2563EB, #06B6D4);
+    height: 2.5px;
+    background: linear-gradient(90deg, #DC2626, #1D4ED8);
+    border-radius: 999px;
+  }
+
+  /* Spider-Man 2D semi-handwritten detail & description copy */
+  .hand-detail {
+    font-family: 'Kalam', cursive;
+    letter-spacing: 0.005em;
   }
 
   /* Buttons */

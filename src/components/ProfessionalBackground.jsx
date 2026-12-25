@@ -54,24 +54,24 @@ const ProfessionalBackground = () => {
         />
       </div>
 
-      {/* ── Light Mode Clean Atmosphere ── */}
-      <div className="absolute inset-0 opacity-100 dark:opacity-0 bg-[#F8FAFC] transition-opacity duration-300">
-        {/* Soft Grid */}
+      {/* ── Spider-Man 2D Crisp White Studio Atmosphere ── */}
+      <div className="absolute inset-0 opacity-100 dark:opacity-0 bg-white transition-opacity duration-300">
+        {/* Crisp Architectural Micro-Dot Grid */}
         <motion.div
-          className="absolute -inset-20 opacity-20"
+          className="absolute -inset-20 opacity-[0.22]"
           style={{
             y: gridY,
-            backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(9, 11, 16, 0.14) 1px, transparent 1px)',
             backgroundSize: '28px 28px'
           }}
         />
 
-        {/* Soft Light Mode Radial Lighting */}
+        {/* Subtle Spider-Man Cobalt Blue & Crimson Red Corner Ambient Wash */}
         <motion.div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px]"
+          className="absolute -top-24 left-1/4 w-[820px] h-[520px]"
           style={{
             y: midGlowY,
-            background: 'radial-gradient(circle at 50% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 70%)',
+            background: 'radial-gradient(circle at 40% 25%, rgba(29, 78, 216, 0.045) 0%, rgba(220, 38, 38, 0.03) 45%, transparent 72%)',
           }}
         />
       </div>
