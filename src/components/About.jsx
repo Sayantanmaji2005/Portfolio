@@ -1,5 +1,13 @@
-import { useRef, useState } from 'react';
-import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import {
   FiBookOpen,
   FiActivity,
@@ -27,23 +35,27 @@ const specialties = [
 
 /**
  * Photorealistic Drop-In Hanging PVC Smart ID Card & Woven Lanyard inside MacBook Display.
- * Drops down from the top pin with natural spring physics & pendulum swing when scrolled into view.
+ * Drops down from the top pin with natural spring physics & pendulum swing once the lid opens.
  */
-const HangingIdCard = () => {
+const HangingIdCard = ({ readyToDrop = true }) => {
   const stageRef = useRef(null);
   const isInView = useInView(stageRef, { once: true, amount: 0.08 });
+  const shouldDrop = isInView && readyToDrop;
   const [isFlipped, setIsFlipped] = useState(false);
-  const [glare, setGlare] = useState({ x: 35, y: 25, active: false });
 
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
+  const glareX = useMotionValue(35);
+  const glareY = useMotionValue(25);
+  const glareOpacity = useMotionValue(0);
+  const glareBg = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.12) 35%, transparent 62%)`;
 
-  const smoothTiltX = useSpring(tiltX, { stiffness: 190, damping: 18 });
-  const smoothTiltY = useSpring(tiltY, { stiffness: 190, damping: 18 });
+  const smoothTiltX = useSpring(tiltX, { stiffness: 210, damping: 20 });
+  const smoothTiltY = useSpring(tiltY, { stiffness: 210, damping: 20 });
   const swingFromDrag = useTransform(dragX, [-80, 80], [11, -11]);
-  const smoothSwing = useSpring(swingFromDrag, { stiffness: 165, damping: 14 });
+  const smoothSwing = useSpring(swingFromDrag, { stiffness: 175, damping: 16 });
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -51,13 +63,15 @@ const HangingIdCard = () => {
     const py = (e.clientY - rect.top) / rect.height;
     tiltX.set(-(py - 0.5) * 12);
     tiltY.set((px - 0.5) * 14);
-    setGlare({ x: Math.round(px * 100), y: Math.round(py * 100), active: true });
+    glareX.set(Math.round(px * 100));
+    glareY.set(Math.round(py * 100));
+    glareOpacity.set(0.5);
   };
 
   const handleMouseLeave = () => {
     tiltX.set(0);
     tiltY.set(0);
-    setGlare((g) => ({ ...g, active: false }));
+    glareOpacity.set(0);
   };
 
   return (
@@ -73,11 +87,11 @@ const HangingIdCard = () => {
         <span className="w-2.5 h-1 rounded-full bg-slate-700/80" />
       </div>
 
-      {/* Drop-From-Top Assembly: Whole Lanyard + Clasp + Card drops & swings when scrolled into view */}
+      {/* Drop-From-Top Assembly: Whole Lanyard + Clasp + Card drops & swings once MacBook lid opens */}
       <motion.div
         initial={{ y: -230, opacity: 0, rotateZ: -10 }}
         animate={
-          isInView
+          shouldDrop
             ? {
                 y: 0,
                 opacity: 1,
@@ -143,10 +157,13 @@ const HangingIdCard = () => {
             }}
             className="relative cursor-grab"
           >
-            {/* Ambient Cast Drop Shadow */}
+            {/* Ambient Cast Drop Shadow (Zero GPU blur overhead) */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-3 top-4 -bottom-3 rounded-[24px] bg-slate-900/20 blur-xl pointer-events-none"
+              className="absolute inset-x-2 top-5 -bottom-4 rounded-[24px] pointer-events-none"
+              style={{
+                background: 'radial-gradient(ellipse at center, rgba(15,23,42,0.22) 0%, transparent 72%)',
+              }}
             />
 
             {/* Rigid Clear Frosted Polycarbonate Holder Outer Shell */}
@@ -197,13 +214,13 @@ const HangingIdCard = () => {
                     }}
                   />
 
-                  {/* Hover-Only Subtle Laminated Glare */}
-                  <div
+                  {/* Hover-Only Subtle Laminated Glare (Zero React Re-renders) */}
+                  <motion.div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-20"
+                    className="pointer-events-none absolute inset-0 z-20"
                     style={{
-                      opacity: glare.active ? 0.5 : 0,
-                      background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 35%, transparent 62%)`,
+                      opacity: glareOpacity,
+                      background: glareBg,
                     }}
                   />
 
@@ -408,27 +425,274 @@ const HangingIdCard = () => {
   );
 };
 
+const MacBookKeyboardDeck = () => {
+  return (
+    <div
+      className="relative w-full h-full rounded-t-[4px] sm:rounded-t-[6px] rounded-b-[16px] sm:rounded-b-[30px]"
+      style={{
+        transformOrigin: '50% 0% 0px',
+        transform: 'rotateX(76deg)',
+        transformStyle: 'preserve-3d',
+      }}
+    >
+      {/* Top Brushed Aluminum Keyboard Surface — exact mirror unibody shell of upper lid */}
+      <div
+        className="absolute inset-0 rounded-t-[4px] sm:rounded-t-[6px] rounded-b-[16px] sm:rounded-b-[30px] border border-slate-400/80 px-4 sm:px-10 md:px-14 pt-3 sm:pt-7 pb-4 sm:pb-8 flex flex-col justify-between items-center"
+        style={{
+          backfaceVisibility: 'hidden',
+          transform: 'translateZ(5px)',
+          background: 'linear-gradient(180deg, #CBD5E1 0%, #E5E7EB 38%, #D1D5DB 100%)',
+        }}
+      >
+        {/* Rear Anodized Clutch Exhaust Strip */}
+        <div className="w-[74%] h-1.5 sm:h-2.5 rounded-full bg-[#111318] opacity-90" />
+
+        {/* Middle: Left Speaker + GPU-Optimized Recessed 6-Row Keyboard Matrix + Right Speaker */}
+        <div className="w-full flex items-stretch justify-center gap-3 sm:gap-5 my-auto py-2 sm:py-4">
+          {/* Left Speaker Grille */}
+          <div
+            className="hidden sm:block w-10 md:w-14 rounded-lg border border-slate-400/40 opacity-55"
+            style={{
+              backgroundImage: 'radial-gradient(#1E293B 0.85px, transparent 0.85px)',
+              backgroundSize: '4px 4px',
+            }}
+          />
+
+          {/* Recessed Chiclet Keyboard Well (CSS-grid rows instead of 74 shadowed DOM nodes for 120fps 3D) */}
+          <div className="flex-1 max-w-[580px] rounded-lg sm:rounded-xl bg-[#12151C] border border-slate-700/70 p-2 sm:p-3.5 space-y-1 sm:space-y-2">
+            {[0, 1, 2, 3, 4].map((row) => (
+              <div
+                key={row}
+                className={`${row === 0 ? 'h-2 sm:h-3 md:h-3.5' : 'h-2.5 sm:h-5 md:h-6'} w-full rounded-[2px]`}
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(90deg, #090B10 0%, #090B10 6.2%, #181C26 6.2%, #181C26 7.1%)',
+                }}
+              />
+            ))}
+            {/* Bottom Modifier + Spacebar Row */}
+            <div className="h-2.5 sm:h-5 md:h-6 flex items-center gap-1 sm:gap-1.5">
+              <div
+                className="flex-1 h-full rounded-[2px]"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(90deg, #090B10 0%, #090B10 21%, #181C26 21%, #181C26 25%)',
+                }}
+              />
+              <div className="flex-[2.2] h-full rounded-[3px] bg-[#090B10] border-t border-slate-700/40" />
+              <div
+                className="flex-1 h-full rounded-[2px]"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(90deg, #090B10 0%, #090B10 21%, #181C26 21%, #181C26 25%)',
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Right Speaker Grille */}
+          <div
+            className="hidden sm:block w-10 md:w-14 rounded-lg border border-slate-400/40 opacity-55"
+            style={{
+              backgroundImage: 'radial-gradient(#1E293B 0.85px, transparent 0.85px)',
+              backgroundSize: '4px 4px',
+            }}
+          />
+        </div>
+
+        {/* Lower Oversized Glass Force Touch Trackpad + Thumb Lip */}
+        <div className="w-full flex flex-col items-center gap-2 sm:gap-3">
+          <div className="w-[42%] max-w-[300px] h-[72px] sm:h-[135px] md:h-[170px] rounded-xl bg-gradient-to-b from-[#E2E8F0] to-[#CBD5E1] border border-slate-400/80" />
+          <div className="w-16 sm:w-28 h-1 sm:h-1.5 rounded-full bg-slate-500/45" />
+        </div>
+      </div>
+
+      {/* Underside Aluminum Chassis Plate (Exact match for upper lid outer shell) */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-t-[4px] sm:rounded-t-[6px] rounded-b-[16px] sm:rounded-b-[30px] border border-slate-400/80 flex flex-col items-center justify-between p-6 sm:p-10"
+        style={{
+          backfaceVisibility: 'hidden',
+          transform: 'rotateY(180deg) translateZ(5px)',
+          background: 'linear-gradient(145deg, #F1F5F9 0%, #CBD5E1 48%, #94A3B8 100%)',
+        }}
+      >
+        <div className="w-full flex items-center justify-between px-4 sm:px-10">
+          <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-slate-800 border border-slate-600" />
+          <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-slate-800 border border-slate-600" />
+        </div>
+        <div className="text-center">
+          <span className="text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] uppercase text-slate-700/75 block">
+            MacBook Pro · Precision Unibody
+          </span>
+          <span className="text-[9px] font-mono text-slate-600/70">
+            Engineered by Sayantan Maji
+          </span>
+        </div>
+        <div className="w-full flex items-center justify-between px-4 sm:px-10">
+          <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-slate-800 border border-slate-600" />
+          <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-slate-800 border border-slate-600" />
+        </div>
+      </div>
+
+      {/* Front Aluminum Lip with Thumb-Notch (10px slab matching lid edge) */}
+      <div
+        className="pointer-events-none absolute left-2 right-2 sm:left-5 sm:right-5 -bottom-[5px] h-[10px] flex items-center justify-center border-b border-slate-500/60"
+        style={{
+          transform: 'rotateX(-90deg)',
+          background: 'linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%)',
+        }}
+      >
+        <div className="w-16 sm:w-28 h-1 rounded-b-md bg-slate-600/75" />
+      </div>
+
+      {/* Left Chassis Thickness + Thunderbolt Ports */}
+      <div
+        className="pointer-events-none absolute top-1 bottom-4 sm:bottom-6 -left-[5px] w-[10px] flex flex-col items-center justify-center gap-3 border-y border-slate-400"
+        style={{
+          transform: 'rotateY(-90deg)',
+          background: 'linear-gradient(90deg, #CBD5E1, #94A3B8)',
+        }}
+      >
+        <span className="w-1 h-4 rounded-full bg-slate-800" />
+        <span className="w-1 h-4 rounded-full bg-slate-800" />
+      </div>
+
+      {/* Right Chassis Thickness + HDMI / SD Ports */}
+      <div
+        className="pointer-events-none absolute top-1 bottom-4 sm:bottom-6 -right-[5px] w-[10px] flex flex-col items-center justify-center gap-3 border-y border-slate-400"
+        style={{
+          transform: 'rotateY(90deg)',
+          background: 'linear-gradient(90deg, #94A3B8, #CBD5E1)',
+        }}
+      >
+        <span className="w-1 h-5 rounded-sm bg-slate-800" />
+      </div>
+    </div>
+  );
+};
+
 const About = () => {
   const macStageRef = useRef(null);
   const screenScrollRef = useRef(null);
+  const isMacInView = useInView(macStageRef, { once: true, amount: 0.16 });
+  const hasStartedOpenRef = useRef(false);
+  const isUserInteractingRef = useRef(false);
+  const idTriggeredRef = useRef(false);
+  const activeTabRef = useRef('mac-story');
+  const activeOpenControlsRef = useRef([]);
+
   const [hasScrolledScreen, setHasScrolledScreen] = useState(false);
   const [activeTab, setActiveTab] = useState('mac-story');
+  const [idCardReady, setIdCardReady] = useState(false);
+  const orbitDragRef = useRef({ active: false, lastX: 0, lastY: 0, totalMoved: 0 });
 
-  // Opens smoothly and completes before reaching center so text is always crisp & flat (0deg)
-  const { scrollYProgress } = useScroll({
-    target: macStageRef,
-    offset: ['start 92%', 'start 42%'],
-  });
-  const smoothOpen = useSpring(scrollYProgress, {
-    stiffness: 130,
-    damping: 26,
-    mass: 0.3,
-  });
+  // Scroll-Triggered 5-Second Lid Opening Progress (0 = Closed Clamshell, 1 = Open Upright)
+  const lidOpenProgress = useMotionValue(0);
+  const lidRotateX = useTransform(lidOpenProgress, [0, 1], [-94, 0]);
+  const macScale = useTransform(lidOpenProgress, [0, 1], [0.92, 1]);
+  const screenOpacity = useTransform(lidOpenProgress, [0, 0.25, 0.75], [0, 0.45, 1]);
 
-  const lidRotateX = useTransform(smoothOpen, [0, 1], [-42, 0]);
-  const macScale = useTransform(smoothOpen, [0, 1], [0.95, 1]);
-  const screenOpacity = useTransform(smoothOpen, [0, 0.45], [0.85, 1]);
-  const baseOpacity = useTransform(smoothOpen, [0, 0.4], [0.8, 1]);
+  // Direct GPU 360° 3D Orbit MotionValues (zero double-spring lag)
+  const orbitX = useMotionValue(14);
+  const orbitY = useMotionValue(-16);
+
+  const stopIntroTweens = () => {
+    activeOpenControlsRef.current.forEach((ctrl) => ctrl?.stop?.());
+    activeOpenControlsRef.current = [];
+  };
+
+  const runFiveSecondOpening = () => {
+    stopIntroTweens();
+    isUserInteractingRef.current = false;
+    idTriggeredRef.current = false;
+    setIdCardReady(false);
+
+    lidOpenProgress.set(0);
+    orbitX.set(14);
+    orbitY.set(-16);
+
+    const lidCtrl = animate(lidOpenProgress, 1, {
+      duration: 5,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => {
+        if (latest >= 0.42 && !idTriggeredRef.current) {
+          idTriggeredRef.current = true;
+          setIdCardReady(true);
+        }
+      },
+      onComplete: () => {
+        if (!idTriggeredRef.current) {
+          idTriggeredRef.current = true;
+          setIdCardReady(true);
+        }
+      },
+    });
+
+    const tiltXCtrl = animate(orbitX, 0, {
+      duration: 5,
+      ease: [0.22, 1, 0.36, 1],
+    });
+
+    const tiltYCtrl = animate(orbitY, 0, {
+      duration: 5,
+      ease: [0.22, 1, 0.36, 1],
+    });
+
+    activeOpenControlsRef.current = [lidCtrl, tiltXCtrl, tiltYCtrl];
+  };
+
+  useEffect(() => {
+    if (!isMacInView || hasStartedOpenRef.current) return;
+    hasStartedOpenRef.current = true;
+    const rafId = window.requestAnimationFrame(() => runFiveSecondOpening());
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      stopIntroTweens();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isMacInView]);
+
+  const handleStagePointerDown = (e) => {
+    // Allow inner screen scrolling, tab clicks, and ID card dragging without hijacking pointer
+    if (e.target.closest('[data-no-orbit="true"]')) {
+      return;
+    }
+    isUserInteractingRef.current = true;
+    activeOpenControlsRef.current.slice(1).forEach((ctrl) => ctrl?.stop?.());
+    orbitDragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY, totalMoved: 0 };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handleStagePointerMove = (e) => {
+    if (!orbitDragRef.current.active) return;
+    const dx = e.clientX - orbitDragRef.current.lastX;
+    const dy = e.clientY - orbitDragRef.current.lastY;
+    orbitDragRef.current.lastX = e.clientX;
+    orbitDragRef.current.lastY = e.clientY;
+    orbitDragRef.current.totalMoved += Math.abs(dx) + Math.abs(dy);
+
+    // 1:1 direct GPU rotation while dragging
+    const nextY = orbitY.get() + dx * 0.52;
+    const nextX = Math.max(-42, Math.min(42, orbitX.get() - dy * 0.4));
+    orbitY.set(nextY);
+    orbitX.set(nextX);
+  };
+
+  const handleStagePointerUp = (e) => {
+    if (!orbitDragRef.current.active) return;
+    const moved = orbitDragRef.current.totalMoved;
+    orbitDragRef.current.active = false;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+
+    // Spring smoothly back to resting front pose when released
+    if (moved > 4) {
+      const currentY = orbitY.get();
+      const nearestFrontTurn = Math.round(currentY / 360) * 360;
+      const rxCtrl = animate(orbitX, 0, { type: 'spring', stiffness: 170, damping: 22, mass: 0.6 });
+      const ryCtrl = animate(orbitY, nearestFrontTurn, { type: 'spring', stiffness: 170, damping: 22, mass: 0.6 });
+      activeOpenControlsRef.current = [activeOpenControlsRef.current[0], rxCtrl, ryCtrl];
+    }
+  };
 
   const scrollInsideMac = (targetId) => {
     setActiveTab(targetId);
@@ -469,93 +733,114 @@ const About = () => {
       </motion.div>
 
       {/* ─────────────────────────────────────────────────────────────
-          APPLE STUDIO MACBOOK WORKSPACE FRAME
+          INTERACTIVE 360° 3D MACBOOK PRO WORKSPACE
          ───────────────────────────────────────────────────────────── */}
-      <div
-        ref={macStageRef}
-        className="max-w-6xl mx-auto"
-        style={{ perspective: '1600px' }}
-      >
-        <motion.div
-          style={{ scale: macScale, willChange: 'transform' }}
-          className="w-full"
+      <div className="max-w-6xl mx-auto">
+        {/* 3D Grab & Rotate Stage */}
+        <div
+          ref={macStageRef}
+          onPointerDown={handleStagePointerDown}
+          onPointerMove={handleStagePointerMove}
+          onPointerUp={handleStagePointerUp}
+          onPointerCancel={handleStagePointerUp}
+          className="relative pb-[118px] sm:pb-[175px] lg:pb-[210px] pt-4 select-none cursor-grab active:cursor-grabbing"
+          style={{ perspective: '2600px' }}
         >
-          {/* MacBook Lid Hinged at Bottom Edge */}
           <motion.div
             style={{
-              rotateX: lidRotateX,
-              transformOrigin: 'bottom center',
+              scale: macScale,
+              rotateX: orbitX,
+              rotateY: orbitY,
               transformStyle: 'preserve-3d',
               willChange: 'transform',
             }}
-            className="mx-auto w-[98%] sm:w-[94%] rounded-t-[16px] sm:rounded-t-[34px] p-[2px] sm:p-[3px] bg-gradient-to-b from-[#E5E7EB] via-[#CBD5E1] to-[#94A3B8] shadow-[0_24px_64px_-18px_rgba(15,23,42,0.28)]"
+            className="mx-auto w-[96%] sm:w-[92%] max-w-[980px] relative"
           >
-            {/* Precision Black Glass Display Bezel */}
-            <div className="rounded-t-[14px] sm:rounded-t-[31px] bg-[#0B0C10] px-2 sm:px-6 pt-3.5 sm:pt-7 pb-2 sm:pb-4 relative">
-              {/* Camera Dot */}
-              <div className="absolute top-1.5 sm:top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full bg-[#181A20] border border-slate-700 flex items-center justify-center">
-                  <span className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full bg-emerald-400/90" />
-                </span>
-              </div>
-
-              {/* ── CRISP HIGH-CONTRAST LIGHT MACBOOK DISPLAY ── */}
-              <motion.div
-                style={{ opacity: screenOpacity }}
-                className="relative rounded-md sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner"
+            {/* MacBook Lid Assembly (10px Real 3D Slab matching exact footprint & corner styling of lower deck) */}
+            <motion.div
+              style={{
+                rotateX: lidRotateX,
+                transformOrigin: '50% 100% 0px',
+                transformStyle: 'preserve-3d',
+                willChange: 'transform',
+              }}
+              className="relative w-full"
+            >
+              {/* ── FRONT LID FACE (Black Glass Bezel + Crisp Interactive Screen) ── */}
+              <div
+                style={{
+                  backfaceVisibility: 'hidden',
+                  transform: 'translateZ(5px)',
+                }}
+                className="relative rounded-t-[16px] sm:rounded-t-[30px] rounded-b-[4px] sm:rounded-b-[6px] p-[2px] sm:p-[3px] bg-gradient-to-b from-[#E5E7EB] via-[#CBD5E1] to-[#94A3B8] shadow-md"
               >
-                {/* Clean macOS Browser Toolbar */}
-                <div className="sticky top-0 z-30 flex items-center justify-between gap-2 px-2.5 sm:px-6 py-2 sm:py-3 bg-[#F8FAFC] border-b border-slate-200">
-                  <div className="hidden xs:flex items-center gap-2 shrink-0">
-                    <div className="flex items-center gap-1 sm:gap-1.5">
-                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]" />
-                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]" />
-                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]" />
-                    </div>
-                    <span className="ml-1.5 px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-700 hidden md:inline shadow-xs">
-                      sayantanmaji.dev/profile
+                <div className="rounded-t-[14px] sm:rounded-t-[27px] rounded-b-[2px] sm:rounded-b-[4px] bg-[#0B0C10] px-2 sm:px-6 pt-3.5 sm:pt-7 pb-2 sm:pb-3.5 relative">
+                  {/* Camera Dot */}
+                  <div className="absolute top-1.5 sm:top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-none">
+                    <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full bg-[#181A20] border border-slate-700 flex items-center justify-center">
+                      <span className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full bg-emerald-400/90" />
                     </span>
                   </div>
 
-                  {/* Clean Segmented Tabs (widescreen scrollable on ultra-narrow screens) */}
-                  <div className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-xl bg-slate-200/70 text-[10px] sm:text-[11px] font-bold overflow-x-auto no-scrollbar mx-auto xs:mx-0">
-                    {[
-                      { id: 'mac-story', label: 'Overview' },
-                      { id: 'mac-id-card', label: 'ID Pass', mobileOnly: true },
-                      { id: 'mac-academics', label: 'Academics' },
-                      { id: 'mac-registry', label: 'Personal' },
-                    ].map((tab) => {
-                      const active = activeTab === tab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => scrollInsideMac(tab.id)}
-                          className={`${tab.mobileOnly ? 'lg:hidden' : ''} px-2.5 sm:px-3 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                            active
-                              ? 'bg-white text-slate-950 shadow-xs'
-                              : 'text-slate-600 hover:text-slate-950'
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                  {/* ── CRISP HIGH-CONTRAST LIGHT MACBOOK DISPLAY ── */}
+                  <motion.div
+                    data-no-orbit="true"
+                    style={{ opacity: screenOpacity }}
+                    className="relative rounded-md sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner cursor-auto select-text"
+                  >
+                    {/* Clean macOS Browser Toolbar */}
+                    <div className="sticky top-0 z-30 flex items-center justify-between gap-2 px-2.5 sm:px-6 py-2 sm:py-3 bg-[#F8FAFC] border-b border-slate-200">
+                      <div className="hidden xs:flex items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-1 sm:gap-1.5">
+                          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]" />
+                          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]" />
+                          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]" />
+                        </div>
+                        <span className="ml-1.5 px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-700 hidden md:inline shadow-xs">
+                          sayantanmaji.dev/profile
+                        </span>
+                      </div>
 
-                {/* Crisp Scrollable Display Content (Widescreen Laptop Height on Mobile, Scrollbar Hidden) */}
-                <div
-                  ref={screenScrollRef}
-                  onScroll={(e) => {
-                    const top = e.currentTarget.scrollTop;
-                    if (top > 24 && !hasScrolledScreen) setHasScrolledScreen(true);
-                    if (top < 220) setActiveTab('mac-story');
-                    else if (top < 470) setActiveTab('mac-academics');
-                    else setActiveTab('mac-registry');
-                  }}
-                  className="h-[290px] sm:h-[520px] lg:h-[620px] overflow-y-auto overscroll-contain macbook-scroll bg-[#F8FAFC] px-3.5 sm:px-8 lg:px-10 py-4 sm:py-8 space-y-6 sm:space-y-8 text-slate-900 relative"
-                >
+                      <div className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-xl bg-slate-200/70 text-[10px] sm:text-[11px] font-bold overflow-x-auto no-scrollbar mx-auto xs:mx-0">
+                        {[
+                          { id: 'mac-story', label: 'Overview' },
+                          { id: 'mac-id-card', label: 'ID Pass', mobileOnly: true },
+                          { id: 'mac-academics', label: 'Academics' },
+                          { id: 'mac-registry', label: 'Personal' },
+                        ].map((tab) => {
+                          const active = activeTab === tab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => scrollInsideMac(tab.id)}
+                              className={`${tab.mobileOnly ? 'lg:hidden' : ''} px-2.5 sm:px-3 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                                active
+                                  ? 'bg-white text-slate-950 shadow-xs'
+                                  : 'text-slate-600 hover:text-slate-950'
+                              }`}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Crisp Scrollable Display Content */}
+                    <div
+                      ref={screenScrollRef}
+                      onScroll={(e) => {
+                        const top = e.currentTarget.scrollTop;
+                        if (top > 24 && !hasScrolledScreen) setHasScrolledScreen(true);
+                        const nextTab = top < 220 ? 'mac-story' : top < 470 ? 'mac-academics' : 'mac-registry';
+                        if (nextTab !== activeTabRef.current) {
+                          activeTabRef.current = nextTab;
+                          setActiveTab(nextTab);
+                        }
+                      }}
+                      className="h-[280px] sm:h-[430px] lg:h-[510px] overflow-y-auto overscroll-contain touch-pan-y pointer-events-auto macbook-scroll bg-[#F8FAFC] px-3.5 sm:px-8 lg:px-10 py-4 sm:py-8 space-y-6 sm:space-y-8 text-slate-900 relative"
+                    >
                   {/* ── SECTION 1: Executive Overview + Story/Mission/Values + Hanging ID Card ── */}
                   <div
                     id="mac-story"
@@ -628,7 +913,7 @@ const About = () => {
                       id="mac-id-card"
                       className="lg:col-span-5 rounded-2xl bg-gradient-to-b from-slate-100/80 to-blue-50/50 border border-slate-200 px-3 sm:px-4 pb-4 pt-0 flex flex-col items-center justify-center shadow-xs overflow-hidden"
                     >
-                      <HangingIdCard />
+                      <HangingIdCard readyToDrop={idCardReady} />
                     </div>
                   </div>
 
@@ -812,28 +1097,86 @@ const About = () => {
                     <FiChevronDown className="w-3.5 h-3.5 animate-bounce" />
                   </button>
                 )}
-              </motion.div>
+                  </motion.div>
 
-              {/* Bottom Black Chin with Crisp Silver Wordmark */}
-              <div className="pt-1.5 sm:pt-3 pb-0.5 text-center">
-                <span
-                  className="text-[9.5px] sm:text-xs font-semibold tracking-wide select-none"
-                  style={{ color: '#CBD5E1' }}
-                >
-                  MacBook Pro
+                  {/* Bottom Black Chin with Crisp Silver Wordmark */}
+                  <div className="pt-1.5 sm:pt-3 pb-0.5 text-center">
+                    <span
+                      className="text-[9.5px] sm:text-xs font-semibold tracking-wide select-none"
+                      style={{ color: '#CBD5E1' }}
+                    >
+                      MacBook Pro
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* ── BACK LID ALUMINUM SHELL WITH APPLE EMBLEM (Matches Lower Base Shell 1:1) ── */}
+              <div
+                style={{
+                  backfaceVisibility: 'hidden',
+                  transform: 'rotateY(180deg) translateZ(5px)',
+                  background: 'linear-gradient(145deg, #F1F5F9 0%, #CBD5E1 48%, #94A3B8 100%)',
+                }}
+                className="pointer-events-none absolute inset-0 rounded-t-[16px] sm:rounded-t-[30px] rounded-b-[4px] sm:rounded-b-[6px] border border-slate-400/80 shadow-md flex flex-col items-center justify-center overflow-hidden"
+              >
+                {/* Brushed aluminum sheen */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-45"
+                  style={{
+                    background: 'linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 48%, transparent 72%)',
+                  }}
+                />
+                {/* Classic Mirror-Dark Apple Mark */}
+                <svg className="w-12 h-14 sm:w-20 sm:h-24 text-slate-800/80 drop-shadow-sm relative z-10" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                  <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+                </svg>
+                <span className="mt-4 text-[10px] font-mono font-bold tracking-[0.25em] uppercase text-slate-700/60 relative z-10">
+                  Release to settle · Sayantan Edition
                 </span>
               </div>
-            </div>
-          </motion.div>
 
-          {/* Unibody Silver Aluminum Base Lip + Thumb-Notch */}
-          <motion.div
-            style={{ opacity: baseOpacity }}
-            className="relative mx-auto w-full h-2.5 sm:h-4 rounded-b-lg sm:rounded-b-2xl bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.3)] border-t border-white/70"
-          >
-            <div className="mx-auto w-14 sm:w-28 h-1 sm:h-2 rounded-b-md sm:rounded-b-lg bg-gradient-to-b from-[#94A3B8] to-[#CBD5E1] shadow-inner" />
+              {/* ── 3D ALUMINUM LID SIDE & TOP THICKNESS EDGES (10px slab matching deck edges) ── */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 sm:top-6 bottom-1 -left-[5px] w-[10px] bg-gradient-to-r from-slate-300 to-slate-400 border-y border-slate-400"
+                style={{ transform: 'rotateY(-90deg)' }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 sm:top-6 bottom-1 -right-[5px] w-[10px] bg-gradient-to-r from-slate-400 to-slate-300 border-y border-slate-400"
+                style={{ transform: 'rotateY(90deg)' }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3 right-3 sm:left-6 sm:right-6 -top-[5px] h-[10px] bg-gradient-to-b from-slate-200 to-slate-400 border-x border-slate-400"
+                style={{ transform: 'rotateX(90deg)' }}
+              />
+            </motion.div>
+
+            {/* ── UNIFIED ANODIZED HINGE BARREL (Bridges Upper Lid & Lower Base Seamlessly) ── */}
+            <div
+              aria-hidden="true"
+              className="absolute top-full left-1/2 -translate-x-1/2 -mt-[5px] w-[78%] h-[10px] rounded-full bg-gradient-to-b from-slate-600 via-slate-900 to-slate-700 shadow-md pointer-events-none"
+              style={{ transform: 'translateX(-50%) translateZ(0px)' }}
+            />
+
+            {/* ── LOWER 3D ALUMINUM KEYBOARD DECK BASE (Exact Same Size & Corners as Upper Lid!) ── */}
+            <div className="absolute top-full left-0 right-0 h-full" style={{ transformStyle: 'preserve-3d' }}>
+              <MacBookKeyboardDeck />
+            </div>
+
+            {/* Ground Desk Shadow below 3D MacBook */}
+            <div
+              aria-hidden="true"
+              className="absolute top-full left-1/2 -translate-x-1/2 mt-[96px] sm:mt-[150px] lg:mt-[182px] w-[88%] h-8 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(ellipse at center, rgba(15,23,42,0.20) 0%, transparent 72%)',
+              }}
+            />
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
