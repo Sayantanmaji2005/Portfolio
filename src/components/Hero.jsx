@@ -118,13 +118,7 @@ const SpiderManNameBackdrop = ({ gradId = 'spideyWhiteGrad' }) => (
 const Hero = () => {
   const scannerStageRef = useRef(null);
   const hangRef = useRef(null);
-  const touchScannerRef = useRef({
-    active: false,
-    startX: 0,
-    startY: 0,
-    moved: false,
-    wasOpen: false,
-  });
+  const touchScannerActiveRef = useRef(false);
   const [hasScanned, setHasScanned] = useState(false);
 
   // Slow pendulum physics for Hanging Spider-Man (reacts gently when cursor comes near)
@@ -199,53 +193,33 @@ const Hero = () => {
   };
 
   const handleScannerPointerDown = (e) => {
-    if (e.pointerType === 'touch') {
-      touchScannerRef.current = {
-        active: true,
-        startX: e.clientX,
-        startY: e.clientY,
-        moved: false,
-        wasOpen: scanR.get() > 10,
-      };
+    if (e.pointerType !== 'mouse') {
+      touchScannerActiveRef.current = true;
       e.currentTarget.setPointerCapture?.(e.pointerId);
     }
     setScannerAtClientPoint(e.clientX, e.clientY);
   };
 
   const handleScannerPointerMove = (e) => {
-    if (e.pointerType === 'touch') {
-      const state = touchScannerRef.current;
-      if (!state.active) return;
-      if (!state.moved && Math.hypot(e.clientX - state.startX, e.clientY - state.startY) > 6) {
-        state.moved = true;
-      }
-      setScannerAtClientPoint(e.clientX, e.clientY);
-      return;
-    }
+    if (e.pointerType !== 'mouse' && !touchScannerActiveRef.current) return;
     setScannerAtClientPoint(e.clientX, e.clientY);
   };
 
   const handleScannerPointerUp = (e) => {
-    if (e.pointerType !== 'touch') return;
-    const state = touchScannerRef.current;
-    if (!state.active) return;
-    state.active = false;
-    e.currentTarget.releasePointerCapture?.(e.pointerId);
-    if (!state.moved && state.wasOpen) {
+    if (e.pointerType !== 'mouse') {
+      touchScannerActiveRef.current = false;
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
       scanR.set(0);
     }
   };
 
-  const handleScannerPointerCancel = (e) => {
-    if (e.pointerType === 'touch') {
-      touchScannerRef.current.active = false;
-      return;
-    }
+  const handleScannerPointerCancel = () => {
+    touchScannerActiveRef.current = false;
     scanR.set(0);
   };
 
-  const handleScannerPointerLeave = (e) => {
-    if (e.pointerType === 'touch') return;
+  const handleScannerPointerLeave = () => {
+    touchScannerActiveRef.current = false;
     scanR.set(0);
   };
 
