@@ -313,8 +313,8 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* ── STATIC TOP-LEFT CORNER BRAND BADGE (Compact, Centered Navbar Safe) ── */}
-      <div className="pointer-events-none select-none absolute top-[62px] sm:top-[70px] lg:top-2.5 left-3 sm:left-5 lg:left-4 xl:left-6 z-20 w-[140px] sm:w-[175px] lg:w-[clamp(135px,13vw,205px)]">
+      {/* ── DESKTOP TOP-LEFT CORNER BRAND BADGE (Mobile uses in-flow badge below navbar so zero overlap) ── */}
+      <div className="hidden lg:block pointer-events-none select-none absolute lg:top-2.5 left-4 xl:left-6 z-20 w-[clamp(135px,13vw,205px)]">
         <img
           src="/spidey-x-sayantan-logo.png"
           alt="Marvel Studios Spider-Man x Sayantan"
@@ -404,7 +404,17 @@ const Hero = () => {
         </div>
 
         {/* ── RIGHT COLUMN: 2D Spider-Man Black / Blue / Red Theme + Semi-Handwritten Typography ── */}
-        <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center items-start space-y-5 text-left z-20 self-center pb-8 lg:pb-16 pt-4 lg:pt-0 text-black">
+        <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center items-start space-y-4 sm:space-y-5 text-left z-20 self-center pb-8 lg:pb-16 pt-2 lg:pt-0 text-black">
+
+          {/* Mobile / Tablet In-Flow Brand Badge (Sits cleanly below navbar without colliding with avatar) */}
+          <div className="lg:hidden pointer-events-none select-none w-[155px] sm:w-[180px] mb-1">
+            <img
+              src="/spidey-x-sayantan-logo.png"
+              alt="Marvel Studios Spider-Man x Sayantan"
+              draggable={false}
+              className="w-full h-auto object-contain drop-shadow-[0_6px_14px_rgba(9,11,16,0.16)]"
+            />
+          </div>
 
           {/* Avatar & Available badge (Crisp Black + Red + Blue 2D Theme) */}
           <motion.div

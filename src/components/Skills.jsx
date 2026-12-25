@@ -406,6 +406,16 @@ const THROW_MESSAGES = ['Nice throw.', 'It always comes back.', 'Gravity: option
 const normalizeText = (str) =>
   (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+const getContrastColor = (hex) => {
+  const clean = (hex || '#FFFFFF').replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  const r = parseInt(full.slice(0, 2), 16) || 0;
+  const g = parseInt(full.slice(2, 4), 16) || 0;
+  const b = parseInt(full.slice(4, 6), 16) || 0;
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness > 150 ? '#090B10' : '#FFFFFF';
+};
+
 /* Build evenly arc-length parameterized superellipse ring (exponent 0.5) */
 function buildSuperellipseLUT(rx, ry, cx, cy, samples = 720) {
   const raw = [];
@@ -1467,7 +1477,11 @@ const Skills = () => {
           ))}
 
           {/* 18 CSS-3D Hardcover Skill Books */}
-          {skillsCatalog.map((b, i) => (
+          {skillsCatalog.map((b, i) => {
+            const spineInk = getContrastColor(b.spineBg);
+            const endpaperInk = getContrastColor(b.endpaperBg);
+            const endpaperIsDark = endpaperInk === '#FFFFFF';
+            return (
             <div
               key={b.id}
               ref={(el) => (bookElRefs.current[i] = el)}
@@ -1508,12 +1522,13 @@ const Skills = () => {
                     left: `${-D / 2}px`,
                     background: `linear-gradient(90deg, rgba(255,255,255,0.22), ${b.spineBg}, rgba(0,0,0,0.25))`,
                     backgroundColor: b.spineBg,
+                    color: spineInk,
                     transform: 'rotateY(-90deg)',
                     transformOrigin: 'center',
                   }}
                 >
                   <span
-                    className="text-[7px] font-mono font-bold text-white/80 uppercase tracking-widest whitespace-nowrap"
+                    className="text-[7px] font-mono font-bold uppercase tracking-widest whitespace-nowrap"
                     style={{ writingMode: 'vertical-rl' }}
                   >
                     {b.name}
@@ -1556,29 +1571,35 @@ const Skills = () => {
 
                 {/* FIRST INNER PAGE (Visible when front cover opens in Focus View!) */}
                 <div
-                  className="absolute inset-[2px] rounded-r-[3px] bg-[#FBF8F1] text-[#141414] p-2.5 flex flex-col justify-between overflow-hidden border-l border-black/15"
+                  className="absolute inset-[2px] rounded-r-[3px] bg-[#FFFDF8] text-[#090B10] p-2.5 flex flex-col justify-between overflow-hidden border-l border-black/25"
                   style={{
                     transform: `translateZ(${D / 2 - 1.5}px)`,
-                    boxShadow: 'inset 10px 0 18px -10px rgba(0,0,0,0.28)',
+                    boxShadow: 'inset 10px 0 18px -10px rgba(0,0,0,0.22)',
                   }}
                 >
                   <div>
-                    <div className="text-[6.5px] font-mono uppercase tracking-widest text-[#86827A] font-bold">
+                    <div className="text-[7px] font-mono uppercase tracking-wider text-[#DC2626] font-extrabold">
                       {b.category} · {b.proficiency}%
                     </div>
                     <div
-                      className="text-[11px] font-black leading-tight mt-1"
+                      className="text-[11.5px] font-black leading-tight mt-0.5 text-[#090B10]"
                       style={{ fontFamily: 'Syne, sans-serif' }}
                     >
                       {b.name}
                     </div>
-                    <p className="text-[7px] leading-snug text-[#555] mt-1.5 line-clamp-4">
+                    <div className="mt-1 h-[2px] w-full rounded-full bg-slate-200 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#1D4ED8]"
+                        style={{ width: `${b.proficiency}%` }}
+                      />
+                    </div>
+                    <p className="text-[7.3px] leading-[1.35] font-semibold text-[#111827] mt-1.5 line-clamp-5">
                       {b.note}
                     </p>
                   </div>
-                  <div className="border-t border-black/10 pt-1 flex items-center justify-between text-[6.5px] font-mono text-[#86827A]">
-                    <span>{b.author}</span>
-                    <span>{b.year}</span>
+                  <div className="border-t border-[#090B10]/25 pt-1 flex items-center justify-between text-[6.8px] font-mono font-bold text-[#090B10]">
+                    <span className="truncate pr-1">{b.author}</span>
+                    <span className="shrink-0">{b.year}</span>
                   </div>
                 </div>
 
@@ -1621,7 +1642,7 @@ const Skills = () => {
                     />
 
                     {/* Top Meta */}
-                    <div className="flex items-center justify-between text-[7.5px] sm:text-[8px] font-mono font-bold opacity-80 pl-1">
+                    <div className="flex items-center justify-between text-[7.5px] sm:text-[8px] font-mono font-extrabold opacity-95 pl-1">
                       <span className="uppercase tracking-wider truncate">{b.category}</span>
                       <span>{b.proficiency}%</span>
                     </div>
@@ -1629,7 +1650,7 @@ const Skills = () => {
                     {/* Center Emblem Icon */}
                     <div className="flex items-center justify-center my-auto">
                       <div
-                        className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-2xl sm:text-3xl shadow-sm border border-current/15"
+                        className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-2xl sm:text-3xl shadow-sm border border-current/25"
                         style={{ color: b.accent }}
                       >
                         {b.icon}
@@ -1644,7 +1665,7 @@ const Skills = () => {
                       >
                         {b.name}
                       </div>
-                      <div className="text-[7.5px] font-mono opacity-75 truncate mt-0.5">
+                      <div className="text-[7.5px] font-mono font-semibold opacity-90 truncate mt-0.5">
                         {b.author}
                       </div>
                     </div>
@@ -1652,25 +1673,42 @@ const Skills = () => {
 
                   {/* Inside Endpaper (Visible on reverse side when cover opens) */}
                   <div
-                    className="absolute inset-0 rounded-[5px_2px_2px_5px] p-3 flex flex-col justify-between"
+                    className="absolute inset-0 rounded-[5px_2px_2px_5px] p-2.5 flex flex-col justify-between border-r border-black/20"
                     style={{
                       backgroundColor: b.endpaperBg,
+                      color: endpaperInk,
                       transform: 'rotateY(180deg)',
                       backfaceVisibility: 'hidden',
-                      boxShadow: 'inset -10px 0 18px -10px rgba(0,0,0,0.25)',
+                      boxShadow: 'inset -10px 0 18px -10px rgba(0,0,0,0.22)',
                     }}
                   >
-                    <span className="text-[7px] font-mono uppercase tracking-widest opacity-55 text-current">
+                    <span className="text-[6.8px] font-mono font-extrabold uppercase tracking-wider">
                       Sayantan Maji · Folio
                     </span>
-                    <span className="text-[8px] font-mono font-bold opacity-60">
-                      {b.level} · {b.year}
-                    </span>
+
+                    <div
+                      className="my-auto mx-auto w-full rounded-lg p-2 flex flex-col items-center text-center gap-1 border"
+                      style={{
+                        backgroundColor: endpaperIsDark ? 'rgba(255,255,255,0.1)' : 'rgba(9,11,16,0.06)',
+                        borderColor: endpaperIsDark ? 'rgba(255,255,255,0.28)' : 'rgba(9,11,16,0.22)',
+                      }}
+                    >
+                      <span className="text-xl sm:text-2xl">{b.icon}</span>
+                      <span className="text-[6.5px] font-mono font-extrabold uppercase tracking-wide leading-tight line-clamp-2">
+                        {b.appliedIn}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[7.5px] font-mono font-extrabold pt-1 border-t border-current/25">
+                      <span>{b.level}</span>
+                      <span>{b.year}</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Floating Cursor Tooltip */}
@@ -1698,8 +1736,8 @@ const Skills = () => {
             </button>
 
             {/* Right / Bottom Editorial Focus Panel */}
-            <div className="pointer-events-auto w-full md:w-[46%] mt-auto md:mt-0 mb-14 md:mb-0 p-5 sm:p-7 rounded-3xl bg-[#FBFAF6]/95 dark:bg-slate-900/95 backdrop-blur-xl border border-[#141414]/10 dark:border-white/15 shadow-2xl space-y-3.5 max-h-[54%] md:max-h-[82%] overflow-y-auto">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-blue-700 dark:text-sky-400">
+            <div className="pointer-events-auto w-full md:w-[46%] mt-auto md:mt-0 mb-14 md:mb-0 p-5 sm:p-7 rounded-3xl bg-white/95 backdrop-blur-xl border-[1.5px] border-[#090B10] shadow-[5px_5px_0px_#090B10] space-y-3.5 max-h-[54%] md:max-h-[82%] overflow-y-auto">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">
                 {focusedBook.category} · {focusedBook.year}
               </div>
 

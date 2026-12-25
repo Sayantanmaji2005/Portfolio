@@ -146,6 +146,7 @@ const HangingIdCard = ({ readyToDrop = true }) => {
             whileDrag={{ scale: 1.03, cursor: 'grabbing' }}
             whileHover={{ scale: 1.015 }}
             onDoubleClick={() => setIsFlipped((f) => !f)}
+            data-no-orbit="true"
             style={{
               x: dragX,
               y: dragY,
@@ -155,7 +156,7 @@ const HangingIdCard = ({ readyToDrop = true }) => {
               transformStyle: 'preserve-3d',
               willChange: 'transform',
             }}
-            className="relative cursor-grab"
+            className="relative cursor-grab touch-none"
           >
             {/* Ambient Cast Drop Shadow (Zero GPU blur overhead) */}
             <div
@@ -598,7 +599,16 @@ const About = () => {
   const [hasScrolledScreen, setHasScrolledScreen] = useState(false);
   const [activeTab, setActiveTab] = useState('mac-story');
   const [idCardReady, setIdCardReady] = useState(false);
-  const orbitDragRef = useRef({ active: false, lastX: 0, lastY: 0, totalMoved: 0 });
+  const orbitDragRef = useRef({
+    active: false,
+    pendingScreenDrag: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    totalMoved: 0,
+  });
 
   // Scroll-Triggered 5-Second Lid Opening Progress (0 = Closed Clamshell, 1 = Open Upright)
   const lidOpenProgress = useMotionValue(0);
@@ -667,35 +677,64 @@ const About = () => {
   }, [isMacInView]);
 
   const handleStagePointerDown = (e) => {
-    // Allow inner screen scrolling, tab clicks, and ID card dragging without hijacking pointer
-    if (e.target.closest('[data-no-orbit="true"]')) {
+    // Allow button/tab clicks and draggable ID card without hijacking pointer
+    if (e.target.closest('button, a, input, [data-no-orbit="true"]')) {
       return;
     }
+    const insideScreen = Boolean(e.target.closest('[data-mac-screen="true"]'));
     isUserInteractingRef.current = true;
     activeOpenControlsRef.current.slice(1).forEach((ctrl) => ctrl?.stop?.());
-    orbitDragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY, totalMoved: 0 };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    orbitDragRef.current = {
+      active: !insideScreen,
+      pendingScreenDrag: insideScreen,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      totalMoved: 0,
+    };
+    if (!insideScreen) {
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
   };
 
   const handleStagePointerMove = (e) => {
-    if (!orbitDragRef.current.active) return;
-    const dx = e.clientX - orbitDragRef.current.lastX;
-    const dy = e.clientY - orbitDragRef.current.lastY;
-    orbitDragRef.current.lastX = e.clientX;
-    orbitDragRef.current.lastY = e.clientY;
-    orbitDragRef.current.totalMoved += Math.abs(dx) + Math.abs(dy);
+    const drag = orbitDragRef.current;
+    if (drag.pendingScreenDrag) {
+      const adx = Math.abs(e.clientX - drag.startX);
+      const ady = Math.abs(e.clientY - drag.startY);
+      if (adx > 8 && adx > ady * 1.2) {
+        drag.pendingScreenDrag = false;
+        drag.active = true;
+        drag.lastX = e.clientX;
+        drag.lastY = e.clientY;
+        e.currentTarget.setPointerCapture?.(drag.pointerId);
+      } else if (ady > 8) {
+        drag.pendingScreenDrag = false;
+      }
+      return;
+    }
+    if (!drag.active) return;
+    const dx = e.clientX - drag.lastX;
+    const dy = e.clientY - drag.lastY;
+    drag.lastX = e.clientX;
+    drag.lastY = e.clientY;
+    drag.totalMoved += Math.abs(dx) + Math.abs(dy);
 
     // 1:1 direct GPU rotation while dragging
-    const nextY = orbitY.get() + dx * 0.52;
-    const nextX = Math.max(-42, Math.min(42, orbitX.get() - dy * 0.4));
+    const nextY = orbitY.get() + dx * 0.56;
+    const nextX = Math.max(-42, Math.min(42, orbitX.get() - dy * 0.42));
     orbitY.set(nextY);
     orbitX.set(nextX);
   };
 
   const handleStagePointerUp = (e) => {
-    if (!orbitDragRef.current.active) return;
-    const moved = orbitDragRef.current.totalMoved;
-    orbitDragRef.current.active = false;
+    const drag = orbitDragRef.current;
+    drag.pendingScreenDrag = false;
+    if (!drag.active) return;
+    const moved = drag.totalMoved;
+    drag.active = false;
     e.currentTarget.releasePointerCapture?.(e.pointerId);
 
     // Spring smoothly back to resting front pose when released
@@ -799,7 +838,7 @@ const About = () => {
               transformStyle: 'preserve-3d',
               willChange: 'transform',
             }}
-            className="mx-auto w-[96%] sm:w-[92%] max-w-[980px] relative"
+            className="mx-auto w-[96%] sm:w-[92%] max-w-[980px] relative touch-none"
           >
             {/* MacBook Lid Assembly (10px Real 3D Slab matching exact footprint & corner styling of lower deck) */}
             <motion.div
@@ -829,7 +868,6 @@ const About = () => {
 
                   {/* ── CRISP HIGH-CONTRAST LIGHT MACBOOK DISPLAY ── */}
                   <motion.div
-                    data-no-orbit="true"
                     style={{ opacity: screenOpacity }}
                     className="relative rounded-md sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner cursor-auto select-text"
                   >
@@ -895,6 +933,7 @@ const About = () => {
                     {/* Crisp Scrollable Display Content */}
                     <div
                       ref={screenScrollRef}
+                      data-mac-screen="true"
                       onScroll={(e) => {
                         const top = e.currentTarget.scrollTop;
                         if (top > 24 && !hasScrolledScreen) setHasScrolledScreen(true);
