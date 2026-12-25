@@ -118,6 +118,13 @@ const SpiderManNameBackdrop = ({ gradId = 'spideyWhiteGrad' }) => (
 const Hero = () => {
   const scannerStageRef = useRef(null);
   const hangRef = useRef(null);
+  const touchScannerRef = useRef({
+    active: false,
+    startX: 0,
+    startY: 0,
+    moved: false,
+    wasOpen: false,
+  });
   const [hasScanned, setHasScanned] = useState(false);
 
   // Slow pendulum physics for Hanging Spider-Man (reacts gently when cursor comes near)
@@ -178,23 +185,67 @@ const Hero = () => {
   const reticleScale = useTransform(smoothR, (r) => r / (reticleSize / 2));
   const reticleOpacity = useTransform(smoothR, [0, 12], [0, 1]);
 
-  const updateScannerPos = (e) => {
-    if (e.pointerType === 'touch' && e.type !== 'pointerdown') return;
+  const setScannerAtClientPoint = (clientX, clientY) => {
     const el = scannerStageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const radius = window.innerWidth < 640 ? 84 : 116;
-    if (e.pointerType === 'touch' && scanR.get() > 10) {
-      scanR.set(0);
-      return;
-    }
-    scanX.set(e.clientX - rect.left);
-    scanY.set(e.clientY - rect.top);
+    const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+    const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+    scanX.set(x);
+    scanY.set(y);
     scanR.set(radius);
     if (!hasScanned) setHasScanned(true);
   };
 
-  const hideScanner = () => {
+  const handleScannerPointerDown = (e) => {
+    if (e.pointerType === 'touch') {
+      touchScannerRef.current = {
+        active: true,
+        startX: e.clientX,
+        startY: e.clientY,
+        moved: false,
+        wasOpen: scanR.get() > 10,
+      };
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+    setScannerAtClientPoint(e.clientX, e.clientY);
+  };
+
+  const handleScannerPointerMove = (e) => {
+    if (e.pointerType === 'touch') {
+      const state = touchScannerRef.current;
+      if (!state.active) return;
+      if (!state.moved && Math.hypot(e.clientX - state.startX, e.clientY - state.startY) > 6) {
+        state.moved = true;
+      }
+      setScannerAtClientPoint(e.clientX, e.clientY);
+      return;
+    }
+    setScannerAtClientPoint(e.clientX, e.clientY);
+  };
+
+  const handleScannerPointerUp = (e) => {
+    if (e.pointerType !== 'touch') return;
+    const state = touchScannerRef.current;
+    if (!state.active) return;
+    state.active = false;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    if (!state.moved && state.wasOpen) {
+      scanR.set(0);
+    }
+  };
+
+  const handleScannerPointerCancel = (e) => {
+    if (e.pointerType === 'touch') {
+      touchScannerRef.current.active = false;
+      return;
+    }
+    scanR.set(0);
+  };
+
+  const handleScannerPointerLeave = (e) => {
+    if (e.pointerType === 'touch') return;
     scanR.set(0);
   };
 
@@ -330,22 +381,23 @@ const Hero = () => {
         <div className="lg:col-span-6 order-2 lg:order-1 flex items-end justify-center lg:justify-start pt-0">
           <motion.div
             ref={scannerStageRef}
-            onPointerEnter={updateScannerPos}
-            onPointerMove={updateScannerPos}
-            onPointerDown={updateScannerPos}
-            onPointerCancel={hideScanner}
-            onPointerLeave={hideScanner}
+            onPointerEnter={handleScannerPointerMove}
+            onPointerMove={handleScannerPointerMove}
+            onPointerDown={handleScannerPointerDown}
+            onPointerUp={handleScannerPointerUp}
+            onPointerCancel={handleScannerPointerCancel}
+            onPointerLeave={handleScannerPointerLeave}
             initial={{ opacity: 0, y: 36, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: 'bottom center', willChange: 'transform, opacity' }}
-            className="relative w-[345px] sm:w-[460px] lg:w-[520px] xl:w-[580px] max-h-[82svh] aspect-[680/930] select-none sm:cursor-none touch-pan-y"
+            className="relative w-[345px] sm:w-[460px] lg:w-[520px] xl:w-[580px] max-h-[82svh] aspect-[680/930] select-none sm:cursor-none touch-none"
           >
-            {/* Subtle bottom hint pill (fades away once user moves cursor onto Spider-Man) */}
+            {/* Subtle bottom hint pill (fades away once user moves cursor or drags onto Spider-Man) */}
             {!hasScanned && (
               <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10.5px] font-medium text-slate-700 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-                <span>Move cursor to reveal</span>
+                <span>Move cursor or drag to reveal</span>
               </div>
             )}
 
