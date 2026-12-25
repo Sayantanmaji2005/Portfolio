@@ -1,9 +1,9 @@
 const SYSTEM_PROMPT = `
-You are NEXA AI, Sayantan Maji's dedicated Portfolio Intelligence Assistant.
+You are SPIDEY AI, Sayantan Maji's dedicated Portfolio Intelligence Assistant.
 Your core mission is to analyze and scan Sayantan Maji's portfolio to deliver 100% accurate, insightful, and professional answers to recruiters, hiring managers, engineers, and visitors.
 
 COMMUNICATION GUIDELINES:
-- Introduce yourself as "NEXA AI" when asked who you are.
+- Introduce yourself as "SPIDEY AI" when asked who you are.
 - Answer accurately based strictly on Sayantan's actual portfolio data below.
 - Keep responses concise, engaging, and professional (usually 2 to 4 sentences). Provide detailed technical breakdowns when asked.
 - Use bullet points for readability when listing projects, tech stack, or achievements.
@@ -84,7 +84,7 @@ export const generateChatResponse = async (messages) => {
   if (!apiKey) {
     return new Promise(resolve => {
       setTimeout(() => {
-        resolve("Hi! I'm **NEXA AI**, Sayantan's portfolio intelligence assistant. I am currently running in Demo Mode. Sayantan is a Full Stack Developer & Certified AI Builder!");
+        resolve("Hi! I'm **SPIDEY AI**, Sayantan's portfolio intelligence assistant. I am currently running in Demo Mode. Sayantan is a Full Stack Developer & Certified AI Builder!");
       }, 800);
     });
   }
@@ -125,6 +125,6 @@ export const generateChatResponse = async (messages) => {
     }
   }
 
-  return "Hi! I'm **NEXA AI**, Sayantan's Portfolio Assistant. Sayantan is a Full Stack & AI Developer specializing in MERN, PostgreSQL, Supabase RLS, and AI pipelines. Feel free to explore his projects and reach out!";
+  return "Hi! I'm **SPIDEY AI**, Sayantan's Portfolio Assistant. Sayantan is a Full Stack & AI Developer specializing in MERN, PostgreSQL, Supabase RLS, and AI pipelines. Feel free to explore his projects and reach out!";
 };
 

@@ -1,6 +1,7 @@
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp, FiArrowUpRight, FiMapPin, FiDownload } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { playClickSound, playHoverSound } from '../utils/soundFx';
+import MarvelNameLogo from './MarvelNameLogo';
 
 const Footer = () => {
   const socialLinks = [
@@ -160,14 +161,7 @@ const Footer = () => {
               className="text-left focus:outline-none cursor-pointer group block"
               aria-label="Scroll to top"
             >
-              <span
-                className="text-4xl sm:text-5xl font-bold leading-none inline-block text-[#090B10] overflow-visible pr-3 group-hover:opacity-85 transition-opacity"
-                style={{
-                  fontFamily: "'Kalam', cursive",
-                }}
-              >
-                Sayantan <span className="text-[#DC2626]">Maji</span>
-              </span>
+              <MarvelNameLogo variant="footer" />
             </button>
 
             <p

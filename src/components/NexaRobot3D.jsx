@@ -37,7 +37,7 @@ const NexaRobot3D = ({ isHovered = false, triggerSpinKey = 0, className = '' }) 
     } catch {
       const img = document.createElement('img');
       img.src = '/chatbot-icon.png';
-      img.alt = 'NEXA AI';
+      img.alt = 'SPIDEY AI';
       img.className = 'w-full h-full object-cover rounded-full';
       host.appendChild(img);
       return () => {

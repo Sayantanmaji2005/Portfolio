@@ -11,7 +11,7 @@ const Chatbot = () => {
   const [isBtnHovered, setIsBtnHovered] = useState(false);
   const [spinKey, setSpinKey] = useState(0);
   const [messages, setMessages] = useState([
-    { text: "Hi! I'm **NEXA AI**, Sayantan's dedicated Portfolio Intelligence Assistant. Ask me anything about his projects, architecture, tech stack, certifications, or experience!", isAi: true }
+    { text: "Hi! I'm **SPIDEY AI**, Sayantan's dedicated Portfolio Intelligence Assistant. Ask me anything about his projects, architecture, tech stack, certifications, or experience!", isAi: true }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -87,20 +87,23 @@ const Chatbot = () => {
         }}
         className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 w-14 h-14 sm:w-[64px] sm:h-[64px] flex items-center justify-center z-[100] overflow-visible group cursor-pointer hover:scale-105 active:scale-95 transition-transform bg-transparent border-0"
         style={{ padding: 0, filter: 'drop-shadow(0 8px 18px rgba(15, 23, 42, 0.22))' }}
-        aria-label="Toggle NEXA AI Assistant"
+        aria-label="Toggle SPIDEY AI Assistant"
       >
-        {/* 3D NEXA Robot floating directly without outer circle box */}
+        {/* 3D Spidey AI Robot floating directly without outer circle box */}
         <div className="relative w-full h-full flex items-center justify-center">
           <NexaRobot3D isHovered={isBtnHovered} triggerSpinKey={spinKey} />
         </div>
 
         {/* Hover label pill */}
         <span
-          className="hidden sm:inline-flex items-center gap-1.5 absolute right-full mr-2.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#090B10] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap"
-          style={{ fontFamily: "'Kalam', cursive" }}
+          className="hidden sm:inline-flex items-center gap-1.5 absolute right-full mr-2.5 px-3.5 py-1 rounded-full text-[15px] tracking-[0.06em] bg-white text-[#090B10] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap"
+          style={{ fontFamily: "'Bangers', 'Anton', cursive" }}
         >
           <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
-          NEXA AI
+          <span>
+            <span className="text-[#DC2626]">SPIDEY</span>{' '}
+            <span className="text-[#1D4ED8]">AI</span>
+          </span>
         </span>
 
         {/* Unread badge */}
@@ -140,8 +143,12 @@ const Chatbot = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h4 className="text-base font-bold text-[#090B10] tracking-tight" style={{ fontFamily: "'Kalam', cursive" }}>
-                      NEXA AI
+                    <h4
+                      className="text-[22px] leading-none tracking-[0.06em]"
+                      style={{ fontFamily: "'Bangers', 'Anton', cursive" }}
+                    >
+                      <span className="text-[#DC2626]">SPIDEY</span>{' '}
+                      <span className="text-[#1D4ED8]">AI</span>
                     </h4>
                     <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-50 text-[#1D4ED8] border border-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>
                       v2.0
@@ -220,7 +227,7 @@ const Chatbot = () => {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask NEXA about Sayantan..."
+                placeholder="Ask Spidey AI about Sayantan..."
                 className="flex-1 bg-[#F8FAFC] border-[1.5px] border-[#090B10] rounded-xl outline-none text-sm px-3.5 py-2 transition-colors focus:border-[#1D4ED8] text-[#090B10]"
                 style={{ fontFamily: "'Kalam', cursive" }}
               />

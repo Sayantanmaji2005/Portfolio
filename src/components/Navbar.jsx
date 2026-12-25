@@ -19,6 +19,7 @@ import {
 } from 'react-icons/fi';
 import useSoundEffects from '../hooks/useSoundEffects';
 import useVisitorCount from '../hooks/useVisitorCount';
+import MarvelNameLogo from './MarvelNameLogo';
 
 const primaryLinks = [
   { id: 'about', label: 'About', icon: FiUser },
@@ -169,23 +170,15 @@ const Navbar = () => {
             backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.96)',
           }}
         >
-          {/* Left: Spider-Man 2D Semi-Handwritten Signature Wordmark */}
+          {/* Left: Marvel-Style SAYANTAN | MAJI Brand Mark */}
           <button
             type="button"
             onClick={() => scrollToSection('home')}
             onMouseEnter={playHover}
-            className="cursor-pointer focus:outline-none shrink-0 group text-left py-0.5"
+            className="cursor-pointer focus:outline-none shrink-0 group text-left py-0.5 flex items-center"
             aria-label="Scroll to top"
           >
-            <span
-              className="text-[22px] sm:text-[24px] xl:text-[26px] font-bold tracking-[-0.015em] text-[#090B10] group-hover:opacity-85 transition-opacity leading-none block pr-1"
-              style={{ fontFamily: "'Kalam', cursive" }}
-            >
-              Sayantan{' '}
-              <span className="text-[#DC2626] pr-1">
-                Maji
-              </span>
-            </span>
+            <MarvelNameLogo variant="nav" />
           </button>
 
           {/* Center: Bold 2D Capsule Navigation Links (Desktop lg+) */}

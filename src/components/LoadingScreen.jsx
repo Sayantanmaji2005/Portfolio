@@ -2,21 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 
-const LETTERS = [
-  { ch: 'S', blue: true, step: 0 },
-  { ch: 'a', blue: true, step: 1 },
-  { ch: 'y', blue: true, step: 2 },
-  { ch: 'a', blue: true, step: 3 },
-  { ch: 'n', blue: true, step: 4 },
-  { ch: 't', blue: true, step: 5 },
-  { ch: 'a', blue: true, step: 6 },
-  { ch: 'n', blue: true, step: 7 },
-  { ch: ' ', blue: false, step: 8 },
-  { ch: 'M', blue: false, step: 8 },
-  { ch: 'a', blue: false, step: 9 },
-  { ch: 'j', blue: false, step: 10 },
-  { ch: 'i', blue: false, step: 11 },
-];
+const SAYANTAN_CHARS = ['S', 'A', 'Y', 'A', 'N', 'T', 'A', 'N'];
+const MAJI_CHARS = ['M', 'A', 'J', 'I'];
 
 const HERO_LOGO_SRC = '/spidey-x-sayantan-logo.png';
 
@@ -122,11 +109,13 @@ const TRAIN_IMAGES = [
   },
 ];
 
+const BRAND_EXIT_AT_MS = 2200;
 const BRAND_DURATION_MS = 3200;
-const LETTER_DELAY_STEP = 0.12;
+const LETTER_DELAY_STEP = 0.085;
 
 const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
   const [stage, setStage] = useState('brand'); // 'brand' | 'train' | 'split'
+  const [brandExiting, setBrandExiting] = useState(false);
   const callbacksRef = useRef({ onPrepareMain, onStartSplit, onComplete });
   const doneRef = useRef(false);
 
@@ -146,12 +135,19 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       img.src = item.src;
     });
 
+    const exitTimer = setTimeout(() => {
+      setBrandExiting(true);
+    }, BRAND_EXIT_AT_MS);
+
     const stageTimer = setTimeout(() => {
       callbacksRef.current.onPrepareMain?.();
       setStage('train');
     }, BRAND_DURATION_MS);
 
-    return () => clearTimeout(stageTimer);
+    return () => {
+      clearTimeout(exitTimer);
+      clearTimeout(stageTimer);
+    };
   }, []);
 
   // Run GSAP Train Flow Preloader in Stage 2
@@ -365,52 +361,114 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         </div>
       )}
       {stage === 'brand' && (
-        /* ── STAGE 1: Pure White Background + Unclipped Large Deep-Black Calligraphic Sayantan Maji ── */
-        <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-full px-6 sm:px-12">
+        /* ── STAGE 1: Marvel Studios Style Large Lockup (Red Box SAYANTAN + Barred MAJI) ── */
+        <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-full px-3 sm:px-8">
           <h1
             aria-label="Sayantan Maji"
-            className="text-[58px] sm:text-8xl md:text-[114px] lg:text-[134px] font-bold tracking-normal leading-[1.15] flex flex-wrap items-baseline justify-center overflow-visible px-4 sm:px-8 py-3"
-            style={{
-              fontFamily: "'Great Vibes', 'Pinyon Script', cursive",
-              color: '#050505',
-              WebkitTextStroke: '0.6px #050505',
-              textShadow: '0 2px 14px rgba(0, 0, 0, 0.06)',
-            }}
+            className="flex items-stretch justify-center gap-2 sm:gap-4 md:gap-5 select-none"
           >
-            {LETTERS.map((item, idx) => {
-              if (item.ch === ' ') {
-                return <span key={`sp-${idx}`} className="inline-block w-[0.28em]" aria-hidden="true" />;
+            {/* Left Marvel Red Block: SAYANTAN (Reverses smoothly back out before PORTFOLIO enters) */}
+            <motion.span
+              initial={{ scale: 0.9, opacity: 0, x: -16 }}
+              animate={
+                brandExiting
+                  ? { scale: 0.9, opacity: 0, x: -16 }
+                  : { scale: 1, opacity: 1, x: 0 }
               }
+              transition={
+                brandExiting
+                  ? { duration: 0.45, delay: 0.5, ease: [0.64, 0, 0.78, 0] }
+                  : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="flex items-center justify-center bg-[#E62429] px-3 sm:px-6 md:px-8 py-1.5 sm:py-2.5 md:py-3 shadow-[0_14px_32px_rgba(230,36,41,0.2)]"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              <span
+                className="flex items-center text-white text-[46px] xs:text-[56px] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.86] tracking-[-0.02em] uppercase"
+                style={{ fontFamily: "'Anton', 'Impact', 'Arial Black', sans-serif" }}
+              >
+                {SAYANTAN_CHARS.map((ch, idx) => (
+                  <motion.span
+                    key={`say-${idx}`}
+                    initial={{ y: 18, opacity: 0 }}
+                    animate={brandExiting ? { y: 18, opacity: 0 } : { y: 0, opacity: 1 }}
+                    transition={
+                      brandExiting
+                        ? {
+                            duration: 0.32,
+                            delay: 0.22 + (SAYANTAN_CHARS.length - 1 - idx) * 0.055,
+                            ease: [0.64, 0, 0.78, 0],
+                          }
+                        : {
+                            duration: 0.45,
+                            delay: 0.14 + idx * LETTER_DELAY_STEP,
+                            ease: [0.16, 1, 0.3, 1],
+                          }
+                    }
+                    className="inline-block"
+                    style={{ willChange: 'transform, opacity' }}
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+            </motion.span>
 
-              const delay = 0.15 + item.step * LETTER_DELAY_STEP;
+            {/* Right Clean Barred Block: MAJI between Top & Bottom Crisp Black Lines */}
+            <span className="flex flex-col justify-between items-stretch">
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: brandExiting ? 0 : 1 }}
+                transition={
+                  brandExiting
+                    ? { duration: 0.42, delay: 0.16, ease: [0.64, 0, 0.78, 0] }
+                    : { duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }
+                }
+                className="block w-full h-[3.5px] sm:h-[6px] md:h-[7px] bg-[#050505] origin-left"
+              />
 
-              return (
-                <motion.span
-                  key={`${item.ch}-${idx}`}
-                  initial={{ y: 24, opacity: 0, scale: 0.88, filter: 'blur(6px)' }}
-                  animate={{ y: 0, opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                  transition={{
-                    duration: 0.55,
-                    delay,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="inline-block text-[#050505] overflow-visible"
-                  style={{ willChange: 'transform, opacity, filter' }}
-                >
-                  {item.ch}
-                </motion.span>
-              );
-            })}
+              <span
+                className="flex items-center justify-center text-[#050505] text-[46px] xs:text-[56px] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.82] tracking-[0.04em] uppercase my-[2px] sm:my-[4px]"
+                style={{ fontFamily: "'Bebas Neue', 'Anton', sans-serif" }}
+              >
+                {MAJI_CHARS.map((ch, idx) => (
+                  <motion.span
+                    key={`maji-${idx}`}
+                    initial={{ y: 16, opacity: 0 }}
+                    animate={brandExiting ? { y: 16, opacity: 0 } : { y: 0, opacity: 1 }}
+                    transition={
+                      brandExiting
+                        ? {
+                            duration: 0.34,
+                            delay: (MAJI_CHARS.length - 1 - idx) * 0.06,
+                            ease: [0.64, 0, 0.78, 0],
+                          }
+                        : {
+                            duration: 0.45,
+                            delay: 0.78 + idx * LETTER_DELAY_STEP,
+                            ease: [0.16, 1, 0.3, 1],
+                          }
+                    }
+                    className="inline-block"
+                    style={{ willChange: 'transform, opacity' }}
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: brandExiting ? 0 : 1 }}
+                transition={
+                  brandExiting
+                    ? { duration: 0.42, delay: 0.16, ease: [0.64, 0, 0.78, 0] }
+                    : { duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }
+                }
+                className="block w-full h-[3.5px] sm:h-[6px] md:h-[7px] bg-[#050505] origin-right"
+              />
+            </span>
           </h1>
-
-          <div className="mt-8 w-36 sm:w-48 h-[3px] rounded-full bg-slate-200 overflow-hidden">
-            <motion.div
-              initial={{ width: '0%' }}
-              animate={{ width: '100%' }}
-              transition={{ duration: 2.95, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full rounded-full bg-[#050505]"
-            />
-          </div>
         </div>
       )}
 
