@@ -580,13 +580,17 @@ const Skills = () => {
     return () => clearInterval(id);
   }, []);
 
-  // Measure stage & rebuild superellipse LUT on resize
+  // Measure stage & rebuild superellipse LUT only on actual width change (ignores mobile URL-bar height flicker)
   const measureStage = useCallback(() => {
     const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const W = rect.width;
     const H = rect.height;
+    if (simRef.current.lastW && Math.abs(simRef.current.lastW - W) < 2 && simRef.current.lut?.length) {
+      return;
+    }
+    simRef.current.lastW = W;
     const isMobile = window.innerWidth < 760;
     const BW = isMobile
       ? Math.min(window.innerWidth * 0.24, 108)

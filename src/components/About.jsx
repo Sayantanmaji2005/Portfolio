@@ -723,8 +723,36 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-20 sm:py-24 relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8"
+      className="py-20 sm:py-24 relative z-10 w-full overflow-x-clip overflow-y-visible"
     >
+      {/* ── ANIMATED HANGING BLACK SPIDER AT TOP-LEFT CORNER BELOW HERO ── */}
+      <motion.div
+        initial={{ y: -110, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{
+          y: { type: 'spring', stiffness: 76, damping: 12, mass: 1.05, delay: 0.1 },
+          opacity: { duration: 0.45, delay: 0.05 },
+        }}
+        className="pointer-events-auto absolute -top-12 sm:-top-20 left-3 sm:left-8 lg:left-14 xl:left-24 z-30 w-[56px] sm:w-[74px] md:w-[88px] lg:w-[98px] select-none"
+        style={{ transformOrigin: 'top center' }}
+      >
+        <motion.div
+          animate={{ rotate: [-3.2, 3.2, -3.2], y: [0, 8, 0] }}
+          transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
+          whileHover={{ rotate: 8, y: 12, transition: { duration: 0.45 } }}
+          style={{ transformOrigin: 'top center', willChange: 'transform' }}
+        >
+          <img
+            src="/about-hanging-spider.png"
+            alt="Hanging Spider"
+            draggable={false}
+            className="w-full h-auto object-contain drop-shadow-[0_10px_14px_rgba(9,11,16,0.18)]"
+          />
+        </motion.div>
+      </motion.div>
+
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       {/* Outer Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -806,7 +834,7 @@ const About = () => {
                     className="relative rounded-md sm:rounded-xl overflow-hidden bg-white border border-slate-200 shadow-inner cursor-auto select-text"
                   >
                     {/* Clean macOS Browser Toolbar */}
-                    <div className="sticky top-0 z-30 flex items-center justify-between gap-2 px-2.5 sm:px-6 py-2 sm:py-3 bg-[#F8FAFC] border-b border-slate-200">
+                    <div className="relative z-30 shrink-0 flex items-center justify-between gap-2 px-2.5 sm:px-6 py-2 sm:py-3 bg-[#F8FAFC] border-b border-slate-200">
                       <div className="hidden xs:flex items-center gap-2 shrink-0">
                         <div className="flex items-center gap-1 sm:gap-1.5">
                           <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]" />
@@ -1293,6 +1321,7 @@ const About = () => {
             />
           </motion.div>
         </div>
+      </div>
       </div>
     </section>
   );

@@ -127,6 +127,7 @@ const Hero = () => {
   const smoothHangY = useSpring(hangY, { stiffness: 45, damping: 10, mass: 1.2 });
 
   const handleHeroPointerMove = (e) => {
+    if (e.pointerType === 'touch') return;
     const el = hangRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -178,10 +179,15 @@ const Hero = () => {
   const reticleOpacity = useTransform(smoothR, [0, 12], [0, 1]);
 
   const updateScannerPos = (e) => {
+    if (e.pointerType === 'touch' && e.type !== 'pointerdown') return;
     const el = scannerStageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const radius = window.innerWidth < 640 ? 84 : 116;
+    if (e.pointerType === 'touch' && scanR.get() > 10) {
+      scanR.set(0);
+      return;
+    }
     scanX.set(e.clientX - rect.left);
     scanY.set(e.clientY - rect.top);
     scanR.set(radius);
@@ -200,7 +206,7 @@ const Hero = () => {
       id="home"
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      className="min-h-screen relative flex items-end lg:items-center justify-center pt-20 sm:pt-24 pb-0 overflow-hidden z-10 overflow-x-hidden bg-white text-slate-900 border-b border-slate-200/80"
+      className="min-h-[100svh] relative flex items-end lg:items-center justify-center pt-20 sm:pt-24 pb-0 overflow-hidden z-10 overflow-x-hidden bg-white text-slate-900 border-b border-slate-200/80"
       style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
     >
       {/* ── CLEAN WHITE STUDIO + SOFT MEDIUM-LIGHT SPIDER-MAN ROOFTOP BACKDROP ── */}
@@ -318,7 +324,7 @@ const Hero = () => {
       </div>
 
       {/* Main Split Content Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end z-10 min-h-[calc(100vh-5.5rem)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end z-10 min-h-[calc(100svh-5.5rem)]">
 
         {/* ── LEFT COLUMN: Interactive Spider-Man -> Glass Lens Reveal of Sayantan ── */}
         <div className="lg:col-span-6 order-2 lg:order-1 flex items-end justify-center lg:justify-start pt-0">
@@ -327,12 +333,13 @@ const Hero = () => {
             onPointerEnter={updateScannerPos}
             onPointerMove={updateScannerPos}
             onPointerDown={updateScannerPos}
+            onPointerCancel={hideScanner}
             onPointerLeave={hideScanner}
             initial={{ opacity: 0, y: 36, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: 'bottom center', willChange: 'transform, opacity' }}
-            className="relative w-[345px] sm:w-[460px] lg:w-[520px] xl:w-[580px] max-h-[82vh] aspect-[680/930] select-none sm:cursor-none touch-pan-y"
+            className="relative w-[345px] sm:w-[460px] lg:w-[520px] xl:w-[580px] max-h-[82svh] aspect-[680/930] select-none sm:cursor-none touch-pan-y"
           >
             {/* Subtle bottom hint pill (fades away once user moves cursor onto Spider-Man) */}
             {!hasScanned && (

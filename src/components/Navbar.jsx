@@ -160,13 +160,13 @@ const Navbar = () => {
         {/* ── Floating Full-Rounded Capsule Pill Navbar (Compact & Centered on Desktop) ── */}
         <nav
           aria-label="Primary navigation"
-          className={`w-full lg:w-fit flex items-center justify-between gap-2 lg:gap-4 rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 transition-all duration-300 backdrop-blur-2xl border-[1.5px] border-[#090B10]/85 ${
+          className={`w-full lg:w-fit flex items-center justify-between gap-2 lg:gap-4 rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 transition-all duration-300 md:backdrop-blur-md border-[1.5px] border-[#090B10]/85 transform-gpu ${
             scrolled
               ? 'py-2 shadow-[4px_4px_0px_#090B10]'
               : 'py-2 sm:py-2.5 shadow-[3px_3px_0px_#090B10]'
           }`}
           style={{
-            backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.97)' : 'rgba(255, 255, 255, 0.94)',
+            backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.96)',
           }}
         >
           {/* Left: Spider-Man 2D Semi-Handwritten Signature Wordmark */}

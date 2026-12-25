@@ -48,8 +48,33 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-44 sm:pt-60 md:pt-72 pb-8 sm:pb-10 text-slate-900">
+    <footer className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:pl-28 xl:pl-32 2xl:pl-8 lg:pr-8 pt-44 sm:pt-60 md:pt-72 pb-8 sm:pb-10 text-slate-900">
       <div className="relative">
+        {/* ── SPIDER-MAN LEANING AGAINST LEFT BORDER OF FOOTER CARD ── */}
+        <motion.div
+          initial={{ opacity: 0, x: -22 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none hidden lg:flex flex-col items-center absolute right-full bottom-0 -mr-[10px] xl:-mr-[12px] z-20 w-[108px] xl:w-[122px] select-none"
+          style={{ transformOrigin: 'bottom right', willChange: 'transform, opacity' }}
+        >
+          <img
+            src="/footer-spidey-lean.png"
+            alt="Spider-Man leaning against footer"
+            draggable={false}
+            className="w-full h-auto object-contain rotate-[2.5deg] drop-shadow-[6px_10px_16px_rgba(9,11,16,0.22)]"
+          />
+          {/* Subtle Floor Shadow under Boots */}
+          <div
+            aria-hidden="true"
+            className="-mt-1.5 w-[76%] h-3 rounded-full"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(9,11,16,0.32) 0%, transparent 72%)',
+            }}
+          />
+        </motion.div>
+
         {/* Character Standing Behind & Gripping Top Edge of Footer Card (No Legs Below) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}

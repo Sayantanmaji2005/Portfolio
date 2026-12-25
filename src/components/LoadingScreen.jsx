@@ -18,50 +18,111 @@ const LETTERS = [
   { ch: 'i', blue: false, step: 11 },
 ];
 
-const HERO_IMG_SRC =
-  'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1000&auto=format&fit=crop';
+const HERO_LOGO_SRC = '/spidey-x-sayantan-logo.png';
+
+const HeroShowcaseSurface = () => (
+  <div
+    className="relative w-full h-full overflow-hidden flex items-center justify-center"
+    style={{
+      background: 'linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 48%, #BFDBFE 100%)',
+    }}
+  >
+    {/* Subtle 2D Cobalt Comic Halftone Dots */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 opacity-65"
+      style={{
+        backgroundImage: 'radial-gradient(rgba(29, 78, 216, 0.14) 1.4px, transparent 1.4px)',
+        backgroundSize: '22px 22px',
+      }}
+    />
+
+    {/* Top-Right & Bottom-Left Corner 2D Spider-Webs */}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 280 280"
+      className="pointer-events-none absolute top-0 -right-4 w-36 sm:w-64 h-36 sm:h-64 opacity-[0.16] text-[#090B10]"
+      fill="none"
+    >
+      <path d="M280 0 L80 260 M280 0 L30 185 M280 0 L5 100 M280 0 L175 275" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M222 0 Q224 50 190 80 Q152 64 132 32" stroke="#1D4ED8" strokeWidth="1.5" />
+      <path d="M156 0 Q164 98 108 148 Q62 122 38 68" stroke="#DC2626" strokeWidth="1.5" />
+    </svg>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 280 280"
+      className="pointer-events-none absolute -bottom-4 -left-4 w-36 sm:w-64 h-36 sm:h-64 opacity-[0.15] text-[#090B10]"
+      fill="none"
+    >
+      <path d="M0 280 L200 15 M0 280 L245 90 M0 280 L270 180 M0 280 L105 5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M0 212 Q54 210 82 175 Q70 138 34 120" stroke="#DC2626" strokeWidth="1.5" />
+      <path d="M0 144 Q90 142 135 94 Q114 48 64 22" stroke="#1D4ED8" strokeWidth="1.5" />
+    </svg>
+
+    {/* Centered Large SPIDER-MAN x SAYANTAN Brand Graphic */}
+    <img
+      src={HERO_LOGO_SRC}
+      alt="Marvel Studios Spider-Man x Sayantan"
+      draggable={false}
+      className="relative z-10 w-[86%] sm:w-[78%] max-w-[820px] h-auto object-contain drop-shadow-[0_18px_36px_rgba(9,11,16,0.22)] select-none"
+    />
+  </div>
+);
 
 const TRAIN_IMAGES = [
   {
-    src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 1',
+    src: '/loader-box-1.jpg',
+    alt: 'Spider-Man Headphones',
+    pos: 'object-cover object-top',
   },
   {
-    src: 'https://images.unsplash.com/photo-1604871000636-074fa5117945?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 2',
+    src: '/loader-box-2.jpg',
+    alt: 'Spider-Man NYC Skyline',
+    pos: 'object-cover object-center',
   },
   {
-    src: 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 3',
+    src: '/loader-box-3.png',
+    alt: 'Spider-Man Times Square',
+    pos: 'object-cover object-top',
   },
   {
-    src: 'https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 4',
+    src: '/loader-box-4.jpg',
+    alt: 'Spider-Man Web Swing',
+    pos: 'object-cover object-center',
   },
   {
-    src: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 5',
+    src: '/loader-box-5.jpg',
+    alt: 'Marvel Studios Logo',
+    containBg: '#7C0C00',
   },
   {
-    src: HERO_IMG_SRC,
-    alt: 'Hero Showcase',
+    src: '/loader-box-6.jpg',
+    alt: 'Avengers Emblem',
+    containBg: '#FFFFFF',
+  },
+  {
+    src: HERO_LOGO_SRC,
+    alt: 'Spider-Man x Sayantan Showcase',
     isHero: true,
   },
   {
-    src: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 6',
+    src: '/loader-box-1.jpg',
+    alt: 'Trailing Spider-Man 1',
+    pos: 'object-cover object-top',
   },
   {
-    src: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 7',
+    src: '/loader-box-2.jpg',
+    alt: 'Trailing Spider-Man 2',
+    pos: 'object-cover object-center',
   },
   {
-    src: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Abstract 8',
+    src: '/loader-box-4.jpg',
+    alt: 'Trailing Spider-Man 3',
+    pos: 'object-cover object-center',
   },
 ];
 
-const BRAND_DURATION_MS = 2700;
+const BRAND_DURATION_MS = 3200;
 const LETTER_DELAY_STEP = 0.12;
 
 const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
@@ -71,7 +132,6 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
   const containerRef = useRef(null);
   const marqueeRef = useRef(null);
-  const planeRigRef = useRef(null);
   const imgRefs = useRef([]);
   const tlRef = useRef(null);
 
@@ -79,11 +139,11 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
     callbacksRef.current = { onPrepareMain, onStartSplit, onComplete };
   }, [onPrepareMain, onStartSplit, onComplete]);
 
-  // Preload train images and tow plane during Stage 1 so Stage 2 renders instantaneously
+  // Preload train images during Stage 1 so Stage 2 renders instantaneously
   useEffect(() => {
-    ['/loader-plane.png', ...TRAIN_IMAGES.map((item) => item.src)].forEach((src) => {
+    TRAIN_IMAGES.forEach((item) => {
       const img = new Image();
-      img.src = src;
+      img.src = item.src;
     });
 
     const stageTimer = setTimeout(() => {
@@ -120,7 +180,6 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
       const container = containerRef.current;
       const marqueeContent = marqueeRef.current;
-      const planeRig = planeRigRef.current;
       const images = imgRefs.current.filter(Boolean);
 
       if (!container || !marqueeContent || images.length === 0) {
@@ -154,16 +213,6 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         opacity: 0,
       });
 
-      if (planeRig) {
-        // Anchor right edge of plane+rope rig cleanly against left edge of PORTFOLIO
-        gsap.set(planeRig, {
-          x: startX + 8,
-          xPercent: -100,
-          yPercent: -54,
-          opacity: 0,
-        });
-      }
-
       images.forEach((img, index) => {
         const offset = textWidth + gap + index * (cardSize + gap) + cardSize / 2;
         gsap.set(img, {
@@ -190,16 +239,16 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       tlRef.current = tl;
 
       const FADE_DELAY = 0.15;
-      const SLIDE_START = 0.55;
-      const SLIDE_DUR = 4.1;
+      const SLIDE_START = 0.45;
+      const SLIDE_DUR = 4.45;
       const SLIDE_EASE = 'power3.inOut';
-      const ZOOM_DUR = 1.85;
+      const ZOOM_DUR = 1.9;
       const ZOOM_START = SLIDE_START + SLIDE_DUR - ZOOM_DUR;
       const SLIDE_END = SLIDE_START + SLIDE_DUR;
 
-      // Phase 1: Fade in PORTFOLIO marquee text + Towing Airplane
+      // Phase 1: Fade in PORTFOLIO marquee text
       tl.to(
-        [marqueeContent, planeRig].filter(Boolean),
+        marqueeContent,
         {
           opacity: 1,
           duration: 0.7,
@@ -208,7 +257,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         FADE_DELAY
       );
 
-      // Phase 2: Lockstep horizontal train slide (Plane tows PORTFOLIO + showcase train)
+      // Phase 2: Lockstep horizontal train slide
       tl.to(
         marqueeContent,
         {
@@ -218,18 +267,6 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         },
         SLIDE_START
       );
-
-      if (planeRig) {
-        tl.to(
-          planeRig,
-          {
-            x: startX + 8 - totalTravel,
-            duration: SLIDE_DUR,
-            ease: SLIDE_EASE,
-          },
-          SLIDE_START
-        );
-      }
 
       images.forEach((img, index) => {
         const offset = textWidth + gap + index * (cardSize + gap) + cardSize / 2;
@@ -258,7 +295,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       );
 
       tl.to(
-        [marqueeContent, planeRig, ...otherImages].filter(Boolean),
+        [marqueeContent, ...otherImages].filter(Boolean),
         {
           opacity: 0,
           duration: 0.75,
@@ -292,7 +329,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         doneRef.current = true;
         callbacksRef.current.onComplete?.();
       }
-    }, 980);
+    }, 850);
 
     return () => clearTimeout(endTimer);
   }, [stage]);
@@ -311,6 +348,22 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         pointerEvents: stage === 'split' ? 'none' : 'auto',
       }}
     >
+      {stage !== 'split' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-white"
+        >
+          <video
+            src="/marvel.mp4"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover opacity-[0.48] sm:opacity-[0.52] saturate-[0.95] brightness-[1.02]"
+          />
+          <div className="absolute inset-0 bg-white/30" />
+        </div>
+      )}
       {stage === 'brand' && (
         /* ── STAGE 1: Pure White Background + Unclipped Large Deep-Black Calligraphic Sayantan Maji ── */
         <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-full px-6 sm:px-12">
@@ -354,7 +407,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
-              transition={{ duration: 2.35, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 2.95, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="h-full rounded-full bg-[#050505]"
             />
           </div>
@@ -362,100 +415,8 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       )}
 
       {stage === 'train' && (
-        /* ── STAGE 2: Train Flow Preloader with Towing Airplane + Rope attached to PORTFOLIO ── */
+        /* ── STAGE 2: Train Flow Preloader ── */
         <>
-          {/* Airplane + Braided Tow Rope Rig (No difference blend so plane keeps crisp blue/white colors) */}
-          <div className="fixed inset-0 pointer-events-none z-[3]">
-            <div
-              ref={planeRigRef}
-              className="absolute top-1/2 left-1/2 flex items-center opacity-0"
-              style={{ willChange: 'transform, opacity' }}
-            >
-              {/* Towing Plane (100% stable flight posture facing left, no wobble) */}
-              <div className="relative -mr-4 sm:-mr-6 shrink-0">
-                <img
-                  src="/loader-plane.png"
-                  alt="Towing Airplane"
-                  className="w-[125px] sm:w-[215px] md:w-[260px] h-auto object-contain drop-shadow-[0_14px_20px_rgba(15,23,42,0.16)]"
-                  style={{ transform: 'scaleX(-1)' }}
-                />
-              </div>
-
-              {/* Cel-Shaded Vector Braided Tow Rope + Steel Shackles (Matches Plane Ink Style) */}
-              <svg
-                viewBox="0 0 210 40"
-                className="w-[70px] sm:w-[130px] md:w-[162px] h-7 sm:h-9 shrink-0 overflow-visible mt-4 sm:mt-6"
-                fill="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="ropeBaseGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FDE68A" />
-                    <stop offset="50%" stopColor="#D97706" />
-                    <stop offset="100%" stopColor="#92400E" />
-                  </linearGradient>
-                  <linearGradient id="shackleMetal" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#F8FAFC" />
-                    <stop offset="50%" stopColor="#94A3B8" />
-                    <stop offset="100%" stopColor="#334155" />
-                  </linearGradient>
-                </defs>
-
-                {/* Soft Ground Shadow under Rope */}
-                <path
-                  d="M 10 17 Q 105 29 198 22"
-                  stroke="rgba(15, 23, 42, 0.14)"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                  transform="translate(0, 5)"
-                />
-
-                {/* Outer Crisp Ink Outline matching Airplane Art */}
-                <path
-                  d="M 10 17 Q 105 29 198 22"
-                  stroke="#0F172A"
-                  strokeWidth="10.5"
-                  strokeLinecap="round"
-                />
-
-                {/* Warm Golden-Hemp Shaded Core */}
-                <path
-                  d="M 10 17 Q 105 29 198 22"
-                  stroke="url(#ropeBaseGrad)"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-
-                {/* Twisted Braided Rope Strand Grooves */}
-                <path
-                  d="M 14 17.5 Q 105 29 194 22.3"
-                  stroke="#78350F"
-                  strokeWidth="6.5"
-                  strokeDasharray="3 11"
-                  strokeLinecap="butt"
-                />
-                <path
-                  d="M 14 16 Q 105 27.5 194 21"
-                  stroke="#FEF3C7"
-                  strokeWidth="2.2"
-                  strokeDasharray="7 7"
-                  strokeLinecap="round"
-                />
-
-                {/* Left Tail Hitch Knot + Steel Carabiner Loop */}
-                <rect x="4" y="11" width="12" height="12" rx="4" fill="url(#shackleMetal)" stroke="#0F172A" strokeWidth="2.2" />
-                <rect x="14" y="11.5" width="9" height="11" rx="3" fill="#B45309" stroke="#0F172A" strokeWidth="2" />
-                <line x1="18.5" y1="11.5" x2="18.5" y2="22.5" stroke="#FDE68A" strokeWidth="1.5" />
-
-                {/* Right Clamp Knot + Brushed Steel Hitch onto Letter P of PORTFOLIO */}
-                <rect x="187" y="16.5" width="9" height="11" rx="3" fill="#B45309" stroke="#0F172A" strokeWidth="2" />
-                <line x1="191.5" y1="16.5" x2="191.5" y2="27.5" stroke="#FDE68A" strokeWidth="1.5" />
-                <circle cx="201" cy="22" r="5.5" fill="url(#shackleMetal)" stroke="#0F172A" strokeWidth="2.2" />
-                <circle cx="201" cy="22" r="2" fill="#0F172A" />
-              </svg>
-            </div>
-          </div>
-
           <div className="train-marquee-wrapper">
             <div ref={marqueeRef} className="train-marquee-content">
               <span className="train-marquee-text">PORTFOLIO</span>
@@ -464,16 +425,39 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
           <div className="train-images-wrapper">
             <div className="train-images-container">
-              {TRAIN_IMAGES.map((item, idx) => (
-                <img
-                  key={idx}
-                  ref={(el) => (imgRefs.current[idx] = el)}
-                  src={item.src}
-                  alt={item.alt}
-                  data-hero={item.isHero ? 'true' : undefined}
-                  className={`train-img train-img-${idx}${item.isHero ? ' train-img-final' : ''}`}
-                />
-              ))}
+              {TRAIN_IMAGES.map((item, idx) =>
+                item.isHero ? (
+                  <div
+                    key={idx}
+                    ref={(el) => (imgRefs.current[idx] = el)}
+                    data-hero="true"
+                    className={`train-img train-img-${idx} train-img-final overflow-hidden`}
+                  >
+                    <HeroShowcaseSurface />
+                  </div>
+                ) : item.containBg ? (
+                  <div
+                    key={idx}
+                    ref={(el) => (imgRefs.current[idx] = el)}
+                    style={{ backgroundColor: item.containBg }}
+                    className={`train-img train-img-${idx} overflow-hidden flex items-center justify-center p-3 border-2 border-[#090B10]`}
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    key={idx}
+                    ref={(el) => (imgRefs.current[idx] = el)}
+                    src={item.src}
+                    alt={item.alt}
+                    className={`train-img train-img-${idx} ${item.pos || 'object-cover'} border-2 border-[#090B10]`}
+                  />
+                )
+              )}
             </div>
           </div>
         </>
@@ -486,36 +470,28 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
           <motion.div
             initial={{ x: '0%', y: '0%' }}
             animate={{ x: '-105%', y: '-105%' }}
-            transition={{ duration: 0.92, delay: 0.08, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.78, delay: 0.05, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-0"
             style={{
               clipPath: 'polygon(0% 0%, 100% 0%, 0% 100%)',
               willChange: 'transform',
             }}
           >
-            <img
-              src={HERO_IMG_SRC}
-              alt=""
-              className="w-full h-full object-cover"
-            />
+            <HeroShowcaseSurface />
           </motion.div>
 
           {/* Bottom-Right Diagonal Triangle Half */}
           <motion.div
             initial={{ x: '0%', y: '0%' }}
             animate={{ x: '105%', y: '105%' }}
-            transition={{ duration: 0.92, delay: 0.08, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.78, delay: 0.05, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-0"
             style={{
               clipPath: 'polygon(100% 0%, 100% 100%, 0% 100%)',
               willChange: 'transform',
             }}
           >
-            <img
-              src={HERO_IMG_SRC}
-              alt=""
-              className="w-full h-full object-cover"
-            />
+            <HeroShowcaseSurface />
           </motion.div>
 
           {/* Subtle Diagonal Corner-to-Corner Cut Seam Flash */}
