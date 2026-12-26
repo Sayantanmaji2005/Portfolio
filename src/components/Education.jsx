@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-import { FiAward, FiCalendar, FiEye, FiX } from 'react-icons/fi';
+import { FiAward, FiCalendar, FiEye, FiPlay, FiX } from 'react-icons/fi';
 import ComicCertificateReveal from './ComicCertificateReveal';
+import EducationShowcase from './EducationShowcase';
 
 const educationData = [
   {
@@ -23,18 +24,21 @@ const educationData = [
     degree: 'B.Tech. — Computer Science & Engineering',
     year: '2023 – 2027',
     grade: '7.28 / 10 CGPA',
+    showcaseKey: 'hit',
   },
   {
     institution: 'Radhamohanpur Vivekananda High School (H.S.), Medinipur',
     degree: 'Higher Secondary (Class XII, WBCHSE)',
     year: '2023',
     grade: '64.80%',
+    showcaseKey: 'class-12',
   },
   {
     institution: 'Radhamohanpur Vivekananda High School, Medinipur',
     degree: 'Secondary School (Class X, WBBSE)',
     year: '2021',
     grade: '92.60%',
+    showcaseKey: 'class-10',
   },
 ];
 
@@ -44,9 +48,11 @@ const EducationItem = ({
   year,
   grade,
   certificateUrl,
+  showcaseKey,
   index,
   isOpen,
   onToggleCert,
+  onOpenShowcase,
 }) => {
   const isEven = index % 2 === 0;
 
@@ -125,13 +131,34 @@ const EducationItem = ({
             {degree}
           </h5>
 
-          <div className={`mt-4 flex items-center gap-2 text-xs sm:text-sm font-bold ${isEven ? '' : 'md:justify-end'}`} style={{ fontFamily: "'Kalam', cursive" }}>
-            <span className="p-1 rounded-md bg-blue-50 border border-[#090B10]/60 text-[#1D4ED8]">
-              <FiAward className="w-3.5 h-3.5" />
-            </span>
-            <span className="text-slate-600">
-              Score/ID: <span className="text-[#090B10] font-bold">{grade}</span>
-            </span>
+          <div
+            className={`mt-4 flex items-center justify-between gap-3 text-xs sm:text-sm font-bold ${
+              showcaseKey ? (isEven ? 'md:flex-row' : 'md:flex-row-reverse') : isEven ? '' : 'md:justify-end'
+            }`}
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
+            <div className="flex items-center gap-2">
+              <span className="p-1 rounded-md bg-blue-50 border border-[#090B10]/60 text-[#1D4ED8]">
+                <FiAward className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-slate-600">
+                Score/ID: <span className="text-[#090B10] font-bold">{grade}</span>
+              </span>
+            </div>
+
+            {showcaseKey && (
+              <button
+                type="button"
+                onClick={(e) =>
+                  onOpenShowcase(showcaseKey, e.currentTarget.getBoundingClientRect())
+                }
+                title={`Open ${institution} Showcase`}
+                aria-label={`Open ${institution} Showcase`}
+                className="w-11 h-11 rounded-full border-[1.5px] border-[#090B10] bg-white flex items-center justify-center text-[#DC2626] shadow-[3px_3px_0px_#090B10] hover:scale-110 transition-transform cursor-pointer shrink-0"
+              >
+                <FiPlay className="w-4 h-4 ml-0.5 fill-current" />
+              </button>
+            )}
           </div>
 
           {certificateUrl && (
@@ -186,6 +213,7 @@ const Education = () => {
   const containerRef = useRef(null);
   const eduPicRef = useRef(null);
   const [openCertIndex, setOpenCertIndex] = useState(null);
+  const [showcaseState, setShowcaseState] = useState({ key: null, rect: null });
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -342,11 +370,18 @@ const Education = () => {
               onToggleCert={() =>
                 setOpenCertIndex((prev) => (prev === index ? null : index))
               }
+              onOpenShowcase={(key, rect) => setShowcaseState({ key, rect })}
             />
           ))}
         </div>
       </div>
       </div>
+
+      <EducationShowcase
+        showcaseKey={showcaseState.key}
+        originRect={showcaseState.rect}
+        onClose={() => setShowcaseState({ key: null, rect: null })}
+      />
     </section>
   );
 };

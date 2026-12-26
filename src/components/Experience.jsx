@@ -1,12 +1,15 @@
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-import { FiBriefcase, FiCalendar, FiCheck, FiEye, FiX } from 'react-icons/fi';
+import { FiBriefcase, FiCalendar, FiCheck, FiEye, FiPlay, FiX } from 'react-icons/fi';
 import ComicCertificateReveal from './ComicCertificateReveal';
+import AiForEveryoneShowcase from './AiForEveryoneShowcase';
+import CdacShowcase from './CdacShowcase';
 
 const Experience = () => {
   const containerRef = useRef(null);
   const expPicRef = useRef(null);
   const [openCertIndex, setOpenCertIndex] = useState(null);
+  const [showcaseState, setShowcaseState] = useState({ key: null, rect: null });
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start center', 'end center'],
@@ -38,6 +41,7 @@ const Experience = () => {
       ],
       skills: ['Artificial Intelligence', 'Machine Learning', 'Prompt Engineering', 'Generative AI', 'ChatGPT', 'Claude AI'],
       certificateUrl: '/Ai-cirtificate.jpeg',
+      showcaseKey: 'ai-for-everyone',
     },
     {
       company: 'CDAC, Kolkata',
@@ -53,6 +57,7 @@ const Experience = () => {
       ],
       skills: ['HTML5', 'React.js', 'JavaScript', 'MongoDB', 'CSS', 'Express.js', 'Node.js'],
       certificateUrl: '/CDAC_Certificate.jpeg',
+      showcaseKey: 'cdac',
     },
   ];
 
@@ -269,30 +274,49 @@ const Experience = () => {
 
               {exp.certificateUrl && (
                 <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col items-start">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenCertIndex((prev) => (prev === index ? null : index))
-                    }
-                    className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105 ${
-                      openCertIndex === index
-                        ? 'bg-[#090B10] hover:bg-slate-800'
-                        : 'bg-[#DC2626] hover:bg-[#b91c1c]'
-                    }`}
-                    style={{ fontFamily: "'Kalam', cursive" }}
-                  >
-                    {openCertIndex === index ? (
-                      <>
-                        <FiX className="w-3.5 h-3.5" />
-                        <span>Hide Certificate</span>
-                      </>
-                    ) : (
-                      <>
-                        <FiEye className="w-3.5 h-3.5" />
-                        <span>View Certificate</span>
-                      </>
+                  <div className="w-full flex items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenCertIndex((prev) => (prev === index ? null : index))
+                      }
+                      className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105 ${
+                        openCertIndex === index
+                          ? 'bg-[#090B10] hover:bg-slate-800'
+                          : 'bg-[#DC2626] hover:bg-[#b91c1c]'
+                      }`}
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
+                      {openCertIndex === index ? (
+                        <>
+                          <FiX className="w-3.5 h-3.5" />
+                          <span>Hide Certificate</span>
+                        </>
+                      ) : (
+                        <>
+                          <FiEye className="w-3.5 h-3.5" />
+                          <span>View Certificate</span>
+                        </>
+                      )}
+                    </button>
+
+                    {exp.showcaseKey && (
+                      <button
+                        type="button"
+                        onClick={(e) =>
+                          setShowcaseState({
+                            key: exp.showcaseKey,
+                            rect: e.currentTarget.getBoundingClientRect(),
+                          })
+                        }
+                        title={`Open ${exp.company} Showcase`}
+                        aria-label={`Open ${exp.company} Showcase`}
+                        className="w-11 h-11 rounded-full border-[1.5px] border-[#090B10] bg-white flex items-center justify-center text-[#DC2626] shadow-[3px_3px_0px_#090B10] hover:scale-110 transition-transform cursor-pointer shrink-0"
+                      >
+                        <FiPlay className="w-4 h-4 ml-0.5 fill-current" />
+                      </button>
                     )}
-                  </button>
+                  </div>
 
                   <AnimatePresence initial={false}>
                     {openCertIndex === index && (
@@ -313,6 +337,20 @@ const Experience = () => {
         ))}
       </div>
       </div>
+
+      {/* AI For Everyone Landscape Video + Team Moments Showcase */}
+      <AiForEveryoneShowcase
+        isOpen={showcaseState.key === 'ai-for-everyone'}
+        originRect={showcaseState.rect}
+        onClose={() => setShowcaseState({ key: null, rect: null })}
+      />
+
+      {/* C-DAC Kolkata Cohort Photo + Official Certificate Showcase */}
+      <CdacShowcase
+        isOpen={showcaseState.key === 'cdac'}
+        originRect={showcaseState.rect}
+        onClose={() => setShowcaseState({ key: null, rect: null })}
+      />
     </section>
   );
 };
