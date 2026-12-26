@@ -1,4 +1,12 @@
-import { FiGithub, FiLinkedin, FiMail, FiArrowUp, FiArrowUpRight, FiMapPin, FiDownload } from 'react-icons/fi';
+import { FiArrowUp, FiArrowUpRight, FiMapPin, FiDownload, FiMail } from 'react-icons/fi';
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaWhatsapp,
+  FaFacebookF,
+  FaInstagram,
+  FaPaperPlane,
+} from 'react-icons/fa6';
 import { motion } from 'framer-motion';
 import { playClickSound, playHoverSound } from '../utils/soundFx';
 import MarvelNameLogo from './MarvelNameLogo';
@@ -7,18 +15,49 @@ const Footer = () => {
   const socialLinks = [
     {
       name: 'GitHub',
-      icon: FiGithub,
+      icon: FaGithub,
       url: 'https://github.com/Sayantanmaji2005',
+      bgStyle: { background: '#181717' },
     },
     {
       name: 'LinkedIn',
-      icon: FiLinkedin,
+      icon: FaLinkedinIn,
       url: 'https://www.linkedin.com/in/sayantan-maji-576914311',
+      bgStyle: { background: '#0A66C2' },
     },
     {
       name: 'Email',
       icon: FiMail,
       url: 'mailto:sayantanmaji2005@gmail.com',
+      bgStyle: { background: '#EA4335' },
+    },
+    {
+      name: 'WhatsApp',
+      icon: FaWhatsapp,
+      url: 'https://wa.me/919002761536',
+      bgStyle: { background: '#25D366' },
+    },
+    {
+      name: 'Facebook',
+      icon: FaFacebookF,
+      url: 'https://www.facebook.com/Itz.Sayan.20',
+      bgStyle: { background: '#1877F2' },
+    },
+    {
+      name: 'Instagram',
+      icon: FaInstagram,
+      url: 'https://www.instagram.com/itz.sayan.21/',
+      bgStyle: {
+        background:
+          'linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 82%, #515BD4 100%)',
+      },
+    },
+    {
+      name: 'Telegram',
+      icon: FaPaperPlane,
+      url: 'https://t.me/+919002761536',
+      bgStyle: { background: '#26A5E4' },
+      iconClass: '-translate-x-[1px] translate-y-[0.5px]',
     },
   ];
 
@@ -289,22 +328,25 @@ const Footer = () => {
             <span className="text-[#1D4ED8] font-bold">B.Tech CSE (2023–2027)</span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-2.5">
             {socialLinks.map((s) => {
               const Icon = s.icon;
               return (
                 <motion.a
                   key={s.name}
                   href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={s.url.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={s.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                   aria-label={s.name}
+                  title={s.name}
                   onMouseEnter={playHoverSound}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-9 h-9 rounded-full border-[1.5px] border-[#090B10] bg-white hover:bg-blue-50 text-[#090B10] hover:text-[#1D4ED8] transition-all flex items-center justify-center shadow-[2px_2px_0px_#090B10]"
+                  onClick={playClickSound}
+                  whileHover={{ y: -3, scale: 1.06 }}
+                  whileTap={{ scale: 0.94, y: 0 }}
+                  style={s.bgStyle}
+                  className="w-9 h-9 rounded-full border-[1.5px] border-[#090B10] text-white transition-shadow flex items-center justify-center shadow-[2.5px_2.5px_0px_#090B10] hover:shadow-[4px_4px_0px_#090B10]"
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className={`w-4 h-4 ${s.iconClass || ''}`} />
                 </motion.a>
               );
             })}
