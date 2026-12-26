@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" fill="none">
+  <!-- 2D Ink Offset Shadow -->
+  <rect x="24" y="18" width="1158" height="270" rx="24" fill="#090B10"/>
+  <!-- Outer Card -->
+  <rect x="16" y="10" width="1158" height="270" rx="24" fill="#FFFFFF" stroke="#090B10" stroke-width="3.5"/>
+
+  <!-- Section Tag -->
+  <rect x="44" y="34" width="276" height="28" rx="14" fill="#FEF2F2" stroke="#090B10" stroke-width="1.6"/>
+  <circle cx="62" cy="48" r="4.5" fill="#E62429">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="76" y="52.5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#E62429">01 // SPIDER-VERSE ARCHITECTURE</text>
+
+  <!-- Title -->
+  <text x="342" y="54" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" fill="#090B10">Interactive Engineering Modules</text>
+
+  <!-- 4 Animated Module Cards -->
+  <!-- Module 1 -->
+  <g transform="translate(44, 84)">
+    <rect x="4" y="4" width="262" height="168" rx="16" fill="#090B10"/>
+    <rect x="0" y="0" width="262" height="168" rx="16" fill="#FFF1F2" stroke="#090B10" stroke-width="2"/>
+    <rect x="16" y="16" width="84" height="22" rx="11" fill="#E62429"/>
+    <text x="58" y="31" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">INTRO 9.0S</text>
+    <circle cx="236" cy="27" r="4.5" fill="#E62429">
+      <animate attributeName="r" values="3.5;5.5;3.5" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" fill="#090B10">Marvel Video Preloader</text>
+    <text x="16" y="92" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Custom 9s marvel.mp4 light backdrop</text>
+    <text x="16" y="110" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">with SAYANTAN | MAJI reverse lockup</text>
+    <text x="16" y="128" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">&amp; GSAP card train diagonal reveal.</text>
+    <text x="16" y="152" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E62429">GSAP · Framer Motion</text>
+  </g>
+
+  <!-- Module 2 -->
+  <g transform="translate(324, 84)">
+    <rect x="4" y="4" width="262" height="168" rx="16" fill="#090B10"/>
+    <rect x="0" y="0" width="262" height="168" rx="16" fill="#EFF6FF" stroke="#090B10" stroke-width="2"/>
+    <rect x="16" y="16" width="94" height="22" rx="11" fill="#1D4ED8"/>
+    <text x="63" y="31" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">360° ORBIT</text>
+    <circle cx="236" cy="27" r="4.5" fill="#1D4ED8">
+      <animate attributeName="r" values="3.5;5.5;3.5" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" fill="#090B10">3D MacBook &amp; Lens</text>
+    <text x="16" y="92" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Scroll-opened 3D MacBook Pro with</text>
+    <text x="16" y="110" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">touch/mouse 360° drag, laptop</text>
+    <text x="16" y="128" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">stickers &amp; X-Ray Spider-Man lens.</text>
+    <text x="16" y="152" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1D4ED8">CSS 3D · Touch Pointer</text>
+  </g>
+
+  <!-- Module 3 -->
+  <g transform="translate(604, 84)">
+    <rect x="4" y="4" width="262" height="168" rx="16" fill="#090B10"/>
+    <rect x="0" y="0" width="262" height="168" rx="16" fill="#F8FAFC" stroke="#090B10" stroke-width="2"/>
+    <rect x="16" y="16" width="96" height="22" rx="11" fill="#090B10"/>
+    <text x="64" y="31" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">18 3D BOOKS</text>
+    <circle cx="236" cy="27" r="4.5" fill="#090B10">
+      <animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" fill="#090B10">Interactive Skill Room</text>
+    <text x="16" y="92" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">18 orbiting hardcover 3D skill books</text>
+    <text x="16" y="110" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">with throw physics, keyboard nav</text>
+    <text x="16" y="128" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">&amp; high-contrast open pages.</text>
+    <text x="16" y="152" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#090B10">Superellipse Physics</text>
+  </g>
+
+  <!-- Module 4 -->
+  <g transform="translate(884, 84)">
+    <rect x="4" y="4" width="262" height="168" rx="16" fill="#090B10"/>
+    <rect x="0" y="0" width="262" height="168" rx="16" fill="#EFF6FF" stroke="#090B10" stroke-width="2"/>
+    <rect x="16" y="16" width="96" height="22" rx="11" fill="#E62429"/>
+    <text x="64" y="31" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">SPIDEY AI</text>
+    <circle cx="236" cy="27" r="4.5" fill="#10B981">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" fill="#090B10">3D Spidey-Bot &amp; Stats</text>
+    <text x="16" y="92" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Custom Three.js Spider-Man 3D bot</text>
+    <text x="16" y="110" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">powered by Groq LLM + live global</text>
+    <text x="16" y="128" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Abacus visitor telemetry.</text>
+    <text x="16" y="152" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1D4ED8">Three.js · Groq · Abacus</text>
+  </g>
+</svg>

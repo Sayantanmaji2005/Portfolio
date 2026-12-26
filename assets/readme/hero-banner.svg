@@ -1,122 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="100%" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="heroBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#EFF6FF"/>
-      <stop offset="52%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
       <stop offset="100%" stop-color="#FFF1F2"/>
     </linearGradient>
-    <linearGradient id="spiderRedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E62429"/>
-      <stop offset="100%" stop-color="#DC2626"/>
+    <linearGradient id="redShineGrad" x1="-100%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <animate attributeName="x1" values="-120%;180%" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-20%;280%" dur="3.8s" repeatCount="indefinite"/>
     </linearGradient>
-    <pattern id="halftone" width="22" height="22" patternUnits="userSpaceOnUse">
+    <pattern id="heroDots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="4" cy="4" r="1.4" fill="#1D4ED8" fill-opacity="0.13"/>
     </pattern>
-    <clipPath id="cardClip">
-      <rect x="16" y="14" width="1158" height="302" rx="26"/>
+    <clipPath id="heroFrameClip">
+      <rect x="16" y="14" width="1158" height="352" rx="28"/>
+    </clipPath>
+    <clipPath id="redBoxClip">
+      <rect x="0" y="0" width="388" height="88" rx="4"/>
     </clipPath>
   </defs>
 
-  <!-- 2D Comic Ink Offset Shadow -->
-  <rect x="26" y="24" width="1158" height="302" rx="26" fill="#090B10"/>
+  <!-- 2D Ink Offset Shadow -->
+  <rect x="26" y="24" width="1158" height="352" rx="28" fill="#090B10"/>
+  <!-- Outer Card -->
+  <rect x="16" y="14" width="1158" height="352" rx="28" fill="url(#heroBgGrad)" stroke="#090B10" stroke-width="4"/>
 
-  <!-- Main Comic Card Base -->
-  <rect x="16" y="14" width="1158" height="302" rx="26" fill="url(#bgGrad)" stroke="#090B10" stroke-width="4"/>
+  <g clip-path="url(#heroFrameClip)">
+    <rect x="16" y="14" width="1158" height="352" fill="url(#heroDots)"/>
 
-  <g clip-path="url(#cardClip)">
-    <!-- Halftone Comic Dots -->
-    <rect x="16" y="14" width="1158" height="302" fill="url(#halftone)"/>
-
-    <!-- Animated Glowing Studio Orbs -->
-    <circle cx="190" cy="280" r="170" fill="#DC2626" fill-opacity="0.08">
-      <animate attributeName="r" values="165;190;165" dur="5.5s" repeatCount="indefinite"/>
+    <!-- Ambient Animated Studio Glows -->
+    <circle cx="210" cy="310" r="185" fill="#DC2626" fill-opacity="0.08">
+      <animate attributeName="r" values="175;205;175" dur="5.5s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="980" cy="70" r="185" fill="#1D4ED8" fill-opacity="0.08">
-      <animate attributeName="r" values="180;205;180" dur="6s" repeatCount="indefinite"/>
+    <circle cx="980" cy="85" r="195" fill="#1D4ED8" fill-opacity="0.08">
+      <animate attributeName="r" values="185;215;185" dur="6s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Top-Left 2D Spider-Web -->
-    <g opacity="0.22">
-      <path d="M16 14 L180 185 M16 14 L235 125 M16 14 L270 60 M16 14 L110 225" stroke="#090B10" stroke-width="1.8"/>
-      <path d="M16 95 Q68 95 96 68 Q84 35 55 14" stroke="#DC2626" stroke-width="1.8"/>
-      <path d="M16 155 Q110 152 155 102 Q134 48 88 14" stroke="#1D4ED8" stroke-width="1.8"/>
-    </g>
-
-    <!-- Bottom-Right 2D Spider-Web -->
+    <!-- Corner 2D Spider-Webs -->
     <g opacity="0.2">
-      <path d="M1174 316 L990 140 M1174 316 L930 205 M1174 316 L895 270 M1174 316 L1080 100" stroke="#090B10" stroke-width="1.8"/>
-      <path d="M1174 235 Q1122 236 1094 263 Q1106 296 1135 316" stroke="#1D4ED8" stroke-width="1.8"/>
-      <path d="M1174 175 Q1078 178 1034 228 Q1055 282 1102 316" stroke="#DC2626" stroke-width="1.8"/>
+      <path d="M16 14 L195 195 M16 14 L250 132 M16 14 L285 62 M16 14 L118 240" stroke="#090B10" stroke-width="1.8"/>
+      <path d="M16 100 Q72 100 100 70 Q88 36 58 14" stroke="#DC2626" stroke-width="1.8"/>
+      <path d="M16 164 Q118 160 164 106 Q142 50 94 14" stroke="#1D4ED8" stroke-width="1.8"/>
+    </g>
+    <g opacity="0.18">
+      <path d="M1174 366 L985 182 M1174 366 L925 250 M1174 366 L890 315 M1174 366 L1075 140" stroke="#090B10" stroke-width="1.8"/>
+      <path d="M1174 282 Q1120 282 1092 312 Q1104 345 1134 366" stroke="#1D4ED8" stroke-width="1.8"/>
+      <path d="M1174 218 Q1074 222 1028 274 Q1050 330 1098 366" stroke="#DC2626" stroke-width="1.8"/>
     </g>
 
-    <!-- Hanging Animated 2D Spider on Right Side -->
-    <g transform="translate(1055, 14)">
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-4 0 0; 4 0 0; -4 0 0" dur="4.2s" repeatCount="indefinite"/>
-        <!-- Silk Thread -->
-        <line x1="0" y1="0" x2="0" y2="122" stroke="#090B10" stroke-width="2.2"/>
-        <!-- Spider Silhouette -->
-        <g transform="translate(0, 134)">
-          <animateTransform attributeName="transform" type="translate" values="0 130; 0 138; 0 130" dur="4.2s" repeatCount="indefinite"/>
-          <!-- Legs -->
-          <path d="M-8 -8 C-26 -24 -34 -38 -24 -52" stroke="#090B10" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M8 -8 C26 -24 34 -38 24 -52" stroke="#090B10" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M-10 -2 C-34 -10 -42 -2 -36 16" stroke="#090B10" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M10 -2 C34 -10 42 -2 36 16" stroke="#090B10" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M-9 5 C-30 16 -34 32 -24 46" stroke="#090B10" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M9 5 C30 16 34 32 24 46" stroke="#090B10" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M-5 10 C-18 28 -18 44 -10 56" stroke="#090B10" stroke-width="3" stroke-linecap="round"/>
-          <path d="M5 10 C18 28 18 44 10 56" stroke="#090B10" stroke-width="3" stroke-linecap="round"/>
-          <!-- Body -->
-          <ellipse cx="0" cy="-12" rx="14" ry="16" fill="#090B10"/>
-          <ellipse cx="0" cy="6" rx="9" ry="10" fill="#090B10"/>
-          <!-- Red Hourglass -->
-          <path d="M-4 -17 L4 -17 L0 -12 L4 -7 L-4 -7 L0 -12 Z" fill="#E62429"/>
+    <!-- 2D Animated Spider-Man Mask Badge + Hanging Spider on Right -->
+    <g transform="translate(888, 72)">
+      <!-- Circular 2D Mask Emblem -->
+      <circle cx="82" cy="112" r="78" fill="#090B10"/>
+      <circle cx="76" cy="106" r="78" fill="#FFFFFF" stroke="#090B10" stroke-width="3.5"/>
+      <!-- Subtle Web Halo inside Circle -->
+      <g opacity="0.18" stroke="#1D4ED8" stroke-width="1.4">
+        <circle cx="76" cy="106" r="62"/>
+        <circle cx="76" cy="106" r="44"/>
+      </g>
+      <!-- Spider-Man Mask Vector -->
+      <g transform="translate(28, 52)">
+        <path d="M48 6C28 6 16 21 16 42c0 21 14 41 32 46 18-5 32-25 32-46C80 21 68 6 48 6z" fill="#E62429" stroke="#090B10" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M48 6c20 0 32 15 32 36 0 21-14 41-32 46V6z" fill="#090B10" fill-opacity="0.12"/>
+        <g stroke="#090B10" stroke-width="1.5" stroke-linecap="round" opacity="0.82">
+          <path d="M48 6v82"/>
+          <path d="M48 48L24 14 M48 48L72 14 M48 48L17 39 M48 48L79 39 M48 48L22 65 M48 48L74 65"/>
+          <path d="M22 30c9 3.5 18 5 26 5s17-1.5 26-5 M26 70c7-3.5 14-5 22-5s15 1.5 22 5"/>
+        </g>
+        <!-- Expressive Blinking Lenses -->
+        <g transform-origin="48 42">
+          <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.18;1 1;1 1" keyTimes="0;0.45;0.48;0.51;1" dur="4.2s" repeatCount="indefinite"/>
+          <path d="M22 34c3-6.5 17-3.5 22 9.5.7 1.9-.4 4.7-2.6 5.8-7.6 3.5-18.3-1.2-20.1-9.5-.4-2.1-.1-4.1.7-5.8z" fill="#FFFFFF" stroke="#090B10" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M74 34c-3-6.5-17-3.5-22 9.5-.7 1.9.4 4.7 2.6 5.8 7.6 3.5 18.3-1.2 20.1-9.5.4-2.1.1-4.1-.7-5.8z" fill="#FFFFFF" stroke="#090B10" stroke-width="3.2" stroke-linejoin="round"/>
         </g>
       </g>
     </g>
 
-    <!-- Edition Pill Tag -->
-    <g transform="translate(64, 48)">
-      <rect x="3" y="3" width="292" height="32" rx="16" fill="#090B10"/>
-      <rect x="0" y="0" width="292" height="32" rx="16" fill="#FFFFFF" stroke="#090B10" stroke-width="2"/>
-      <circle cx="19" cy="16" r="5" fill="#DC2626">
-        <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
+    <!-- Hanging Animated 2D Spider Pendulum (Far Right) -->
+    <g transform="translate(1098, 14)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-4.5 0 0; 4.5 0 0; -4.5 0 0" dur="4.6s" repeatCount="indefinite"/>
+        <line x1="0" y1="0" x2="0" y2="112" stroke="#090B10" stroke-width="2"/>
+        <g transform="translate(0, 124)">
+          <path d="M-7 -7 C-22 -20 -28 -32 -20 -44" stroke="#090B10" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M7 -7 C22 -20 28 -32 20 -44" stroke="#090B10" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M-9 -2 C-28 -9 -35 -2 -30 13" stroke="#090B10" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M9 -2 C28 -9 35 -2 30 13" stroke="#090B10" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M-8 4 C-25 13 -28 27 -20 38" stroke="#090B10" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M8 4 C25 13 28 27 20 38" stroke="#090B10" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-10" rx="12" ry="14" fill="#090B10"/>
+          <ellipse cx="0" cy="5" rx="8" ry="9" fill="#090B10"/>
+          <path d="M-3.5 -14 L3.5 -14 L0 -10 L3.5 -6 L-3.5 -6 L0 -10 Z" fill="#E62429"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Top Edition Pill Badge -->
+    <g transform="translate(64, 46)">
+      <rect x="3" y="3" width="332" height="34" rx="17" fill="#090B10"/>
+      <rect x="0" y="0" width="332" height="34" rx="17" fill="#FFFFFF" stroke="#090B10" stroke-width="2"/>
+      <circle cx="20" cy="17" r="5" fill="#E62429">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.3s" repeatCount="indefinite"/>
       </circle>
-      <text x="33" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800" letter-spacing="1.4" fill="#090B10">PORTFOLIO EDITION · SPIDER-VERSE</text>
+      <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800" letter-spacing="1.2" fill="#090B10">PORTFOLIO EDITION-SPIDERMAN * SAYANTAN</text>
     </g>
 
     <!-- Marvel Studios Style Lockup: SAYANTAN | MAJI -->
     <g transform="translate(64, 102)">
-      <!-- Red SAYANTAN Box -->
-      <rect x="4" y="4" width="382" height="86" fill="#090B10"/>
-      <rect x="0" y="0" width="382" height="86" fill="url(#spiderRedGrad)">
-        <animate attributeName="opacity" values="0.92;1;0.92" dur="3.5s" repeatCount="indefinite"/>
-      </rect>
-      <text x="191" y="65" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="68" font-weight="900" letter-spacing="1" fill="#FFFFFF">SAYANTAN</text>
+      <rect x="5" y="5" width="388" height="88" rx="4" fill="#090B10"/>
+      <g clip-path="url(#redBoxClip)">
+        <rect x="0" y="0" width="388" height="88" fill="#E62429"/>
+        <text x="194" y="67" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="68" font-weight="900" letter-spacing="1" fill="#FFFFFF">SAYANTAN</text>
+        <rect x="0" y="0" width="388" height="88" fill="url(#redShineGrad)"/>
+      </g>
 
-      <!-- Barred MAJI -->
-      <g transform="translate(402, 0)">
-        <rect x="0" y="0" width="206" height="6" fill="#090B10"/>
-        <text x="103" y="67" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="68" font-weight="700" letter-spacing="5" fill="#090B10">MAJI</text>
-        <rect x="0" y="80" width="206" height="6" fill="#090B10"/>
+      <g transform="translate(410, 0)">
+        <rect x="0" y="0" width="210" height="6.5" fill="#090B10"/>
+        <text x="105" y="68" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="68" font-weight="700" letter-spacing="5" fill="#090B10">MAJI</text>
+        <rect x="0" y="81.5" width="210" height="6.5" fill="#090B10"/>
       </g>
     </g>
 
-    <!-- Subtitle + Role Strip -->
-    <text x="66" y="228" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#1D4ED8">Full-Stack MERN Developer &amp; Certified AI Builder</text>
-    <text x="66" y="256" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#334155">B.Tech CSE @ Haldia Institute of Technology (2023–2027) · Engineering Web SaaS, Voice AI &amp; Interactive 3D Systems</text>
+    <!-- Role & Bio Summary -->
+    <text x="66" y="232" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#1D4ED8">Full-Stack MERN Developer &amp; Certified AI Builder</text>
+    <text x="66" y="262" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#334155">B.Tech CSE @ Haldia Institute of Technology (2023–2027) · Scalable Web SaaS, Voice AI &amp; 3D Web Systems</text>
 
-    <!-- Bottom Status Chips -->
-    <g transform="translate(64, 272)">
-      <rect x="0" y="0" width="172" height="28" rx="14" fill="#EFF6FF" stroke="#090B10" stroke-width="1.6"/>
-      <text x="86" y="18.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">7+ LIVE PLATFORMS</text>
+    <!-- Bottom Chips with Generous Clean Clearance Above Frame Bottom -->
+    <g transform="translate(64, 294)">
+      <rect x="2" y="2" width="176" height="32" rx="16" fill="#090B10"/>
+      <rect x="0" y="0" width="176" height="32" rx="16" fill="#EFF6FF" stroke="#090B10" stroke-width="1.8"/>
+      <text x="88" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#1D4ED8">7+ LIVE PLATFORMS</text>
 
-      <rect x="184" y="0" width="188" height="28" rx="14" fill="#FEF2F2" stroke="#090B10" stroke-width="1.6"/>
-      <text x="278" y="18.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#DC2626">GROQ · GEMINI · OCR</text>
+      <rect x="190" y="2" width="194" height="32" rx="16" fill="#090B10"/>
+      <rect x="188" y="0" width="194" height="32" rx="16" fill="#FEF2F2" stroke="#090B10" stroke-width="1.8"/>
+      <text x="285" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#E62429">GROQ · GEMINI · OCR</text>
 
-      <rect x="384" y="0" width="186" height="28" rx="14" fill="#090B10"/>
-      <text x="477" y="18.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">OPEN FOR COLLABS</text>
+      <rect x="398" y="2" width="196" height="32" rx="16" fill="#1D4ED8"/>
+      <rect x="396" y="0" width="196" height="32" rx="16" fill="#090B10"/>
+      <text x="494" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">OPEN FOR SDE &amp; COLLAB</text>
     </g>
   </g>
 </svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="100%" fill="none">
+  <rect x="24" y="16" width="1158" height="126" rx="22" fill="#090B10"/>
+  <rect x="16" y="8" width="1158" height="126" rx="22" fill="#F8FAFC" stroke="#090B10" stroke-width="3.5"/>
+
+  <!-- Racing Top Accent Pulses -->
+  <line x1="42" y1="8" x2="1148" y2="8" stroke="#1D4ED8" stroke-width="4"/>
+  <circle cx="60" cy="8" r="5" fill="#E62429">
+    <animate attributeName="cx" values="60;1130;60" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Left Lockup -->
+  <rect x="44" y="34" width="234" height="44" rx="4" fill="#E62429"/>
+  <text x="161" y="65" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF">SAYANTAN</text>
+  <rect x="290" y="34" width="112" height="4" fill="#090B10"/>
+  <text x="346" y="65" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="34" font-weight="700" letter-spacing="3" fill="#090B10">MAJI</text>
+  <rect x="290" y="74" width="112" height="4" fill="#090B10"/>
+
+  <text x="44" y="106" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#334155">PORTFOLIO EDITION-SPIDERMAN * SAYANTAN · Haldia Institute of Technology (B.Tech CSE 2023–2027)</text>
+
+  <!-- Right Live Availability Pill -->
+  <g transform="translate(816, 44)">
+    <rect x="3" y="3" width="328" height="46" rx="23" fill="#090B10"/>
+    <rect x="0" y="0" width="328" height="46" rx="23" fill="#FFFFFF" stroke="#090B10" stroke-width="2"/>
+    <circle cx="24" cy="23" r="6" fill="#E62429">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="42" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="800" fill="#090B10">AVAILABLE FOR SDE &amp; AI ROLES</text>
+  </g>
+</svg>

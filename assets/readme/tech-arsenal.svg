@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" fill="none">
+  <!-- 2D Ink Offset Shadow -->
+  <rect x="24" y="18" width="1158" height="290" rx="24" fill="#090B10"/>
+  <rect x="16" y="10" width="1158" height="290" rx="24" fill="#FFFFFF" stroke="#090B10" stroke-width="3.5"/>
+
+  <!-- Header -->
+  <rect x="44" y="34" width="234" height="28" rx="14" fill="#090B10"/>
+  <text x="161" y="52" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#FFFFFF">04 // SPIDER-TECH ARSENAL</text>
+  <text x="296" y="54" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" fill="#090B10">Engineering Proficiency &amp; Stack</text>
+
+  <!-- Left Panel: Animated Mastery Bars -->
+  <g transform="translate(44, 80)">
+    <rect x="4" y="4" width="540" height="196" rx="16" fill="#090B10"/>
+    <rect x="0" y="0" width="540" height="196" rx="16" fill="#F8FAFC" stroke="#090B10" stroke-width="2"/>
+
+    <!-- Bar 1 -->
+    <text x="20" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#090B10">React 19 · Tailwind CSS · Vite</text>
+    <text x="518" y="30" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#1D4ED8">96%</text>
+    <rect x="20" y="38" width="498" height="10" rx="5" fill="#E2E8F0" stroke="#090B10" stroke-width="1.2"/>
+    <rect x="20" y="38" width="478" height="10" rx="5" fill="#1D4ED8">
+      <animate attributeName="width" values="120;478;478" keyTimes="0;0.4;1" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bar 2 -->
+    <text x="20" y="70" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#090B10">Node.js · Express.js · REST APIs</text>
+    <text x="518" y="70" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#E62429">93%</text>
+    <rect x="20" y="78" width="498" height="10" rx="5" fill="#E2E8F0" stroke="#090B10" stroke-width="1.2"/>
+    <rect x="20" y="78" width="463" height="10" rx="5" fill="#E62429">
+      <animate attributeName="width" values="120;463;463" keyTimes="0;0.45;1" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bar 3 -->
+    <text x="20" y="110" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#090B10">MongoDB · PostgreSQL · Supabase RLS</text>
+    <text x="518" y="110" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#090B10">92%</text>
+    <rect x="20" y="118" width="498" height="10" rx="5" fill="#E2E8F0" stroke="#090B10" stroke-width="1.2"/>
+    <rect x="20" y="118" width="458" height="10" rx="5" fill="#090B10">
+      <animate attributeName="width" values="120;458;458" keyTimes="0;0.5;1" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bar 4 -->
+    <text x="20" y="150" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#090B10">Groq · Gemini Vision · Three.js &amp; GSAP</text>
+    <text x="518" y="150" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#1D4ED8">90%</text>
+    <rect x="20" y="158" width="498" height="10" rx="5" fill="#E2E8F0" stroke="#090B10" stroke-width="1.2"/>
+    <rect x="20" y="158" width="448" height="10" rx="5" fill="#1D4ED8">
+      <animate attributeName="width" values="120;448;448" keyTimes="0;0.55;1" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Right Panel: Domain Pill Clusters -->
+  <g transform="translate(608, 80)">
+    <rect x="4" y="4" width="540" height="196" rx="16" fill="#090B10"/>
+    <rect x="0" y="0" width="540" height="196" rx="16" fill="#FFFFFF" stroke="#090B10" stroke-width="2"/>
+
+    <!-- Languages -->
+    <text x="20" y="28" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#E62429">LANGUAGES &amp; CORE CS</text>
+    <rect x="20" y="38" width="120" height="28" rx="8" fill="#EFF6FF" stroke="#090B10" stroke-width="1.5"/>
+    <text x="80" y="56" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#090B10">JavaScript ES6+</text>
+    <rect x="148" y="38" width="84" height="28" rx="8" fill="#FFF1F2" stroke="#090B10" stroke-width="1.5"/>
+    <text x="190" y="56" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#090B10">Python</text>
+    <rect x="240" y="38" width="76" height="28" rx="8" fill="#F8FAFC" stroke="#090B10" stroke-width="1.5"/>
+    <text x="278" y="56" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#090B10">Java</text>
+    <rect x="324" y="38" width="82" height="28" rx="8" fill="#EFF6FF" stroke="#090B10" stroke-width="1.5"/>
+    <text x="365" y="56" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#090B10">C / C++</text>
+    <rect x="414" y="38" width="104" height="28" rx="8" fill="#FFF1F2" stroke="#090B10" stroke-width="1.5"/>
+    <text x="466" y="56" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#090B10">HTML5 / CSS3</text>
+
+    <!-- Applied AI -->
+    <text x="20" y="92" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#1D4ED8">APPLIED AI &amp; CLOUD SYSTEMS</text>
+    <rect x="20" y="102" width="112" height="28" rx="8" fill="#090B10"/>
+    <text x="76" y="120" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Groq &amp; Llama</text>
+    <rect x="140" y="102" width="118" height="28" rx="8" fill="#E62429"/>
+    <text x="199" y="120" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Gemini Vision</text>
+    <rect x="266" y="102" width="116" height="28" rx="8" fill="#1D4ED8"/>
+    <text x="324" y="120" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Voice &amp; TTS</text>
+    <rect x="390" y="102" width="128" height="28" rx="8" fill="#F8FAFC" stroke="#090B10" stroke-width="1.5"/>
+    <text x="454" y="120" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#090B10">Twilio · Vercel</text>
+
+    <!-- Security & Tooling -->
+    <text x="20" y="154" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#090B10">MOTION, AUTH &amp; VERSION CONTROL</text>
+    <text x="20" y="176" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">Three.js · GSAP · Framer Motion · JWT Auth · Git &amp; GitHub · DSA</text>
+  </g>
+</svg>
