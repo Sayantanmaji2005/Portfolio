@@ -1,7 +1,7 @@
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-import { FiAward, FiCalendar, FiEye } from 'react-icons/fi';
-import CertificateModal from './CertificateModal';
+import { FiAward, FiCalendar, FiEye, FiX } from 'react-icons/fi';
+import ComicCertificateReveal from './ComicCertificateReveal';
 
 const educationData = [
   {
@@ -38,33 +38,54 @@ const educationData = [
   },
 ];
 
-const EducationItem = ({ institution, degree, year, grade, certificateUrl, index, onViewCert }) => {
+const EducationItem = ({
+  institution,
+  degree,
+  year,
+  grade,
+  certificateUrl,
+  index,
+  isOpen,
+  onToggleCert,
+}) => {
   const isEven = index % 2 === 0;
 
   return (
-    <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full group">
+    <div className="mb-12 w-full">
+    <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between w-full group">
       {/* Timeline Node */}
       <div className="absolute left-4 md:left-1/2 -translate-x-1/2 z-30 flex items-center justify-center top-2 md:top-1/2 md:-translate-y-1/2">
         <motion.div
-          className="w-5 h-5 rounded-full bg-white border flex items-center justify-center transition-colors shadow-sm"
-          style={{ borderColor: '#2563EB', boxShadow: '0 0 12px rgba(37,99,235,0.18)' }}
+          className="w-5 h-5 rounded-full bg-white border-2 flex items-center justify-center transition-colors"
+          style={{
+            borderColor: isEven ? '#DC2626' : '#1D4ED8',
+            boxShadow: '2px 2px 0px #090B10',
+          }}
           initial={{ scale: 0.7 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.4, type: 'spring' }}
         >
-          <div className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+          <div
+            className="w-2 h-2 rounded-full"
+            style={{ backgroundColor: isEven ? '#DC2626' : '#1D4ED8' }}
+          />
         </motion.div>
       </div>
 
-      {/* Desktop Date Pill */}
+      {/* Desktop Date Pill (2D Handwritten Comic Pill) */}
       <div className={`hidden md:flex w-5/12 ${isEven ? 'md:order-1 justify-end pr-8' : 'md:order-3 justify-start pl-8'}`}>
         <motion.div
           initial={{ opacity: 0, x: isEven ? -30 : 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-500/20 text-xs text-sky-600 font-mono font-semibold shadow-sm"
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[#090B10] text-sm font-bold ${
+            isEven
+              ? 'text-[#DC2626] shadow-[3px_3px_0px_#1D4ED8]'
+              : 'text-[#1D4ED8] shadow-[3px_3px_0px_#DC2626]'
+          }`}
+          style={{ fontFamily: "'Kalam', cursive" }}
         >
           <FiCalendar className="w-3.5 h-3.5" />
           <span>{year}</span>
@@ -83,7 +104,10 @@ const EducationItem = ({ institution, degree, year, grade, certificateUrl, index
           transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Mobile Year Tag */}
-          <div className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 mb-3 rounded-lg bg-red-50 border border-[#090B10] text-xs text-[#DC2626] font-mono font-bold">
+          <div
+            className="md:hidden inline-flex items-center gap-1.5 px-3 py-0.5 mb-3 rounded-full bg-red-50 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-xs text-[#DC2626] font-bold"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
             <FiCalendar className="w-3 h-3" />
             <span>{year}</span>
           </div>
@@ -114,23 +138,46 @@ const EducationItem = ({ institution, degree, year, grade, certificateUrl, index
             <div className={`mt-4 flex flex-col items-start ${isEven ? 'md:items-start' : 'md:items-end'}`}>
               <button
                 type="button"
-                onClick={() =>
-                  onViewCert?.({
-                    title: `${institution} Certification`,
-                    issuer: institution,
-                    url: certificateUrl,
-                  })
-                }
-                className="inline-flex items-center gap-2 px-4 py-1.5 w-fit rounded-full bg-[#1D4ED8] hover:bg-[#1e40af] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105"
+                onClick={onToggleCert}
+                className={`inline-flex items-center gap-2 px-4 py-1.5 w-fit rounded-full text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105 ${
+                  isOpen
+                    ? 'bg-[#090B10] hover:bg-slate-800'
+                    : 'bg-[#1D4ED8] hover:bg-[#1e40af]'
+                }`}
                 style={{ fontFamily: "'Kalam', cursive" }}
               >
-                <FiEye className="w-3.5 h-3.5" />
-                <span>View Certificate</span>
+                {isOpen ? (
+                  <>
+                    <FiX className="w-3.5 h-3.5" />
+                    <span>Hide Certificate</span>
+                  </>
+                ) : (
+                  <>
+                    <FiEye className="w-3.5 h-3.5" />
+                    <span>View Certificate</span>
+                  </>
+                )}
               </button>
             </div>
           )}
         </motion.div>
       </div>
+    </div>
+
+    <AnimatePresence initial={false}>
+      {isOpen && certificateUrl && (
+        <div className="w-full max-w-3xl mx-auto pl-12 md:pl-0 mt-3">
+          <ComicCertificateReveal
+            certificate={{
+              title: `${institution} Certification`,
+              issuer: `${degree} · ${year}`,
+              url: certificateUrl,
+            }}
+            onClose={onToggleCert}
+          />
+        </div>
+      )}
+    </AnimatePresence>
     </div>
   );
 };
@@ -138,7 +185,7 @@ const EducationItem = ({ institution, degree, year, grade, certificateUrl, index
 const Education = () => {
   const containerRef = useRef(null);
   const eduPicRef = useRef(null);
-  const [selectedCert, setSelectedCert] = useState(null);
+  const [openCertIndex, setOpenCertIndex] = useState(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -291,18 +338,14 @@ const Education = () => {
               key={edu.institution + edu.year}
               index={index}
               {...edu}
-              onViewCert={setSelectedCert}
+              isOpen={openCertIndex === index}
+              onToggleCert={() =>
+                setOpenCertIndex((prev) => (prev === index ? null : index))
+              }
             />
           ))}
         </div>
       </div>
-
-      {/* Certificate Viewer Modal */}
-      <CertificateModal
-        isOpen={!!selectedCert}
-        onClose={() => setSelectedCert(null)}
-        certificate={selectedCert}
-      />
       </div>
     </section>
   );

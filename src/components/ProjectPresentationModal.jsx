@@ -1,16 +1,13 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { createPortal } from 'react-dom';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  FiX, FiChevronLeft, FiChevronRight, FiDownload, FiExternalLink, 
-  FiGithub, FiCpu, FiDatabase, FiServer, FiShield, FiActivity, 
-  FiLayers, FiCheckCircle, FiMic, FiCamera, FiTrendingUp, 
-  FiUsers, FiDollarSign, FiClock, FiMaximize2, FiPlay, FiPause,
-  FiFileText, FiCode, FiArrowRight
+import {
+  FiX, FiChevronLeft, FiChevronRight, FiDownload, FiExternalLink,
+  FiGithub, FiCpu, FiCheckCircle, FiMic, FiCamera, FiTrendingUp,
+  FiPlay, FiPause,
 } from 'react-icons/fi';
-import { SiReact, SiNodedotjs, SiExpress, SiSupabase, SiPostgresql, SiTailwindcss } from 'react-icons/si';
+import { SiReact, SiExpress, SiSupabase } from 'react-icons/si';
 
-export const labintelSlides = [
+const labintelSlides = [
   {
     id: 1,
     tag: '01 // EXECUTIVE SUMMARY',
@@ -478,7 +475,7 @@ export const labintelSlides = [
   }
 ];
 
-export const bookstoreSlides = [
+const bookstoreSlides = [
   {
     id: 1,
     tag: '01 // EXECUTIVE SUMMARY',
@@ -654,12 +651,12 @@ export const bookstoreSlides = [
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#080B12] border border-slate-800 font-mono text-[11px] text-slate-300 shadow-inner">
-          <div className="text-purple-400 font-bold mb-1 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+        <div className="p-4 rounded-2xl bg-[#EFF6FF] border-[1.5px] border-[#090B10] text-sm text-[#090B10]">
+          <div className="text-[#DC2626] font-bold mb-1 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-ping" />
             <span>DATA FLOW // Client Request Lifecycle:</span>
           </div>
-          <p className="text-slate-400 leading-relaxed">
+          <p className="text-[#090B10] font-semibold leading-relaxed">
             User Action → React Dispatch → Axios JWT Header → Express Router → Auth Guard → Controller Execution → Mongoose Query → MongoDB Atlas → JSON Payload (Avg &lt;80ms)
           </p>
         </div>
@@ -746,8 +743,8 @@ export const bookstoreSlides = [
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-emerald-500/10 border border-purple-500/20 text-center space-y-2">
-          <h4 className="text-base font-black text-slate-900 dark:text-white" style={{ fontFamily: 'Syne, Outfit, sans-serif' }}>
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-50 via-blue-50 to-emerald-50 border border-[#090B10] text-center space-y-2">
+          <h4 className="text-lg font-bold text-[#090B10]">
             Experience the Live MERN E-Commerce Platform
           </h4>
           <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -761,23 +758,19 @@ export const bookstoreSlides = [
 
 export default function ProjectPresentationModal({ isOpen, onClose, project }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [isPlaying, setIsPlaying] = useState(false);
+  const deckHostRef = useRef(null);
   const slides = project?.id === 'bookstore' ? bookstoreSlides : labintelSlides;
 
-  // Reset slide when project or modal changes
-  useEffect(() => {
-    if (isOpen) {
-      setCurrentSlide(0);
-      setIsPlaying(false);
-    }
-  }, [isOpen, project?.id]);
-
-  // Next / Prev slide handlers
+  // Next / Prev slide handlers with directional 2D comic page turn
   const nextSlide = useCallback(() => {
+    setDirection(1);
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
 
   const prevSlide = useCallback(() => {
+    setDirection(-1);
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
@@ -806,224 +799,271 @@ export default function ProjectPresentationModal({ isOpen, onClose, project }) {
     return () => clearInterval(timer);
   }, [isPlaying, isOpen, nextSlide]);
 
-  // Lock background scroll when modal is open
+  // Smoothly scroll inline deck into view on open
   useEffect(() => {
-    if (isOpen) {
-      const originalBodyOverflow = document.body.style.overflow;
-      const originalHtmlOverflow = document.documentElement.style.overflow;
-      const originalTouchAction = document.body.style.touchAction;
-
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.touchAction = 'none';
-
-      return () => {
-        document.body.style.overflow = originalBodyOverflow;
-        document.documentElement.style.overflow = originalHtmlOverflow;
-        document.body.style.touchAction = originalTouchAction;
-      };
-    }
+    if (!isOpen) return;
+    const timer = setTimeout(() => {
+      deckHostRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 140);
+    return () => clearTimeout(timer);
   }, [isOpen]);
-
-  if (!isOpen) return null;
 
   const slide = slides[currentSlide];
 
-  return createPortal(
-    <AnimatePresence>
-      <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-hidden">
-        {/* Backdrop (Dark in dark mode, softly tinted blur in light mode) */}
+  return (
+    <AnimatePresence initial={false}>
+      {isOpen && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-slate-950/85 backdrop-blur-md"
-        />
-
-        {/* Modal Window */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-5xl max-h-[92vh] bg-white dark:bg-[#07090E] border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 text-slate-900 dark:text-white"
-          style={{ boxShadow: '0 20px 60px rgba(0, 0, 0, 0.25)' }}
+          ref={deckHostRef}
+          initial={{ opacity: 0, height: 0, y: 18 }}
+          animate={{ opacity: 1, height: 'auto', y: 0 }}
+          exit={{ opacity: 0, height: 0, y: 14 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="overflow-hidden w-full"
         >
-          {/* Header Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0A0D14]">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-500/25 text-blue-600 dark:text-blue-300 flex items-center justify-center font-bold font-mono text-sm border border-blue-200 dark:border-blue-400/40">
-                {project?.id === 'bookstore' ? 'BS' : 'LI'}
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white font-sans">
-                    {project?.id === 'bookstore' ? 'Online Book Store Architecture & Deck' : 'LabIntel Architecture & Deep-Dive Deck'}
-                  </h3>
-                  <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-mono font-bold">
-                    {slide.badge}
-                  </span>
+          <div className="pt-2 pb-4">
+            {/* Animated 2D Comic Book Deck Container (Zero Modal Overlay) */}
+            <motion.div
+              initial={{ scale: 0.95, rotate: -1 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0.95, rotate: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: 'top center', willChange: 'transform, opacity' }}
+              className="comic-handwritten-scope relative w-full rounded-[26px] bg-white border-2 border-[#090B10] shadow-[7px_7px_0px_#090B10] overflow-hidden flex flex-col text-[#090B10]"
+            >
+              {/* Subtle Comic Halftone Dots */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-30 z-0"
+                style={{
+                  backgroundImage: 'radial-gradient(rgba(29, 78, 216, 0.14) 1.2px, transparent 1.2px)',
+                  backgroundSize: '20px 20px',
+                }}
+              />
+
+              {/* Header Bar */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b-2 border-[#090B10]/15 bg-[#F8FAFC]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-white flex items-center justify-center font-bold font-mono text-sm shrink-0">
+                    {project?.id === 'bookstore' ? 'BS' : 'LI'}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3
+                        className="font-bold text-base sm:text-lg text-[#090B10] truncate"
+                        style={{ fontFamily: "'Kalam', cursive" }}
+                      >
+                        {project?.id === 'bookstore' ? 'Online Book Store Architecture & Deck' : 'LabIntel Architecture & Deep-Dive Deck'}
+                      </h3>
+                      <span
+                        className="hidden sm:inline-block text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] font-bold"
+                        style={{ fontFamily: "'Kalam', cursive" }}
+                      >
+                        {slide.badge}
+                      </span>
+                    </div>
+                    <p
+                      className="text-xs text-slate-600 font-bold"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
+                      Slide {currentSlide + 1} of {slides.length} · Use Arrow Keys ← → to flip comic pages
+                    </p>
+                  </div>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-300 font-mono">
-                  Slide {currentSlide + 1} of {slides.length} • Use Arrow Keys ← → to navigate
-                </p>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {/* Autoplay Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying((p) => !p)}
+                    className={`px-3 py-1.5 rounded-full border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-xs flex items-center gap-1.5 transition-all cursor-pointer font-bold ${
+                      isPlaying
+                        ? 'bg-[#1D4ED8] text-white'
+                        : 'bg-white text-[#090B10] hover:bg-blue-50 hover:text-[#1D4ED8]'
+                    }`}
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                    title="Toggle Autoplay"
+                  >
+                    {isPlaying ? <FiPause className="w-3.5 h-3.5" /> : <FiPlay className="w-3.5 h-3.5" />}
+                    <span className="hidden md:inline">{isPlaying ? 'Pause' : 'Autoplay'}</span>
+                  </button>
+
+                  {/* Download Action Link */}
+                  {project?.id === 'bookstore' ? (
+                    <a
+                      href="/projects/bookstore/Online_Bookstore_Full_Stack_Project.pdf"
+                      download="Online_Bookstore_Full_Stack_Project.pdf"
+                      className="px-3 py-1.5 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-[#090B10] hover:bg-blue-50 hover:text-[#1D4ED8] text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-bold"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                      title="Download Online Book Store Full Stack Project PDF"
+                    >
+                      <FiDownload className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                      <span className="hidden md:inline">Download PDF</span>
+                    </a>
+                  ) : (
+                    <a
+                      href="/projects/labintel/Labintel_Presentation.pptx"
+                      download="Labintel_Presentation.pptx"
+                      className="px-3 py-1.5 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-[#090B10] hover:bg-blue-50 hover:text-[#1D4ED8] text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-bold"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                      title="Download original PPTX presentation"
+                    >
+                      <FiDownload className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                      <span className="hidden md:inline">Download PPT</span>
+                    </a>
+                  )}
+
+                  {/* Close */}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="w-8 h-8 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-[#090B10] hover:bg-red-50 hover:text-[#DC2626] flex items-center justify-center transition-colors cursor-pointer"
+                    title="Hide Deck"
+                    aria-label="Hide presentation deck"
+                  >
+                    <FiX className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-center gap-2">
-              {/* Autoplay Toggle */}
-              <button
-                onClick={() => setIsPlaying(!isPlaying)}
-                className={`p-2 rounded-xl border text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
-                  isPlaying 
-                    ? 'bg-blue-100 dark:bg-blue-500/25 border-blue-300 dark:border-blue-400/50 text-blue-700 dark:text-blue-200 font-bold' 
-                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-                title="Toggle Autoplay"
-              >
-                {isPlaying ? <FiPause className="w-3.5 h-3.5" /> : <FiPlay className="w-3.5 h-3.5" />}
-                <span className="hidden md:inline">{isPlaying ? 'Pause' : 'Autoplay'}</span>
-              </button>
-
-              {/* Download Action Link */}
-              {project?.id === 'bookstore' ? (
-                <a
-                  href="/projects/bookstore/Online_Bookstore_Full_Stack_Project.pdf"
-                  download="Online_Bookstore_Full_Stack_Project.pdf"
-                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-purple-600 dark:hover:text-white hover:border-purple-300 text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-medium shadow-sm"
-                  title="Download Online Book Store Full Stack Project PDF"
-                >
-                  <FiDownload className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                  <span className="hidden md:inline">Download PDF</span>
-                </a>
-              ) : (
-                <a
-                  href="/projects/labintel/Labintel_Presentation.pptx"
-                  download="Labintel_Presentation.pptx"
-                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:border-blue-300 dark:hover:border-blue-400 text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-medium shadow-sm"
-                  title="Download original PPTX presentation"
-                >
-                  <FiDownload className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-                  <span className="hidden md:inline">Download PPT</span>
-                </a>
-              )}
-
-              {/* Close */}
-              <button
-                onClick={onClose}
-                className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:text-rose-600 dark:hover:text-white hover:border-rose-300 dark:hover:border-red-400 transition-colors cursor-pointer shadow-sm"
-                title="Close (Esc)"
-              >
-                <FiX className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Progress bar */}
-          <div className="w-full bg-slate-200 dark:bg-slate-900 h-1">
-            <motion.div
-              className="bg-gradient-to-r from-blue-500 via-purple-500 to-emerald-400 h-full"
-              initial={{ width: 0 }}
-              animate={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
-              transition={{ duration: 0.3 }}
-            />
-          </div>
-
-          {/* Slide Body */}
-          <div className="flex-1 overflow-y-auto p-5 sm:p-7 md:p-8 space-y-5 custom-scrollbar">
-            {/* Slide Header */}
-            <motion.div
-              key={`header-${currentSlide}`}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-1"
-            >
-              <span className="text-[11px] font-mono tracking-widest text-blue-600 dark:text-sky-400 font-bold block">
-                {slide.tag}
-              </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight" style={{ fontFamily: 'Syne, Outfit, sans-serif' }}>
-                {slide.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-                {slide.subtitle}
-              </p>
-            </motion.div>
-
-            {/* Slide Custom Content */}
-            <motion.div
-              key={`content-${currentSlide}`}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-            >
-              {slide.content}
-            </motion.div>
-          </div>
-
-          {/* Footer Controls & Slide Selector */}
-          <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0A0D14] flex flex-wrap items-center justify-between gap-4">
-            {/* Slide Dots / Thumbnails */}
-            <div className="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
-              {slides.map((s, idx) => (
-                <button
-                  key={s.id}
-                  onClick={() => setCurrentSlide(idx)}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    currentSlide === idx 
-                      ? 'w-7 bg-blue-600' 
-                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
-                  }`}
-                  title={`Go to Slide ${idx + 1}: ${s.title}`}
+              {/* 2D Spider-Man Red -> Blue Animated Progress Bar */}
+              <div className="relative z-10 w-full bg-[#090B10]/10 h-1.5">
+                <motion.div
+                  className="bg-gradient-to-r from-[#DC2626] via-[#1D4ED8] to-[#090B10] h-full"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 />
-              ))}
-            </div>
-
-            {/* Action Links & Navigation Buttons */}
-            <div className="flex items-center gap-3">
-              <a
-                href={project?.link || "https://labintelorg.vercel.app/lab/secondlab/login"}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden sm:flex items-center gap-1.5 text-xs text-blue-600 dark:text-sky-400 hover:underline font-bold transition-colors"
-              >
-                <span>Live System</span>
-                <FiExternalLink className="w-3 h-3" />
-              </a>
-
-              <a
-                href={project?.github || "https://github.com/Sayantanmaji2005"}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden sm:flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold transition-colors"
-              >
-                <span>GitHub Profile</span>
-                <FiGithub className="w-3 h-3" />
-              </a>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={prevSlide}
-                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shadow-sm"
-                  title="Previous Slide (←)"
-                >
-                  <FiChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={nextSlide}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-blue-500/30 transition-all cursor-pointer"
-                  title="Next Slide (→)"
-                >
-                  <span>{currentSlide === slides.length - 1 ? 'Start Over' : 'Next'}</span>
-                  <FiChevronRight className="w-4 h-4" />
-                </button>
               </div>
-            </div>
+
+              {/* Slide Body with Directional 2D Comic Page Turn */}
+              <div className="relative z-10 p-5 sm:p-7 md:p-8 overflow-x-hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${project?.id || 'li'}-${currentSlide}`}
+                    initial={{
+                      opacity: 0,
+                      x: direction * 56,
+                      rotate: direction * 1.4,
+                      scale: 0.98,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      x: 0,
+                      rotate: 0,
+                      scale: 1,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      x: direction * -56,
+                      rotate: direction * -1.4,
+                      scale: 0.98,
+                    }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ willChange: 'transform, opacity' }}
+                    className="space-y-5"
+                  >
+                    {/* Slide Header */}
+                    <div className="space-y-1">
+                      <span
+                        className="inline-block px-2.5 py-0.5 rounded-md bg-red-50 border border-[#090B10]/50 text-xs font-bold tracking-wider text-[#DC2626]"
+                        style={{ fontFamily: "'Kalam', cursive" }}
+                      >
+                        {slide.tag}
+                      </span>
+                      <h2
+                        className="text-2xl sm:text-3xl font-bold text-[#090B10] tracking-tight pt-1"
+                        style={{ fontFamily: "'Kalam', cursive" }}
+                      >
+                        {slide.title}
+                      </h2>
+                      <p
+                        className="text-sm sm:text-base text-slate-700 font-medium"
+                        style={{ fontFamily: "'Kalam', cursive" }}
+                      >
+                        {slide.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Slide Custom Content */}
+                    <div>{slide.content}</div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Footer Controls & Slide Selector */}
+              <div className="relative z-10 px-4 sm:px-6 py-4 border-t-2 border-[#090B10]/15 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-4">
+                {/* Slide Dots */}
+                <div className="flex items-center gap-2 overflow-x-auto max-w-full py-1">
+                  {slides.map((s, idx) => (
+                    <button
+                      type="button"
+                      key={s.id}
+                      onClick={() => {
+                        setDirection(idx >= currentSlide ? 1 : -1);
+                        setCurrentSlide(idx);
+                      }}
+                      className={`h-2.5 rounded-full border border-[#090B10] transition-all cursor-pointer ${
+                        currentSlide === idx
+                          ? 'w-8 bg-[#DC2626]'
+                          : 'w-2.5 bg-white hover:bg-blue-100'
+                      }`}
+                      title={`Go to Slide ${idx + 1}: ${s.title}`}
+                    />
+                  ))}
+                </div>
+
+                {/* Action Links & Navigation Buttons */}
+                <div className="flex items-center gap-3">
+                  <a
+                    href={project?.link || 'https://labintelorg.vercel.app/lab/secondlab/login'}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hidden sm:flex items-center gap-1.5 text-sm text-[#1D4ED8] hover:underline font-bold transition-colors"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
+                    <span>Live System</span>
+                    <FiExternalLink className="w-3.5 h-3.5" />
+                  </a>
+
+                  <a
+                    href={project?.github || 'https://github.com/Sayantanmaji2005'}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hidden sm:flex items-center gap-1.5 text-sm text-[#090B10] hover:text-[#DC2626] font-bold transition-colors"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
+                    <span>GitHub</span>
+                    <FiGithub className="w-3.5 h-3.5" />
+                  </a>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={prevSlide}
+                      className="p-2 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] hover:bg-blue-50 text-[#090B10] transition-colors cursor-pointer"
+                      title="Previous Slide (←)"
+                      aria-label="Previous slide"
+                    >
+                      <FiChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextSlide}
+                      className="px-4 py-2 rounded-full bg-[#1D4ED8] hover:bg-[#1e40af] text-white font-bold text-sm flex items-center gap-1.5 border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                      title="Next Slide (→)"
+                    >
+                      <span>{currentSlide === slides.length - 1 ? 'Start Over' : 'Next'}</span>
+                      <FiChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
-      </div>
-    </AnimatePresence>,
-    document.body
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,12 +1,12 @@
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-import { FiBriefcase, FiCalendar, FiCheck, FiEye } from 'react-icons/fi';
-import CertificateModal from './CertificateModal';
+import { FiBriefcase, FiCalendar, FiCheck, FiEye, FiX } from 'react-icons/fi';
+import ComicCertificateReveal from './ComicCertificateReveal';
 
 const Experience = () => {
   const containerRef = useRef(null);
   const expPicRef = useRef(null);
-  const [selectedCert, setSelectedCert] = useState(null);
+  const [openCertIndex, setOpenCertIndex] = useState(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start center', 'end center'],
@@ -272,31 +272,46 @@ const Experience = () => {
                   <button
                     type="button"
                     onClick={() =>
-                      setSelectedCert({
-                        title: `${exp.company} Certification`,
-                        issuer: exp.company,
-                        url: exp.certificateUrl,
-                      })
+                      setOpenCertIndex((prev) => (prev === index ? null : index))
                     }
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105"
+                    className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105 ${
+                      openCertIndex === index
+                        ? 'bg-[#090B10] hover:bg-slate-800'
+                        : 'bg-[#DC2626] hover:bg-[#b91c1c]'
+                    }`}
                     style={{ fontFamily: "'Kalam', cursive" }}
                   >
-                    <FiEye className="w-3.5 h-3.5" />
-                    <span>View Certificate</span>
+                    {openCertIndex === index ? (
+                      <>
+                        <FiX className="w-3.5 h-3.5" />
+                        <span>Hide Certificate</span>
+                      </>
+                    ) : (
+                      <>
+                        <FiEye className="w-3.5 h-3.5" />
+                        <span>View Certificate</span>
+                      </>
+                    )}
                   </button>
+
+                  <AnimatePresence initial={false}>
+                    {openCertIndex === index && (
+                      <ComicCertificateReveal
+                        certificate={{
+                          title: `${exp.company} Certification`,
+                          issuer: `${exp.role} · ${exp.period}`,
+                          url: exp.certificateUrl,
+                        }}
+                        onClose={() => setOpenCertIndex(null)}
+                      />
+                    )}
+                  </AnimatePresence>
                 </div>
               )}
             </motion.div>
           </div>
         ))}
       </div>
-
-      {/* Certificate Read-Only Modal */}
-      <CertificateModal
-        isOpen={!!selectedCert}
-        onClose={() => setSelectedCert(null)}
-        certificate={selectedCert}
-      />
       </div>
     </section>
   );

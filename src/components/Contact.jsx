@@ -212,10 +212,13 @@ const Contact = () => {
           {/* Direct Connect Indicator + Direct Contact Rows directly below baseline */}
           <div className="pt-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-700">
+              <span
+                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-50 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-sm font-bold text-[#DC2626]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DC2626] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#DC2626]" />
                 </span>
                 Let&apos;s connect directly
               </span>
@@ -228,7 +231,12 @@ const Contact = () => {
                   <FiMail className="w-4 h-4" />
                 </div>
                 <div className="flex-grow min-w-0">
-                  <span className="text-[10px] text-slate-500 font-mono block uppercase">Email Address</span>
+                  <span
+                    className="text-[11px] text-[#1D4ED8] font-bold block uppercase tracking-wide"
+                    style={{ fontFamily: "'Kalam', cursive" }}
+                  >
+                    Email Address
+                  </span>
                   <a
                     href="mailto:sayantanmaji2005@gmail.com"
                     className="text-sm sm:text-base text-[#090B10] font-bold hover:text-[#DC2626] transition-colors truncate block"
@@ -253,7 +261,12 @@ const Contact = () => {
                     <FiPhone className="w-4 h-4" />
                   </div>
                   <div className="flex-grow min-w-0">
-                    <span className="text-[10px] text-slate-500 font-mono block uppercase">Phone</span>
+                    <span
+                      className="text-[11px] text-[#DC2626] font-bold block uppercase tracking-wide"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
+                      Phone
+                    </span>
                     <a
                       href="tel:+919002761536"
                       className="text-sm text-[#090B10] font-bold hover:text-[#1D4ED8] transition-colors truncate block"
@@ -277,7 +290,12 @@ const Contact = () => {
                     <FiMapPin className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] text-slate-500 font-mono block uppercase">Location</span>
+                    <span
+                      className="text-[11px] text-[#1D4ED8] font-bold block uppercase tracking-wide"
+                      style={{ fontFamily: "'Kalam', cursive" }}
+                    >
+                      Location
+                    </span>
                     <span
                       className="text-sm text-[#090B10] font-bold truncate block"
                       style={{ fontFamily: "'Kalam', cursive" }}

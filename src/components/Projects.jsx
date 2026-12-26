@@ -252,7 +252,6 @@ const Projects = () => {
   const spineShadeRefs = useRef([]);
   const coverShadeRefs = useRef([]);
   const playRingRef = useRef(null);
-  const dotRef = useRef(null);
 
   const detailRef = useRef(null);
   const inkCircleRefs = useRef([]);
@@ -396,17 +395,6 @@ const Projects = () => {
         setActiveIndex(settledIdx);
       }
 
-      // Smooth timeline indicator dot (normalized 0..1 across 5 projects)
-      const normIdx = mod(p.s, projectsList.length) / Math.max(1, projectsList.length - 1);
-      if (Math.abs(normIdx - p.dotPos) > 0.6) {
-        p.dotPos = normIdx;
-      } else {
-        p.dotPos += (normIdx - p.dotPos) * (1 - Math.exp(-14 * dt));
-      }
-      if (dotRef.current) {
-        dotRef.current.style.left = `${p.dotPos * 100}%`;
-      }
-
       // Pointer tilt calculation relative to stage center
       const stageRect = stageContainerRef.current?.getBoundingClientRect();
       let targetTiltX = 0;
@@ -525,16 +513,6 @@ const Projects = () => {
     p.T = Math.round(p.T + delta);
   }, []);
 
-  const jumpToProjectIndex = useCallback((targetIdx) => {
-    const p = physRef.current;
-    if (p.detailOpen) return;
-    const currentIdx = mod(Math.round(p.T), projectsList.length);
-    let diff = targetIdx - currentIdx;
-    if (diff > projectsList.length / 2) diff -= projectsList.length;
-    if (diff < -projectsList.length / 2) diff += projectsList.length;
-    p.T = Math.round(p.T + diff);
-  }, []);
-
   // Open Detail Sheet growing via clip-path out of the centered cover
   const openDetailSheet = useCallback((project, coverElement) => {
     const p = physRef.current;
@@ -639,6 +617,7 @@ const Projects = () => {
   // Keyboard navigation when detail is open or projects focused
   useEffect(() => {
     const handleKey = (e) => {
+      if (isDeckOpen) return;
       if (physRef.current.detailOpen) {
         if (e.key === 'Escape') closeDetailSheet();
         return;
@@ -654,7 +633,7 @@ const Projects = () => {
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [closeDetailSheet, stepShelf]);
+  }, [closeDetailSheet, stepShelf, isDeckOpen]);
 
   // Pointer drag scrubbing on the curved shelf
   const handlePointerDown = (e) => {
@@ -692,7 +671,15 @@ const Projects = () => {
   const activeProject = projectsList[activeIndex];
 
   const openPresentationDeck = (project) => {
-    setActiveProjectForDeck(project || projectsList[0]);
+    const target = project || projectsList[0];
+    if (physRef.current.detailOpen) {
+      closeDetailSheet();
+    }
+    if (isDeckOpen && activeProjectForDeck?.id === target.id) {
+      setIsDeckOpen(false);
+      return;
+    }
+    setActiveProjectForDeck(target);
     setIsDeckOpen(true);
   };
 
@@ -1090,62 +1077,30 @@ const Projects = () => {
           <button
             type="button"
             onClick={() => openPresentationDeck(activeProject)}
-            className="px-5 py-2 rounded-full bg-white border-[1.5px] border-[#090B10] hover:bg-red-50 text-[#090B10] text-sm font-bold flex items-center gap-1.5 shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer"
+            className={`px-5 py-2 rounded-full border-[1.5px] border-[#090B10] text-sm font-bold flex items-center gap-1.5 shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer ${
+              isDeckOpen && activeProjectForDeck?.id === activeProject.id
+                ? 'bg-[#090B10] text-white hover:bg-slate-800'
+                : 'bg-white hover:bg-red-50 text-[#090B10]'
+            }`}
             style={{ fontFamily: "'Kalam', cursive" }}
           >
-            <span>View {activeProject.deckLabel} Deck</span>
+            <span>
+              {isDeckOpen && activeProjectForDeck?.id === activeProject.id
+                ? `Hide ${activeProject.deckLabel} Deck`
+                : `View ${activeProject.deckLabel} Deck`}
+            </span>
           </button>
         )}
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
-          BOTTOM TIMELINE RULER (Spider-Man Red & Blue Indicator Dot)
-         ───────────────────────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 mt-10">
-        <div className="relative pt-3 pb-6">
-          {/* Ruler Line */}
-          <div className="relative h-[2px] bg-[#090B10]/20">
-            {/* Gliding Dot */}
-            <div
-              ref={dotRef}
-              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#DC2626] border border-[#090B10] shadow-[0_0_8px_rgba(220,38,38,0.65)] pointer-events-none"
-              style={{ left: '0%' }}
-            />
-          </div>
-
-          {/* Project Waypoints Along Ruler */}
-          <div className="relative flex items-start justify-between mt-1">
-            {projectsList.map((proj, idx) => {
-              const isCurrent = idx === activeIndex;
-              return (
-                <button
-                  key={proj.id}
-                  type="button"
-                  onClick={() => jumpToProjectIndex(idx)}
-                  className="group flex flex-col items-center cursor-pointer focus:outline-none"
-                >
-                  <span
-                    className={`w-[1.5px] transition-all duration-300 ${
-                      isCurrent
-                        ? 'h-3.5 bg-blue-600 dark:bg-sky-400'
-                        : 'h-2 bg-blue-600/40 dark:bg-sky-400/40 group-hover:h-3'
-                    }`}
-                  />
-                  <span
-                    className={`mt-1.5 text-[9.5px] font-mono transition-colors ${
-                      isCurrent
-                        ? 'font-bold text-blue-700 dark:text-sky-400'
-                        : 'font-medium text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'
-                    }`}
-                  >
-                    <span className="hidden sm:inline">{proj.title}</span>
-                    <span className="sm:hidden">0{idx + 1}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      {/* Inline 2D Comic Architecture & Presentation Deck Stage (No Popup) */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 relative z-20">
+        <ProjectPresentationModal
+          key={`${activeProjectForDeck?.id || 'li'}-${isDeckOpen ? 'open' : 'closed'}`}
+          isOpen={isDeckOpen}
+          onClose={() => setIsDeckOpen(false)}
+          project={activeProjectForDeck}
+        />
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
@@ -1533,13 +1488,6 @@ const Projects = () => {
           </div>,
           document.body
         )}
-
-      {/* Interactive Presentation Modal */}
-      <ProjectPresentationModal
-        isOpen={isDeckOpen}
-        onClose={() => setIsDeckOpen(false)}
-        project={activeProjectForDeck}
-      />
     </section>
   );
 };

@@ -1089,3 +1089,14 @@ html.dark .bg-dark-only { display: block; }
   animation: mainInterfaceReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.comic-handwritten-scope,
+.comic-handwritten-scope * {
+  font-family: 'Kalam', 'Caveat', cursive !important;
+}
+
+.comic-handwritten-scope .rounded-2xl {
+  border: 1.5px solid rgba(9, 11, 16, 0.88) !important;
+  box-shadow: 3px 3px 0px #090b10 !important;
+}
+
+
