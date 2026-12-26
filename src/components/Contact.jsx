@@ -8,9 +8,6 @@ import {
   FiSend,
   FiCheck,
   FiCopy,
-  FiGithub,
-  FiLinkedin,
-  FiMessageCircle,
   FiWifi,
   FiBattery,
   FiAlertCircle,
@@ -212,7 +209,7 @@ const Contact = () => {
             />
           </div>
 
-          {/* Minimal Quick Social Strip + Direct Contact Rows directly below baseline */}
+          {/* Direct Connect Indicator + Direct Contact Rows directly below baseline */}
           <div className="pt-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-700">
@@ -222,47 +219,6 @@ const Contact = () => {
                 </span>
                 Let&apos;s connect directly
               </span>
-
-              <div className="flex items-center gap-2">
-                <a
-                  href="mailto:sayantanmaji2005@gmail.com"
-                  aria-label="Email Sayantan"
-                  title="Email"
-                  className="p-2 rounded-full bg-white hover:bg-blue-600 text-blue-600 hover:text-white border border-slate-200 hover:border-blue-600 shadow-xs transition-all"
-                >
-                  <FiMail className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href="https://wa.me/919002761536"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp Sayantan"
-                  title="WhatsApp"
-                  className="p-2 rounded-full bg-white hover:bg-emerald-600 text-emerald-600 hover:text-white border border-slate-200 hover:border-emerald-600 shadow-xs transition-all"
-                >
-                  <FiMessageCircle className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/sayantan-maji-576914311"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  className="p-2 rounded-full bg-white hover:bg-sky-600 text-sky-600 hover:text-white border border-slate-200 hover:border-sky-600 shadow-xs transition-all"
-                >
-                  <FiLinkedin className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href="https://github.com/Sayantanmaji2005"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  title="GitHub"
-                  className="p-2 rounded-full bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900 shadow-xs transition-all"
-                >
-                  <FiGithub className="w-3.5 h-3.5" />
-                </a>
-              </div>
             </div>
 
             {/* Clean Contact Info List */}
