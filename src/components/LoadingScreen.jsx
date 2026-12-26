@@ -123,13 +123,16 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
   const marqueeRef = useRef(null);
   const imgRefs = useRef([]);
   const tlRef = useRef(null);
+  const bgVideoRef = useRef(null);
 
   useEffect(() => {
     callbacksRef.current = { onPrepareMain, onStartSplit, onComplete };
   }, [onPrepareMain, onStartSplit, onComplete]);
 
-  // Preload train images during Stage 1 so Stage 2 renders instantaneously
+  // Preload train images and kick muted background video playback cleanly
   useEffect(() => {
+    bgVideoRef.current?.play?.()?.catch(() => {});
+
     TRAIN_IMAGES.forEach((item) => {
       const img = new Image();
       img.src = item.src;
@@ -170,8 +173,17 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
     }
 
     let cancelled = false;
+    let fontFallbackTimer;
 
-    document.fonts.ready.then(() => {
+    const fontsReadyPromise = Promise.race([
+      document.fonts?.ready || Promise.resolve(),
+      new Promise((resolve) => {
+        fontFallbackTimer = setTimeout(resolve, 250);
+      }),
+    ]);
+
+    fontsReadyPromise.then(() => {
+      clearTimeout(fontFallbackTimer);
       if (cancelled) return;
 
       const container = containerRef.current;
@@ -313,6 +325,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
     return () => {
       cancelled = true;
+      clearTimeout(fontFallbackTimer);
       tlRef.current?.kill();
     };
   }, [stage]);
@@ -350,9 +363,11 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-white"
         >
           <video
+            ref={bgVideoRef}
             src="/marvel.mp4"
             autoPlay
             muted
+            loop
             playsInline
             preload="auto"
             className="h-full w-full object-cover opacity-[0.48] sm:opacity-[0.52] saturate-[0.95] brightness-[1.02]"
@@ -384,7 +399,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
               style={{ willChange: 'transform, opacity' }}
             >
               <span
-                className="flex items-center text-white text-[46px] xs:text-[56px] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.86] tracking-[-0.02em] uppercase"
+                className="flex items-center text-white text-[clamp(40px,11.2vw,60px)] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.86] tracking-[-0.02em] uppercase"
                 style={{ fontFamily: "'Anton', 'Impact', 'Arial Black', sans-serif" }}
               >
                 {SAYANTAN_CHARS.map((ch, idx) => (
@@ -428,7 +443,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
               />
 
               <span
-                className="flex items-center justify-center text-[#050505] text-[46px] xs:text-[56px] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.82] tracking-[0.04em] uppercase my-[2px] sm:my-[4px]"
+                className="flex items-center justify-center text-[#050505] text-[clamp(40px,11.2vw,60px)] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.82] tracking-[0.04em] uppercase my-[2px] sm:my-[4px]"
                 style={{ fontFamily: "'Bebas Neue', 'Anton', sans-serif" }}
               >
                 {MAJI_CHARS.map((ch, idx) => (
