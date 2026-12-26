@@ -150,9 +150,6 @@ const Chatbot = () => {
                       <span className="text-[#DC2626]">SPIDEY</span>{' '}
                       <span className="text-[#1D4ED8]">AI</span>
                     </h4>
-                    <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-50 text-[#1D4ED8] border border-[#090B10]" style={{ fontFamily: "'Kalam', cursive" }}>
-                      v2.0
-                    </span>
                   </div>
                   <p className="text-[11px] text-[#DC2626] flex items-center gap-1 font-bold" style={{ fontFamily: "'Kalam', cursive" }}>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] animate-pulse" /> Portfolio Scanner Online
