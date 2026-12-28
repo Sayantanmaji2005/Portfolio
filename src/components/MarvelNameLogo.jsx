@@ -13,13 +13,23 @@ const VARIANT_CLASSES = {
     gapY: 'my-[2px] sm:my-[3px]',
     text: 'text-[34px] sm:text-[44px] leading-[0.85]',
   },
+  display: {
+    wrapper: 'gap-[0.22em] whitespace-nowrap',
+    redBox: 'px-[0.24em] py-[0.11em]',
+    bar: 'h-[0.075em]',
+    gapY: 'my-[0.045em]',
+    text: 'leading-[0.84]',
+    rootStyle: { fontSize: 'clamp(2.5rem, 12.5vw, 13rem)' },
+  },
 };
 
-const MarvelNameLogo = ({ variant = 'nav' }) => {
+const MarvelNameLogo = ({ variant = 'nav', logoRef }) => {
   const styles = VARIANT_CLASSES[variant] || VARIANT_CLASSES.nav;
 
   return (
     <span
+      ref={logoRef}
+      style={styles.rootStyle}
       className={`inline-flex items-stretch select-none group-hover:opacity-90 transition-opacity ${styles.wrapper}`}
     >
       <span className={`flex items-center justify-center bg-[#E62429] ${styles.redBox}`}>

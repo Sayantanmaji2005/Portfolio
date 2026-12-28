@@ -161,7 +161,7 @@ const Navbar = () => {
         {/* ── Floating Full-Rounded Capsule Pill Navbar (Compact & Centered on Desktop) ── */}
         <nav
           aria-label="Primary navigation"
-          className={`w-full lg:w-fit flex items-center justify-between gap-2 lg:gap-4 rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 transition-all duration-300 md:backdrop-blur-md border-[1.5px] border-[#090B10]/85 transform-gpu ${
+          className={`relative isolate w-full lg:w-fit flex items-center justify-between gap-2 lg:gap-4 rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 transition-[padding,box-shadow] duration-200 border-[1.5px] border-[#090B10]/85 ${
             scrolled
               ? 'py-2 shadow-[4px_4px_0px_#090B10]'
               : 'py-2 sm:py-2.5 shadow-[3px_3px_0px_#090B10]'
@@ -202,7 +202,7 @@ const Navbar = () => {
                     <motion.span
                       layoutId="floatingNavActivePill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#1D4ED8] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] -z-10"
+                      className="absolute inset-0 z-0 rounded-full bg-[#1D4ED8] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10]"
                     />
                   )}
                   <span className="relative z-10">{label}</span>

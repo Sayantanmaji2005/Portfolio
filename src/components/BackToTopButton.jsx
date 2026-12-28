@@ -5,16 +5,6 @@ import { FiArrowUp } from 'react-icons/fi';
 const BackToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Show button when page is scrolled up to a certain amount
-  const toggleVisibility = () => {
-    if (window.pageYOffset > 300) { // Show after scrolling 300px
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
-  // Scroll to top with smooth animation
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -23,7 +13,11 @@ const BackToTopButton = () => {
   };
 
   useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility);
+    const toggleVisibility = () => {
+      const next = window.scrollY > 300;
+      setIsVisible((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => {
       window.removeEventListener('scroll', toggleVisibility);
     };

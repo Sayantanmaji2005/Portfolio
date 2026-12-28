@@ -918,6 +918,8 @@ const About = () => {
                       <img
                         src="/mac-spidey-bg.jpg"
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-center opacity-[0.48] sm:opacity-[0.52] saturate-[0.92] brightness-[1.03] contrast-[0.98] select-none"
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/25 to-white/75" />

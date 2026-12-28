@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { FiArrowUp, FiArrowUpRight, FiMapPin, FiDownload, FiMail } from 'react-icons/fi';
 import {
   FaGithub,
@@ -12,6 +13,47 @@ import { playClickSound, playHoverSound } from '../utils/soundFx';
 import MarvelNameLogo from './MarvelNameLogo';
 
 const Footer = () => {
+  const displayWrapRef = useRef(null);
+  const displayLogoRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const wrap = displayWrapRef.current;
+    const logo = displayLogoRef.current;
+    if (!wrap || !logo) return undefined;
+
+    const fitEdgeToEdge = () => {
+      const style = getComputedStyle(wrap);
+      const availW =
+        wrap.clientWidth - parseFloat(style.paddingLeft || 0) - parseFloat(style.paddingRight || 0);
+      const currentSize = parseFloat(getComputedStyle(logo).fontSize);
+      const measuredW = logo.getBoundingClientRect().width;
+      if (availW <= 0 || measuredW <= 0 || !currentSize) return;
+
+      const targetSize = Math.max(24, Math.min(480, (availW / measuredW) * currentSize * 0.994));
+      if (Math.abs(targetSize - currentSize) > 0.5) {
+        logo.style.fontSize = `${targetSize.toFixed(2)}px`;
+      }
+    };
+
+    let cancelled = false;
+    fitEdgeToEdge();
+
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(fitEdgeToEdge);
+      ro.observe(wrap);
+    }
+    window.addEventListener('resize', fitEdgeToEdge);
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) fitEdgeToEdge();
+    });
+
+    return () => {
+      cancelled = true;
+      ro?.disconnect();
+      window.removeEventListener('resize', fitEdgeToEdge);
+    };
+  }, []);
   const socialLinks = [
     {
       name: 'GitHub',
@@ -88,7 +130,8 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:pl-28 xl:pl-32 2xl:pl-8 lg:pr-8 pt-44 sm:pt-60 md:pt-72 pb-8 sm:pb-10 text-slate-900">
+    <footer className="relative z-10 w-full text-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-28 xl:pl-32 2xl:pl-8 lg:pr-8 pt-44 sm:pt-60 md:pt-72">
       <div className="relative">
         {/* ── SPIDER-MAN LEANING AGAINST LEFT BORDER OF FOOTER CARD ── */}
         <motion.div
@@ -367,6 +410,27 @@ const Footer = () => {
         </div>
         </div>
       </div>
+      </div>
+
+      {/* Full Corner-to-Corner Edge Display Signature Below Footer */}
+      <motion.div
+        ref={displayWrapRef}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-8 sm:mt-10 w-full px-2 sm:px-4 md:px-6 pb-4 sm:pb-6 flex justify-center overflow-hidden"
+      >
+        <button
+          type="button"
+          onClick={scrollToTop}
+          onMouseEnter={playHoverSound}
+          aria-label="Sayantan Maji — Back to top"
+          className="group inline-flex items-center justify-center focus:outline-none cursor-pointer transition-opacity duration-300"
+        >
+          <MarvelNameLogo variant="display" logoRef={displayLogoRef} />
+        </button>
+      </motion.div>
     </footer>
   );
 };

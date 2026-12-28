@@ -4,6 +4,107 @@ import gsap from 'gsap';
 
 const SAYANTAN_CHARS = ['S', 'A', 'Y', 'A', 'N', 'T', 'A', 'N'];
 const MAJI_CHARS = ['M', 'A', 'J', 'I'];
+const PORTFOLIO_CHARS = ['P', 'O', 'R', 'T', 'F', 'O', 'L', 'I', 'O'];
+
+const AvengersWriteChar = ({
+  ch,
+  enterDelay,
+  exitDelay,
+  isExiting,
+  strokeColor,
+}) => (
+  <span
+    className="relative inline-block overflow-visible"
+    style={{ perspective: '900px', transformStyle: 'preserve-3d' }}
+  >
+    {/* Keeps exact kerning/spacing layout locked from t=0 */}
+    <span aria-hidden="true" className="opacity-0 select-none">
+      {ch}
+    </span>
+
+    {/* 1. Avengers Blueprint Wireframe Contour (clean synced trace) */}
+    <motion.span
+      aria-hidden="true"
+      initial={{
+        clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)',
+        opacity: 0,
+        y: 10,
+        scale: 1.06,
+        rotateY: -18,
+      }}
+      animate={
+        isExiting
+          ? {
+              clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)',
+              opacity: 0,
+              y: -8,
+              scale: 0.95,
+              rotateY: 16,
+            }
+          : {
+              clipPath: 'polygon(0% 0%, 135% 0%, 100% 100%, 0% 100%)',
+              opacity: [0, 0.9, 0],
+              y: 0,
+              scale: 1,
+              rotateY: 0,
+            }
+      }
+      transition={
+        isExiting
+          ? { duration: 0.34, delay: exitDelay, ease: [0.65, 0, 0.35, 1] }
+          : { duration: 0.42, delay: enterDelay, ease: [0.22, 1, 0.36, 1] }
+      }
+      className="pointer-events-none absolute inset-0 inline-block"
+      style={{
+        color: 'transparent',
+        WebkitTextStroke: `1.5px ${strokeColor}`,
+        willChange: 'clip-path, transform, opacity',
+      }}
+    >
+      {ch}
+    </motion.span>
+
+    {/* 2. Solid Metallic Ink Fill Sweep (aligned identically on transform baseline, zero ghost offset) */}
+    <motion.span
+      initial={{
+        clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)',
+        scale: 1.06,
+        y: 10,
+        rotateY: -18,
+        opacity: 0,
+      }}
+      animate={
+        isExiting
+          ? {
+              clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)',
+              scale: 0.95,
+              y: -8,
+              rotateY: 16,
+              opacity: 0,
+            }
+          : {
+              clipPath: 'polygon(0% 0%, 135% 0%, 100% 100%, 0% 100%)',
+              scale: 1,
+              y: 0,
+              rotateY: 0,
+              opacity: 1,
+            }
+      }
+      transition={{
+        ...(isExiting
+          ? { duration: 0.34, delay: exitDelay, ease: [0.65, 0, 0.35, 1] }
+          : { duration: 0.42, delay: enterDelay, ease: [0.22, 1, 0.36, 1] }),
+        clipPath: isExiting
+          ? { duration: 0.32, delay: exitDelay, ease: [0.65, 0, 0.35, 1] }
+          : { duration: 0.4, delay: enterDelay + 0.08, ease: [0.16, 1, 0.3, 1] },
+      }}
+      className="absolute inset-0 inline-block"
+      style={{ willChange: 'clip-path, transform, opacity' }}
+    >
+      {ch}
+    </motion.span>
+  </span>
+);
 
 const HERO_LOGO_SRC = '/spidey-x-sayantan-logo.png';
 
@@ -109,9 +210,15 @@ const TRAIN_IMAGES = [
   },
 ];
 
-const BRAND_EXIT_AT_MS = 2200;
-const BRAND_DURATION_MS = 3200;
-const LETTER_DELAY_STEP = 0.085;
+const BRAND_EXIT_AT_MS = 3550;
+const BRAND_DURATION_MS = 4800;
+const BG_VIDEO_TARGET_SPAN_S = 12.2;
+
+const syncBgVideoSpeed = (vid) => {
+  if (!vid) return;
+  const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 9;
+  vid.playbackRate = Math.min(1, Math.max(0.5, dur / BG_VIDEO_TARGET_SPAN_S));
+};
 
 const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
   const [stage, setStage] = useState('brand'); // 'brand' | 'train' | 'split'
@@ -121,6 +228,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
 
   const containerRef = useRef(null);
   const marqueeRef = useRef(null);
+  const portfolioCharRefs = useRef([]);
   const imgRefs = useRef([]);
   const tlRef = useRef(null);
   const bgVideoRef = useRef(null);
@@ -129,9 +237,13 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
     callbacksRef.current = { onPrepareMain, onStartSplit, onComplete };
   }, [onPrepareMain, onStartSplit, onComplete]);
 
-  // Preload train images and kick muted background video playback cleanly
+  // Preload train images and sync background video speed to 13s total sequence
   useEffect(() => {
-    bgVideoRef.current?.play?.()?.catch(() => {});
+    const vid = bgVideoRef.current;
+    if (vid) {
+      syncBgVideoSpeed(vid);
+      vid.play?.()?.catch(() => {});
+    }
 
     TRAIN_IMAGES.forEach((item) => {
       const img = new Image();
@@ -214,12 +326,23 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       const heroCenterOffset = textWidth + gap + safeHeroIndex * (cardSize + gap) + cardSize / 2;
       const totalTravel = startX + heroCenterOffset;
 
+      const portfolioChars = portfolioCharRefs.current.filter(Boolean);
+
       gsap.set(marqueeContent, {
         x: textCenterStart,
         xPercent: -50,
         yPercent: -50,
-        opacity: 0,
+        opacity: 1,
       });
+
+      if (portfolioChars.length > 0) {
+        gsap.set(portfolioChars, {
+          opacity: 0,
+          y: 16,
+          scale: 1.08,
+          clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)',
+        });
+      }
 
       images.forEach((img, index) => {
         const offset = textWidth + gap + index * (cardSize + gap) + cardSize / 2;
@@ -246,24 +369,40 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
       const tl = gsap.timeline();
       tlRef.current = tl;
 
-      const FADE_DELAY = 0.15;
-      const SLIDE_START = 0.45;
-      const SLIDE_DUR = 4.45;
+      const FADE_DELAY = 0.2;
+      const SLIDE_START = 0.9;
+      const SLIDE_DUR = 6.35;
       const SLIDE_EASE = 'power3.inOut';
-      const ZOOM_DUR = 1.9;
+      const ZOOM_DUR = 2.45;
       const ZOOM_START = SLIDE_START + SLIDE_DUR - ZOOM_DUR;
       const SLIDE_END = SLIDE_START + SLIDE_DUR;
 
-      // Phase 1: Fade in PORTFOLIO marquee text
-      tl.to(
-        marqueeContent,
-        {
-          opacity: 1,
-          duration: 0.7,
-          ease: 'power2.out',
-        },
-        FADE_DELAY
-      );
+      // Phase 1: Write PORTFOLIO letters one-by-one (P-O-R-T-F-O-L-I-O) at relaxed 13s pacing
+      if (portfolioChars.length > 0) {
+        tl.to(
+          portfolioChars,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            clipPath: 'polygon(0% 0%, 135% 0%, 100% 100%, 0% 100%)',
+            duration: 0.42,
+            stagger: 0.11,
+            ease: 'power3.out',
+          },
+          0.08
+        );
+      } else {
+        tl.to(
+          marqueeContent,
+          {
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power2.out',
+          },
+          FADE_DELAY
+        );
+      }
 
       // Phase 2: Lockstep horizontal train slide
       tl.to(
@@ -306,10 +445,10 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         [marqueeContent, ...otherImages].filter(Boolean),
         {
           opacity: 0,
-          duration: 0.75,
+          duration: 0.95,
           ease: 'power2.out',
         },
-        ZOOM_START + 0.35
+        ZOOM_START + 0.5
       );
 
       // Phase 4: Switch to diagonal corner-cut stage & signal main interface forward zoom
@@ -319,7 +458,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
           setStage('split');
         },
         null,
-        SLIDE_END + 0.04
+        SLIDE_END + 0.05
       );
     });
 
@@ -330,7 +469,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
     };
   }, [stage]);
 
-  // Complete loader after diagonal halves finish parting cleanly corner-to-corner
+  // Complete loader after diagonal halves finish parting cleanly corner-to-corner (~13.0s total)
   useEffect(() => {
     if (stage !== 'split') return;
     const endTimer = setTimeout(() => {
@@ -338,7 +477,7 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         doneRef.current = true;
         callbacksRef.current.onComplete?.();
       }
-    }, 850);
+    }, 900);
 
     return () => clearTimeout(endTimer);
   }, [stage]);
@@ -370,61 +509,74 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
             loop
             playsInline
             preload="auto"
+            onLoadedMetadata={(e) => syncBgVideoSpeed(e.currentTarget)}
             className="h-full w-full object-cover opacity-[0.48] sm:opacity-[0.52] saturate-[0.95] brightness-[1.02]"
           />
           <div className="absolute inset-0 bg-white/30" />
         </div>
       )}
       {stage === 'brand' && (
-        /* ── STAGE 1: Marvel Studios Style Large Lockup (Red Box SAYANTAN + Barred MAJI) ── */
-        <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-full px-3 sm:px-8">
+        /* ── STAGE 1: Avengers-Style Cinematic Lockup with Slanted Wireframe Writing & Sheen ── */
+        <motion.div
+          initial={{ scale: 0.975 }}
+          animate={brandExiting ? { scale: 0.96, opacity: 0.9 } : { scale: 1.02, opacity: 1 }}
+          transition={
+            brandExiting
+              ? { duration: 0.95, ease: [0.65, 0, 0.35, 1] }
+              : { duration: 3.4, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="relative z-10 flex flex-col items-center justify-center text-center max-w-full px-3 sm:px-8"
+          style={{ willChange: 'transform, opacity' }}
+        >
           <h1
             aria-label="Sayantan Maji"
-            className="flex items-stretch justify-center gap-2 sm:gap-4 md:gap-5 select-none"
+            className="relative flex items-stretch justify-center gap-2 sm:gap-4 md:gap-5 select-none overflow-hidden py-1"
           >
-            {/* Left Marvel Red Block: SAYANTAN (Reverses smoothly back out before PORTFOLIO enters) */}
+            {/* Left Marvel Red Block: Slanted Shutter Reveal + Continuous Overlapping Wave Writing */}
             <motion.span
-              initial={{ scale: 0.9, opacity: 0, x: -16 }}
+              initial={{ clipPath: 'inset(0% 100% 0% 0%)', opacity: 0 }}
               animate={
                 brandExiting
-                  ? { scale: 0.9, opacity: 0, x: -16 }
-                  : { scale: 1, opacity: 1, x: 0 }
+                  ? { clipPath: 'inset(0% 0% 0% 100%)', opacity: 0 }
+                  : { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
               }
               transition={
                 brandExiting
-                  ? { duration: 0.45, delay: 0.5, ease: [0.64, 0, 0.78, 0] }
-                  : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+                  ? { duration: 0.58, delay: 0.62, ease: [0.65, 0, 0.35, 1] }
+                  : { duration: 0.55, delay: 0.04, ease: [0.16, 1, 0.3, 1] }
               }
-              className="flex items-center justify-center bg-[#E62429] px-3 sm:px-6 md:px-8 py-1.5 sm:py-2.5 md:py-3 shadow-[0_14px_32px_rgba(230,36,41,0.2)]"
-              style={{ willChange: 'transform, opacity' }}
+              className="relative overflow-hidden flex items-center justify-center bg-[#E62429] px-3 sm:px-6 md:px-8 py-1.5 sm:py-2.5 md:py-3 shadow-[0_14px_34px_rgba(230,36,41,0.24)]"
+              style={{ willChange: 'clip-path, opacity' }}
             >
+              {/* Traveling Metallic Sheen Across Red Plate After Letters Finish Writing */}
+              {!brandExiting && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ x: '-140%' }}
+                  animate={{ x: '240%' }}
+                  transition={{ duration: 0.9, delay: 2.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute inset-y-0 w-[38%] skew-x-[-20deg]"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.42) 50%, transparent 100%)',
+                    willChange: 'transform',
+                  }}
+                />
+              )}
+
               <span
-                className="flex items-center text-white text-[clamp(40px,11.2vw,60px)] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.86] tracking-[-0.02em] uppercase"
+                className="relative z-10 flex items-center text-white text-[clamp(40px,11.2vw,60px)] sm:text-[92px] md:text-[118px] lg:text-[142px] xl:text-[160px] leading-[0.86] tracking-[-0.02em] uppercase"
                 style={{ fontFamily: "'Anton', 'Impact', 'Arial Black', sans-serif" }}
               >
                 {SAYANTAN_CHARS.map((ch, idx) => (
-                  <motion.span
+                  <AvengersWriteChar
                     key={`say-${idx}`}
-                    initial={{ y: 18, opacity: 0 }}
-                    animate={brandExiting ? { y: 18, opacity: 0 } : { y: 0, opacity: 1 }}
-                    transition={
-                      brandExiting
-                        ? {
-                            duration: 0.32,
-                            delay: 0.22 + (SAYANTAN_CHARS.length - 1 - idx) * 0.055,
-                            ease: [0.64, 0, 0.78, 0],
-                          }
-                        : {
-                            duration: 0.45,
-                            delay: 0.14 + idx * LETTER_DELAY_STEP,
-                            ease: [0.16, 1, 0.3, 1],
-                          }
-                    }
-                    className="inline-block"
-                    style={{ willChange: 'transform, opacity' }}
-                  >
-                    {ch}
-                  </motion.span>
+                    ch={ch}
+                    enterDelay={0.2 + idx * 0.135}
+                    exitDelay={0.26 + (SAYANTAN_CHARS.length - 1 - idx) * 0.055}
+                    isExiting={brandExiting}
+                    strokeColor="rgba(255, 255, 255, 0.96)"
+                  />
                 ))}
               </span>
             </motion.span>
@@ -436,8 +588,8 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
                 animate={{ scaleX: brandExiting ? 0 : 1 }}
                 transition={
                   brandExiting
-                    ? { duration: 0.42, delay: 0.16, ease: [0.64, 0, 0.78, 0] }
-                    : { duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }
+                    ? { duration: 0.48, delay: 0.28, ease: [0.65, 0, 0.35, 1] }
+                    : { duration: 0.9, delay: 1.05, ease: [0.22, 1, 0.36, 1] }
                 }
                 className="block w-full h-[3.5px] sm:h-[6px] md:h-[7px] bg-[#050505] origin-left"
               />
@@ -447,28 +599,14 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
                 style={{ fontFamily: "'Bebas Neue', 'Anton', sans-serif" }}
               >
                 {MAJI_CHARS.map((ch, idx) => (
-                  <motion.span
+                  <AvengersWriteChar
                     key={`maji-${idx}`}
-                    initial={{ y: 16, opacity: 0 }}
-                    animate={brandExiting ? { y: 16, opacity: 0 } : { y: 0, opacity: 1 }}
-                    transition={
-                      brandExiting
-                        ? {
-                            duration: 0.34,
-                            delay: (MAJI_CHARS.length - 1 - idx) * 0.06,
-                            ease: [0.64, 0, 0.78, 0],
-                          }
-                        : {
-                            duration: 0.45,
-                            delay: 0.78 + idx * LETTER_DELAY_STEP,
-                            ease: [0.16, 1, 0.3, 1],
-                          }
-                    }
-                    className="inline-block"
-                    style={{ willChange: 'transform, opacity' }}
-                  >
-                    {ch}
-                  </motion.span>
+                    ch={ch}
+                    enterDelay={1.45 + idx * 0.16}
+                    exitDelay={(MAJI_CHARS.length - 1 - idx) * 0.065}
+                    isExiting={brandExiting}
+                    strokeColor="#DC2626"
+                  />
                 ))}
               </span>
 
@@ -477,14 +615,14 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
                 animate={{ scaleX: brandExiting ? 0 : 1 }}
                 transition={
                   brandExiting
-                    ? { duration: 0.42, delay: 0.16, ease: [0.64, 0, 0.78, 0] }
-                    : { duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }
+                    ? { duration: 0.48, delay: 0.28, ease: [0.65, 0, 0.35, 1] }
+                    : { duration: 0.9, delay: 1.05, ease: [0.22, 1, 0.36, 1] }
                 }
                 className="block w-full h-[3.5px] sm:h-[6px] md:h-[7px] bg-[#050505] origin-right"
               />
             </span>
           </h1>
-        </div>
+        </motion.div>
       )}
 
       {stage === 'train' && (
@@ -492,7 +630,20 @@ const LoadingScreen = ({ onPrepareMain, onStartSplit, onComplete }) => {
         <>
           <div className="train-marquee-wrapper">
             <div ref={marqueeRef} className="train-marquee-content">
-              <span className="train-marquee-text">PORTFOLIO</span>
+              <span className="train-marquee-text" aria-label="PORTFOLIO">
+                {PORTFOLIO_CHARS.map((ch, idx) => (
+                  <span
+                    key={`port-${idx}`}
+                    ref={(el) => {
+                      portfolioCharRefs.current[idx] = el;
+                    }}
+                    className="inline-block"
+                    style={{ willChange: 'clip-path, transform, opacity' }}
+                  >
+                    {ch}
+                  </span>
+                ))}
+              </span>
             </div>
           </div>
 

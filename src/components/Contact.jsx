@@ -90,11 +90,16 @@ const Contact = () => {
   return (
     <section id="contact" className="py-20 relative z-10 w-full overflow-hidden">
       {/* ── CONTACT SECTION SPIDER-MAN BACKGROUND + SUBTLE 2D WEBS ── */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+      <div
+        className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white"
+        style={{ transform: 'translateZ(0)' }}
+      >
         <img
           src="/contact-spidey-bg.jpg"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-[50%_18%] opacity-[0.44] sm:opacity-[0.48] saturate-[0.92] brightness-[1.04] contrast-[0.98] select-none"
         />
 

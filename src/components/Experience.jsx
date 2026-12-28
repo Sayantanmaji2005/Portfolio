@@ -14,7 +14,7 @@ const Experience = () => {
     target: containerRef,
     offset: ['start center', 'end center'],
   });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const { scrollYProgress: expPicScroll } = useScroll({
     target: expPicRef,
@@ -64,11 +64,16 @@ const Experience = () => {
   return (
     <section id="experience" className="py-20 relative z-10 w-full overflow-hidden">
       {/* ── WORK EXPERIENCE SPIDER-MAN BACKGROUND + 2D SPIDER-WEBS ── */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+      <div
+        className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white"
+        style={{ transform: 'translateZ(0)' }}
+      >
         <img
           src="/exp-spidey-bg.jpg"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-[50%_20%] opacity-[0.44] sm:opacity-[0.48] saturate-[0.92] brightness-[1.04] contrast-[0.98] select-none"
         />
 
@@ -181,10 +186,14 @@ const Experience = () => {
         {/* Background faded track */}
         <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2.5px] bg-[#090B10]/15 z-0" />
 
-        {/* Glowing vertical timeline track (Spider-Man Red -> Cobalt Blue -> Ink Black) */}
+        {/* Glowing vertical timeline track (GPU transform-only scaleY — zero scroll reflow) */}
         <motion.div
-          className="absolute left-4 sm:left-6 top-2 w-[2.5px] bg-gradient-to-b from-[#DC2626] via-[#1D4ED8] to-[#090B10] z-10"
-          style={{ height: lineHeight, boxShadow: '0 0 10px rgba(220,38,38,0.45)' }}
+          className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2.5px] bg-gradient-to-b from-[#DC2626] via-[#1D4ED8] to-[#090B10] z-10 origin-top"
+          style={{
+            scaleY: lineScale,
+            willChange: 'transform',
+            boxShadow: '0 0 10px rgba(220,38,38,0.45)',
+          }}
         />
 
         {/* Timeline Items */}

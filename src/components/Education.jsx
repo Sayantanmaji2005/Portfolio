@@ -219,7 +219,7 @@ const Education = () => {
     target: containerRef,
     offset: ['start center', 'end center'],
   });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const { scrollYProgress: eduPicScroll } = useScroll({
     target: eduPicRef,
@@ -234,11 +234,16 @@ const Education = () => {
   return (
     <section id="education" className="py-20 relative z-10 w-full overflow-hidden">
       {/* ── EDUCATION & CERTIFICATIONS SPIDER-MAN SKYLINE BACKGROUND + 2D WEBS ── */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white">
+      <div
+        className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white"
+        style={{ transform: 'translateZ(0)' }}
+      >
         <img
           src="/edu-spidey-bg.jpg"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-[50%_26%] opacity-[0.40] sm:opacity-[0.44] saturate-[0.92] brightness-[1.04] contrast-[0.98] select-none"
         />
 
@@ -352,12 +357,16 @@ const Education = () => {
         </div>
       </div>
 
-      {/* Clean Glowing Vertical Timeline (Spider-Man Red -> Cobalt Blue -> Ink Black) */}
+      {/* Clean Glowing Vertical Timeline (GPU transform-only scaleY — zero scroll reflow) */}
       <div ref={containerRef} className="relative pt-4 pb-4">
         <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2.5px] -translate-x-1/2 bg-[#090B10]/15 z-0" />
         <motion.div
-          className="absolute left-4 md:left-1/2 top-0 w-[2.5px] -translate-x-1/2 bg-gradient-to-b from-[#DC2626] via-[#1D4ED8] to-[#090B10] z-10"
-          style={{ height: lineHeight, boxShadow: '0 0 10px rgba(29,78,216,0.45)' }}
+          className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2.5px] -translate-x-1/2 bg-gradient-to-b from-[#DC2626] via-[#1D4ED8] to-[#090B10] z-10 origin-top"
+          style={{
+            scaleY: lineScale,
+            willChange: 'transform',
+            boxShadow: '0 0 10px rgba(29,78,216,0.45)',
+          }}
         />
 
         <div className="relative z-20">
