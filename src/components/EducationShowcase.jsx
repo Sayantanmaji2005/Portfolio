@@ -32,6 +32,41 @@ const SHOWCASE_CONFIGS = {
     photoCaption: 'HIT Main Campus · Haldia, West Bengal (Est. 1996)',
     noteBadge: 'Handwritten Campus Notes',
     noteMeta: 'Autonomous · AICTE Approved · MAKAUT',
+    pdfTitle: 'HIT_BTech_CSE_Sem1_to_5_Results.pdf',
+    viewButtonText: 'View Results',
+    hideButtonText: 'Hide Results',
+    documents: [
+      {
+        tab: 'Sem 1 · SGPA 7.1',
+        title: 'First Year 1st Semester Grade Card (2023-24)',
+        meta: 'SGPA: 7.1 · Result: P · Haldia, 20th June 2024',
+        src: '/hit-sem-1.jpg',
+      },
+      {
+        tab: 'Sem 2 · SGPA 6.26',
+        title: 'First Year 2nd Semester Grade Card (2023-24)',
+        meta: 'SGPA: 6.26 · YGPA: 6.71 · Haldia, 22nd July 2024',
+        src: '/hit-sem-2.jpg',
+      },
+      {
+        tab: 'Sem 3 · SGPA 6.81',
+        title: 'Second Year 3rd Semester Grade Card (2024-25)',
+        meta: 'SGPA: 6.81 · Result: P · Haldia, 21st February 2025',
+        src: '/hit-sem-3.jpg',
+      },
+      {
+        tab: 'Sem 4 · SGPA 7.5',
+        title: 'Second Year 4th Semester Grade Card (2024-25)',
+        meta: 'SGPA: 7.5 · YGPA: 7.16 · Haldia, 8th July 2025',
+        src: '/hit-sem-4.jpg',
+      },
+      {
+        tab: 'Sem 5 · SGPA 8',
+        title: 'Third Year 5th Semester Grade Card (2025-26)',
+        meta: 'SGPA: 8 · Result: P · Haldia, 16th January 2026',
+        src: '/hit-sem-5.jpg',
+      },
+    ],
     handwrittenNoteTitle: 'My Engineering Journey at HIT — Field Notes',
     handwrittenParagraphs: [
       'Currently pursuing my B.Tech. in Computer Science & Engineering (2023 – 2027) at Haldia Institute of Technology, an autonomous engineering institute affiliated with MAKAUT.',
@@ -396,7 +431,9 @@ const PdfPageCanvas = ({ src, alt, zoomPct }) => {
       aria-label={alt}
       onContextMenu={(e) => e.preventDefault()}
       style={{
-        width: zoomPct <= 100 ? `min(${zoomPct}%, 660px)` : `${zoomPct}%`,
+        width: zoomPct <= 100 ? 'auto' : `${zoomPct}%`,
+        maxWidth: zoomPct <= 100 ? '100%' : 'none',
+        maxHeight: zoomPct <= 100 ? `${Math.round(4.7 * zoomPct)}px` : 'none',
         height: 'auto',
       }}
       className="block mx-auto bg-white rounded-xl border-[1.5px] border-[#090B10] shadow-[5px_5px_0px_rgba(9,11,16,0.18)] select-none pointer-events-none"
@@ -404,7 +441,12 @@ const PdfPageCanvas = ({ src, alt, zoomPct }) => {
   );
 };
 
-const ViewOnlyPdfViewer = ({ pdfTitle = 'Academic_Records.pdf', documents }) => {
+const ViewOnlyPdfViewer = ({
+  pdfTitle = 'Academic_Records.pdf',
+  viewButtonText = 'View PDF',
+  hideButtonText = 'Hide PDF',
+  documents,
+}) => {
   const scrollRef = useRef(null);
   const pageRefs = useRef([]);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -482,12 +524,12 @@ const ViewOnlyPdfViewer = ({ pdfTitle = 'Academic_Records.pdf', documents }) => 
           {isExpanded ? (
             <>
               <FiX className="w-4 h-4" />
-              <span>Hide PDF</span>
+              <span>{hideButtonText}</span>
             </>
           ) : (
             <>
               <FiEye className="w-4 h-4" />
-              <span>View PDF</span>
+              <span>{viewButtonText}</span>
             </>
           )}
         </button>
@@ -806,9 +848,14 @@ const EducationShowcase = ({ showcaseKey, originRect, onClose }) => {
           </div>
         </motion.div>
 
-        {/* Continuous Canvas PDF-Format View-Only Reader (Class XII & Class X) */}
+        {/* Continuous Canvas PDF-Format View-Only Reader (HIT Sem 1–5, Class XII & Class X) */}
         {config.documents && (
-          <ViewOnlyPdfViewer pdfTitle={config.pdfTitle} documents={config.documents} />
+          <ViewOnlyPdfViewer
+            pdfTitle={config.pdfTitle}
+            viewButtonText={config.viewButtonText}
+            hideButtonText={config.hideButtonText}
+            documents={config.documents}
+          />
         )}
 
         {/* Animated Board Score Dial (Class XII & Class X) */}
