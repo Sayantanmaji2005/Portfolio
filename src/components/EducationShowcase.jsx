@@ -1,13 +1,22 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   FiAward,
   FiBookOpen,
   FiCheckCircle,
+  FiChevronLeft,
+  FiChevronRight,
   FiCode,
   FiCpu,
+  FiEye,
+  FiFileText,
   FiLayers,
+  FiLock,
   FiMapPin,
   FiTrendingUp,
+  FiX,
+  FiZoomIn,
+  FiZoomOut,
 } from 'react-icons/fi';
 import { ComicClipShowcase } from './ComicClipShowcase';
 
@@ -87,6 +96,33 @@ const SHOWCASE_CONFIGS = {
     scoreNumeric: 64.8,
     boardLabel: 'WBCHSE Board Examination · 2023',
     streamLabel: 'Higher Secondary (10+2) · Radhamohanpur, Medinipur',
+    pdfTitle: 'Higher_Secondary_2023.pdf',
+    documents: [
+      {
+        tab: 'Page 1 · Registration',
+        title: 'WBCHSE Class XI–XII Registration Certificate',
+        meta: 'Reg. No. 3211140736 · Dated 25.03.2022',
+        src: '/class12-doc-1.jpg',
+      },
+      {
+        tab: 'Page 2 · Admit Card',
+        title: 'Higher Secondary Examination 2023 Admit Card',
+        meta: 'Roll 321211 No. 1138 · Inst. Code 205134',
+        src: '/class12-doc-2.jpg',
+      },
+      {
+        tab: 'Page 3 · Certificate',
+        title: 'Higher Secondary Examination 2023 Passing Certificate',
+        meta: 'Overall Grade: B+ · Dated 24th May, 2023',
+        src: '/class12-doc-3.jpg',
+      },
+      {
+        tab: 'Page 4 · Mark Sheet',
+        title: 'Official WBCHSE Mark-Sheet 2023',
+        meta: 'Grand Total: 324 · Result: PASSED · Overall Grade: B+',
+        src: '/class12-doc-4.jpg',
+      },
+    ],
     stats: [
       { label: 'Board Aggregate', value: '64.80%', accent: 'text-[#DC2626]', icon: FiAward },
       { label: 'Examination Board', value: 'WBCHSE · Class XII', accent: 'text-[#1D4ED8]', icon: FiBookOpen },
@@ -145,6 +181,33 @@ const SHOWCASE_CONFIGS = {
     scoreNumeric: 92.6,
     boardLabel: 'WBBSE Madhyamik Distinction · 2021',
     streamLabel: 'Secondary Education (Class X) · Radhamohanpur, Medinipur',
+    pdfTitle: 'Madhyamik_Pariksha_2021.pdf',
+    documents: [
+      {
+        tab: '01 · Registration',
+        title: 'WBBSE Class IX Registration Certificate',
+        meta: 'Serial No. RM/073780 · Reg. No. 5201-037179 · Oct 2020',
+        src: '/class10-doc-1.jpg',
+      },
+      {
+        tab: '02 · Admit Card',
+        title: 'Madhyamik Pariksha (Secondary Examination) 2021 Admit',
+        meta: 'Roll 401151N · No. 0033 · Index L1-199',
+        src: '/class10-doc-2.jpg',
+      },
+      {
+        tab: '03 · Certificate',
+        title: 'Madhyamik Pariksha Passing Certificate (2021)',
+        meta: 'Overall Grade: AA · Dated 20th July, 2021',
+        src: '/class10-doc-3.jpg',
+      },
+      {
+        tab: '04 · Mark Sheet',
+        title: 'Official WBBSE Mark Sheet (All Subjects AA)',
+        meta: 'Grand Total: 643 · Result: P · Overall Grade: AA',
+        src: '/class10-doc-4.jpg',
+      },
+    ],
     stats: [
       { label: 'Board Aggregate', value: '92.60%', accent: 'text-[#DC2626]', icon: FiAward },
       { label: 'Academic Standing', value: 'First Division Star', accent: 'text-[#1D4ED8]', icon: FiTrendingUp },
@@ -299,6 +362,319 @@ const ScoreProgressDial = ({ scoreValue, scoreNumeric, boardLabel, streamLabel }
   );
 };
 
+const PdfPageCanvas = ({ src, alt, zoomPct }) => {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    let cancelled = false;
+
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      if (cancelled || !canvasRef.current) return;
+      const ctx = canvasRef.current.getContext('2d');
+      if (!ctx) return;
+
+      canvasRef.current.width = img.naturalWidth;
+      canvasRef.current.height = img.naturalHeight;
+      ctx.clearRect(0, 0, img.naturalWidth, img.naturalHeight);
+      ctx.drawImage(img, 0, 0);
+    };
+    img.src = src;
+
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      role="img"
+      aria-label={alt}
+      onContextMenu={(e) => e.preventDefault()}
+      style={{
+        width: zoomPct <= 100 ? `min(${zoomPct}%, 660px)` : `${zoomPct}%`,
+        height: 'auto',
+      }}
+      className="block mx-auto bg-white rounded-xl border-[1.5px] border-[#090B10] shadow-[5px_5px_0px_rgba(9,11,16,0.18)] select-none pointer-events-none"
+    />
+  );
+};
+
+const ViewOnlyPdfViewer = ({ pdfTitle = 'Academic_Records.pdf', documents }) => {
+  const scrollRef = useRef(null);
+  const pageRefs = useRef([]);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [activePage, setActivePage] = useState(0);
+  const [zoomPct, setZoomPct] = useState(100);
+  const total = documents.length;
+
+  const jumpToPage = (idx) => {
+    const target = pageRefs.current[idx];
+    if (!target) return;
+    setActivePage(idx);
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleScroll = () => {
+    const root = scrollRef.current;
+    if (!root) return;
+    const midY = root.scrollTop + root.clientHeight * 0.42;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    pageRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const center = el.offsetTop + el.offsetHeight / 2;
+      const dist = Math.abs(center - midY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    setActivePage((prev) => (prev === bestIdx ? prev : bestIdx));
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto">
+      {/* Compact Closed Launcher Bar — Click "View PDF" to Open Viewer */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.16 }}
+        className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border-[2px] border-[#090B10] bg-white px-4 sm:px-6 py-4 shadow-[6px_6px_0px_#090B10]"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-50 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-[#DC2626] shrink-0">
+            <FiFileText className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <p
+              className="text-base sm:text-lg font-bold text-[#090B10] truncate"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
+              {pdfTitle}
+            </p>
+            <p
+              className="text-xs sm:text-sm text-slate-600 font-bold flex flex-wrap items-center gap-1.5"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
+              <FiLock className="w-3 h-3 text-[#DC2626]" />
+              <span>{total} Official Pages · View Only (No Download)</span>
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsExpanded((prev) => !prev)}
+          className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-white text-sm font-bold border-[1.5px] border-[#090B10] shadow-[3px_3px_0px_#090B10] transition-all cursor-pointer hover:scale-105 ${
+            isExpanded
+              ? 'bg-[#090B10] hover:bg-slate-800'
+              : 'bg-[#DC2626] hover:bg-[#b91c1c]'
+          }`}
+          style={{ fontFamily: "'Kalam', cursive" }}
+        >
+          {isExpanded ? (
+            <>
+              <FiX className="w-4 h-4" />
+              <span>Hide PDF</span>
+            </>
+          ) : (
+            <>
+              <FiEye className="w-4 h-4" />
+              <span>View PDF</span>
+            </>
+          )}
+        </button>
+      </motion.div>
+
+      {/* Expandable 2D Comic PDF Reader (Only Opens After Clicking View PDF) */}
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+            className="mt-5 relative rounded-[28px] border-[2.5px] border-[#090B10] bg-white shadow-[10px_10px_0px_#090B10] overflow-hidden select-none"
+          >
+      {/* Top 2D Light Comic PDF Header Bar (Warm Cream Paper + Ink Controls, Strictly No Download) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#FFFDF7] border-b-[2px] border-[#090B10]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#DC2626] border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-white shrink-0">
+            <FiFileText className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <p
+              className="text-sm sm:text-base font-bold text-[#090B10] truncate"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
+              {pdfTitle}
+            </p>
+            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Official Board PDF · {total} Pages
+            </p>
+          </div>
+        </div>
+
+        {/* Center Page & Zoom Controls */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => jumpToPage(Math.max(0, activePage - 1))}
+            disabled={activePage === 0}
+            aria-label="Previous PDF page"
+            className="w-8 h-8 rounded-full bg-white hover:bg-red-50 disabled:opacity-40 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex items-center justify-center text-[#090B10] cursor-pointer disabled:cursor-default transition-colors"
+          >
+            <FiChevronLeft className="w-4 h-4" />
+          </button>
+
+          <span
+            className="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-xs font-bold text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
+            {activePage + 1} / {total}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => jumpToPage(Math.min(total - 1, activePage + 1))}
+            disabled={activePage === total - 1}
+            aria-label="Next PDF page"
+            className="w-8 h-8 rounded-full bg-[#090B10] hover:bg-[#DC2626] disabled:opacity-40 text-white border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#1D4ED8] flex items-center justify-center cursor-pointer disabled:cursor-default transition-colors"
+          >
+            <FiChevronRight className="w-4 h-4" />
+          </button>
+
+          <span className="hidden sm:inline-block w-[1.5px] h-5 bg-[#090B10]/15 mx-1" />
+
+          <button
+            type="button"
+            onClick={() => setZoomPct((z) => Math.max(75, z - 25))}
+            disabled={zoomPct <= 75}
+            aria-label="Zoom out PDF"
+            className="w-8 h-8 rounded-full bg-white hover:bg-blue-50 disabled:opacity-40 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex items-center justify-center text-[#090B10] cursor-pointer disabled:cursor-default transition-colors"
+          >
+            <FiZoomOut className="w-3.5 h-3.5" />
+          </button>
+          <span
+            className="text-xs font-bold w-11 text-center text-[#090B10]"
+            style={{ fontFamily: "'Kalam', cursive" }}
+          >
+            {zoomPct}%
+          </span>
+          <button
+            type="button"
+            onClick={() => setZoomPct((z) => Math.min(175, z + 25))}
+            disabled={zoomPct >= 175}
+            aria-label="Zoom in PDF"
+            className="w-8 h-8 rounded-full bg-white hover:bg-blue-50 disabled:opacity-40 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] flex items-center justify-center text-[#090B10] cursor-pointer disabled:cursor-default transition-colors"
+          >
+            <FiZoomIn className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Right Security Pill (View Only — No Download) */}
+        <span
+          className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-red-50 border-[1.5px] border-[#090B10] shadow-[2px_2px_0px_#090B10] text-[#DC2626] text-xs font-bold"
+          style={{ fontFamily: "'Kalam', cursive" }}
+        >
+          <FiLock className="w-3 h-3" />
+          View Only · No Download
+        </span>
+      </div>
+
+      {/* Quick Page Jump Strip */}
+      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6 py-2.5 bg-white border-b-[1.5px] border-[#090B10]/15">
+        {documents.map((doc, idx) => {
+          const active = idx === activePage;
+          return (
+            <button
+              key={doc.tab}
+              type="button"
+              onClick={() => jumpToPage(idx)}
+              className={`px-3.5 py-1 rounded-full border-[1.5px] text-xs font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-[#1D4ED8] text-white border-[#090B10] shadow-[2.5px_2.5px_0px_#090B10]'
+                  : 'bg-[#F8FAFC] text-[#090B10] border-[#090B10]/30 hover:border-[#1D4ED8] hover:bg-blue-50'
+              }`}
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
+              {doc.tab}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Continuous Scrollable Light Editorial PDF Sheet Area */}
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        onContextMenu={(e) => e.preventDefault()}
+        className="relative overflow-auto max-h-[540px] sm:max-h-[640px] p-4 sm:p-7 space-y-6"
+        style={{
+          backgroundColor: '#F3F6FB',
+          backgroundImage: 'radial-gradient(rgba(29, 78, 216, 0.1) 1.2px, transparent 1.2px)',
+          backgroundSize: '20px 20px',
+        }}
+      >
+        {documents.map((doc, idx) => (
+          <div
+            key={doc.src}
+            ref={(el) => {
+              pageRefs.current[idx] = el;
+            }}
+            className="relative scroll-mt-4 max-w-[700px] mx-auto rounded-2xl bg-white border-[2px] border-[#090B10] p-3 sm:p-4 shadow-[6px_6px_0px_#090B10]"
+          >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 px-1">
+              <span
+                className="text-sm sm:text-base font-bold text-[#090B10]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
+                {doc.title}
+              </span>
+              <span
+                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 border border-[#090B10]/30 text-[11px] font-bold text-[#1D4ED8]"
+                style={{ fontFamily: "'Kalam', cursive" }}
+              >
+                Page {idx + 1} of {total}
+              </span>
+            </div>
+
+            <div className="relative overflow-x-auto pb-1">
+              <PdfPageCanvas src={doc.src} alt={doc.title} zoomPct={zoomPct} />
+              {/* Protective invisible shield blocking drag/context actions */}
+              <div
+                aria-hidden="true"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+                className="absolute inset-0 z-10"
+              />
+            </div>
+
+            <p
+              className="mt-2.5 text-center text-xs text-slate-500 font-bold"
+              style={{ fontFamily: "'Kalam', cursive" }}
+            >
+              {doc.meta}
+            </p>
+          </div>
+        ))}
+      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 const EducationShowcase = ({ showcaseKey, originRect, onClose }) => {
   const config = showcaseKey ? SHOWCASE_CONFIGS[showcaseKey] : null;
   if (!config) return null;
@@ -429,6 +805,11 @@ const EducationShowcase = ({ showcaseKey, originRect, onClose }) => {
             </div>
           </div>
         </motion.div>
+
+        {/* Continuous Canvas PDF-Format View-Only Reader (Class XII & Class X) */}
+        {config.documents && (
+          <ViewOnlyPdfViewer pdfTitle={config.pdfTitle} documents={config.documents} />
+        )}
 
         {/* Animated Board Score Dial (Class XII & Class X) */}
         {config.scoreValue && (
